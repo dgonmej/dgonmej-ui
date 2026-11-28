@@ -2,7 +2,7 @@
 
 > Generado desde dgonmej-api el 2026-11-28. No lo edites a mano: las tareas se gestionan en el panel (dgonmej.com/admin) o en tasker, y este archivo se vuelve a generar.
 
-- **Estado:** `[ ]` pendiente (1), `[~]` en curso (0), `[x]` hecho (4), `[-]` descartado (1).
+- **Estado:** `[ ]` pendiente (1), `[~]` en curso (0), `[x]` hecho (5), `[-]` descartado (1).
 - **Códigos:** **UI** y un número. **Prioridad:** crítica, alta, media o baja (en la primera línea de cada tarea).
 
 ## Librería dgonmej-ui (ui.dgonmej.com)
@@ -57,3 +57,7 @@
   - Ahora el reproductor le pone --ui-radius-scale: 2 al spinner del botón, que lo convierte en disco.
   - Hecho cuando: publicada la 0.1.8 y la web de la radio la usa.
   - Descartado: las variables CSS atraviesan el shadow DOM, así que basta con `dgonmej-ui-audio-player { --ui-radius-scale: 1.5 }` en la web que lo usa.
+
+- [x] **UI-07. Icono de micrófono** (`dgonmej-ui`, `minimafm-api`): Hecho el 2026-11-28: icono «mic» en dgonmej-ui 0.1.8, usado en «En directo» del panel de la radio.
+  - Prioridad: Baja · Cerrada el 28-11-2026
+  El panel usa el de la librería en cuanto se publica la 0.1.8.
