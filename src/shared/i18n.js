@@ -50,6 +50,11 @@ const DICT = {
     'player.position': 'Posición',
     'player.positionText': '{time} de {total}',
     'player.error': 'No se ha podido reproducir. Comprueba tu conexión e inténtalo de nuevo.',
+    'player.retry': 'Reintentar',
+    'player.sleep': 'Temporizador de apagado',
+    'player.sleepActive': 'Se apaga en {min} min. Cambiar el temporizador',
+    'player.sleepMinutes': 'En {min} minutos',
+    'player.sleepOff': 'Quitar el temporizador',
   },
   en: {
     'theme.label': 'Theme',
@@ -96,6 +101,11 @@ const DICT = {
     'player.position': 'Position',
     'player.positionText': '{time} of {total}',
     'player.error': "Couldn't play the audio. Check your connection and try again.",
+    'player.retry': 'Try again',
+    'player.sleep': 'Sleep timer',
+    'player.sleepActive': 'Turns off in {min} min. Change the timer',
+    'player.sleepMinutes': 'In {min} minutes',
+    'player.sleepOff': 'Turn off the timer',
   },
 };
 
