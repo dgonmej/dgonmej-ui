@@ -3,12 +3,32 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { hostBase } from '../../shared/styles.js';
 import { renderIcon } from '../../shared/icons.js';
 import '../spinner/dgonmej-ui-spinner.js';
+import '../menu/dgonmej-ui-menu.js';
 import { t } from '../../shared/i18n.js';
 
 // Reconexion del directo: esperas crecientes y numero de intentos antes de dar el error
 const ESPERA_MIN_MS = 1000;
 const ESPERA_MAX_MS = 15000;
 const INTENTOS = 12;
+// Temporizador de apagado: fundido final y cada cuanto se repinta lo que falta
+const FUNDIDO_MS = 8000;
+const REPINTAR_MS = 15000;
+
+const leerVolumen = (clave) => {
+  try {
+    const v = JSON.parse(localStorage.getItem(clave) ?? 'null');
+    return v && typeof v.volume === 'number' ? { volume: Math.min(1, Math.max(0, v.volume)), muted: Boolean(v.muted) } : null;
+  } catch {
+    return null;
+  }
+};
+const guardarVolumen = (clave, volume, muted) => {
+  try {
+    localStorage.setItem(clave, JSON.stringify({ volume, muted }));
+  } catch {
+    /* sin almacenamiento: no se recuerda */
+  }
+};
 
 const fmt = (s) => {
   if (!Number.isFinite(s)) return '0:00';
@@ -26,8 +46,13 @@ const fmt = (s) => {
  * Se adapta al ancho de su contenedor (container queries): dale ancho desde fuera
  * (bloque, grid o flex con `flex: 1`); en un flex que ajusta al contenido quedaria a 0.
  * En directo (`live`), si la emision se corta mientras suena, se reconecta solo: espera 1, 2, 4… hasta
- * 15 s entre intentos y, tras unos 2 minutos sin exito, muestra el error.
- * Eventos: 'ui-play', 'ui-pause', 'ui-error'
+ * 15 s entre intentos y, tras unos 2 minutos sin exito, muestra el error con un boton «Reintentar».
+ * - volume-key: si se da, el volumen y el silencio se recuerdan en este navegador (localStorage) con esa clave.
+ * - sleep: muestra el temporizador de apagado (luna). Opciones en `sleepOptions` (propiedad):
+ *   [{ label, minutes }] o [{ label, until }] (hora en ms); por defecto 15, 30 y 60 minutos. Al llegar la
+ *   hora, el sonido se funde unos segundos y se para (evento 'ui-sleep').
+ * Los controles del sistema (pantalla de bloqueo) se actualizan al cambiar el titulo o el subtitulo.
+ * Eventos: 'ui-play', 'ui-pause', 'ui-error', 'ui-sleep'
  * Parts: 'player', 'artwork', 'play'
  */
 export class DgonmejUiAudioPlayer extends LitElement {
@@ -38,7 +63,11 @@ export class DgonmejUiAudioPlayer extends LitElement {
     artwork: { type: String },
     live: { type: Boolean, reflect: true },
     variant: { type: String, reflect: true },
+    volumeKey: { type: String, attribute: 'volume-key' },
+    sleep: { type: Boolean },
+    sleepOptions: { attribute: false },
     _state: { state: true },
+    _sleepUntil: { state: true },
     _volume: { state: true },
     _muted: { state: true },
     _time: { state: true },
@@ -307,9 +336,58 @@ export class DgonmejUiAudioPlayer extends LitElement {
 
       .error {
         grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--ui-space-1, 4px) var(--ui-space-3, 12px);
         margin: 0;
         color: var(--ui-color-danger, #c4001a);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
+      }
+
+      .retry {
+        min-height: 32px;
+        padding: 0 var(--ui-space-3, 12px);
+        border: 0;
+        border-radius: var(--ui-radius-control, 999px);
+        color: var(--ui-color-primary-text, #0066cc);
+        background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.1));
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .retry:focus-visible {
+        outline: 2px solid var(--_focus);
+        outline-offset: 2px;
+      }
+
+      .sleep-button {
+        position: relative;
+        width: auto;
+        min-width: 36px;
+        gap: 2px;
+        grid-auto-flow: column;
+      }
+
+      .sleep-button.active {
+        padding: 0 var(--ui-space-2, 8px);
+        color: var(--ui-color-primary-text, #0066cc);
+        background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.1));
+      }
+
+      /* Dentro de un reproductor con material translúcido, el desenfoque del menú no tiene detrás nada que
+         desenfocar (Safari): se queda transparente y no se lee. Aquí va sobre la superficie, opaco. */
+      .sleep::part(menu) {
+        background: var(--ui-color-surface, #fff);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      .sleep-left {
+        font-size: var(--ui-font-size-footnote, 0.8125rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
       }
 
       /* En contenedores anchos, todo en una fila */
@@ -377,11 +455,43 @@ export class DgonmejUiAudioPlayer extends LitElement {
     this._retries = 0;
     this._retryTimer = 0;
     this._retryPending = false;
+    this.volumeKey = '';
+    this.sleep = false;
+    this.sleepOptions = null;
+    this._sleepUntil = 0;
+    this._sleepTimer = 0;
+    this._sleepTick = 0;
+    this._fading = 0;
+  }
+
+  willUpdate(changed) {
+    // El volumen recordado, en cuanto se sabe con qué clave
+    if (changed.has('volumeKey') && this.volumeKey) {
+      const guardado = leerVolumen(this.volumeKey);
+      if (guardado) {
+        this._volume = guardado.volume;
+        this._muted = guardado.muted;
+        const audio = this._audio;
+        if (audio) {
+          audio.volume = this._volume;
+          audio.muted = this._muted;
+        }
+      }
+    }
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     clearTimeout(this._retryTimer);
+    this._cancelSleep();
+  }
+
+  firstUpdated() {
+    const audio = this._audio;
+    if (audio) {
+      audio.volume = this._volume;
+      audio.muted = this._muted;
+    }
   }
 
   get _audio() {
@@ -390,6 +500,8 @@ export class DgonmejUiAudioPlayer extends LitElement {
 
   updated(changed) {
     this.toggleAttribute('playing', this._state === 'playing');
+    // Lo que suena cambia mientras suena: que la pantalla de bloqueo lo diga tambien
+    if (this._state === 'playing' && (changed.has('heading') || changed.has('subheading') || changed.has('artwork'))) this._updateMediaSession();
     if (changed.has('src') && changed.get('src') !== undefined) {
       this._state = 'idle';
     }
@@ -432,6 +544,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
             ${this.subheading ? html`<p class="sub">${this.subheading}</p>` : ''}
           </div>
           <div class="controls">
+            ${this.sleep ? this._renderSleep() : ''}
             <button
               class="play"
               part="play"
@@ -482,7 +595,10 @@ export class DgonmejUiAudioPlayer extends LitElement {
             </div>
           </div>
           ${this._state === 'error'
-            ? html`<p class="error" role="alert">${t(this, 'player.error')}</p>`
+            ? html`<div class="error" role="alert">
+                <span>${t(this, 'player.error')}</span>
+                <button class="retry" type="button" @click=${this.toggle}>${t(this, 'player.retry')}</button>
+              </div>`
             : ''}
         </div>
         <audio
@@ -541,6 +657,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     this._muted = this._volume === 0;
     this._audio.volume = this._volume;
     this._audio.muted = this._muted;
+    this._saveVolume();
   }
 
   _toggleMute() {
@@ -548,6 +665,85 @@ export class DgonmejUiAudioPlayer extends LitElement {
     if (!this._muted && this._volume === 0) this._volume = 0.6;
     this._audio.muted = this._muted;
     this._audio.volume = this._volume;
+    this._saveVolume();
+  }
+
+  _saveVolume() {
+    if (this.volumeKey) guardarVolumen(this.volumeKey, this._volume, this._muted);
+  }
+
+  /* Temporizador de apagado */
+
+  get _sleepChoices() {
+    const opciones = this.sleepOptions?.length ? this.sleepOptions : [15, 30, 60].map((minutes) => ({ minutes }));
+    return opciones.map((o) => ({ ...o, label: o.label ?? t(this, 'player.sleepMinutes', { min: o.minutes }) }));
+  }
+
+  /** Minutos que faltan (redondeando hacia arriba) */
+  get _sleepLeft() {
+    return this._sleepUntil ? Math.max(1, Math.ceil((this._sleepUntil - Date.now()) / 60000)) : 0;
+  }
+
+  _renderSleep() {
+    const activo = Boolean(this._sleepUntil);
+    const items = [
+      ...this._sleepChoices.map((o, i) => ({ value: String(i), label: o.label })),
+      ...(activo ? [{ separator: true }, { value: 'off', label: t(this, 'player.sleepOff'), destructive: true }] : []),
+    ];
+    const etiqueta = activo ? t(this, 'player.sleepActive', { min: this._sleepLeft }) : t(this, 'player.sleep');
+    return html`<dgonmej-ui-menu class="sleep" placement="top-end" label=${t(this, 'player.sleep')} .items=${items} @ui-select=${this._onSleepSelect}>
+      <button slot="trigger" class=${activo ? 'icon-button sleep-button active' : 'icon-button sleep-button'} type="button" aria-label=${etiqueta} title=${etiqueta}>
+        ${renderIcon('moon', { size: 20 })}${activo ? html`<span class="sleep-left" aria-hidden="true">${this._sleepLeft}′</span>` : ''}
+      </button>
+    </dgonmej-ui-menu>`;
+  }
+
+  _onSleepSelect(e) {
+    const value = e.detail.value;
+    if (value === 'off') return this._cancelSleep();
+    const opcion = this._sleepChoices[Number(value)];
+    if (!opcion) return;
+    const hasta = opcion.until ?? Date.now() + opcion.minutes * 60000;
+    if (!(hasta > Date.now())) return;
+    this._startSleep(hasta);
+  }
+
+  _startSleep(hasta) {
+    this._cancelSleep();
+    this._sleepUntil = hasta;
+    this._sleepTimer = setTimeout(() => this._sleepNow(), Math.max(0, hasta - Date.now() - FUNDIDO_MS));
+    this._sleepTick = setInterval(() => this.requestUpdate(), REPINTAR_MS);
+  }
+
+  _cancelSleep() {
+    clearTimeout(this._sleepTimer);
+    clearInterval(this._sleepTick);
+    cancelAnimationFrame(this._fading);
+    this._fading = 0;
+    this._sleepUntil = 0;
+    const audio = this._audio;
+    if (audio) audio.volume = this._volume;
+  }
+
+  /** Funde el sonido hasta el silencio y para; luego deja el volumen como estaba */
+  _sleepNow() {
+    const audio = this._audio;
+    const sonando = audio && this._wantsPlay;
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const terminar = () => {
+      if (this._wantsPlay) this._stop();
+      this._cancelSleep();
+      this.dispatchEvent(new CustomEvent('ui-sleep', { bubbles: true, composed: true }));
+    };
+    if (!sonando || reducir) return terminar();
+    const inicio = performance.now();
+    const paso = (ahora) => {
+      const avance = Math.min(1, (ahora - inicio) / FUNDIDO_MS);
+      audio.volume = this._volume * (1 - avance);
+      if (avance < 1 && this._sleepUntil) this._fading = requestAnimationFrame(paso);
+      else terminar();
+    };
+    this._fading = requestAnimationFrame(paso);
   }
 
   /** El directo se ha cortado mientras sonaba */
