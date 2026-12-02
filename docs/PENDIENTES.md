@@ -1,6 +1,6 @@
 # Pendientes de Librería
 
-> Generado desde dgonmej-api el 2026-11-29. No lo edites a mano: las tareas se gestionan en el panel (dgonmej.com/admin) o en tasker, y este archivo se vuelve a generar.
+> Generado desde dgonmej-api el 2026-12-02. No lo edites a mano: las tareas se gestionan en el panel (dgonmej.com/admin) o en tasker, y este archivo se vuelve a generar.
 
 - **Estado:** `[ ]` pendiente (1), `[~]` en curso (0), `[x]` hecho (5), `[-]` descartado (1).
 - **Códigos:** **UI** y un número. **Prioridad:** crítica, alta, media o baja (en la primera línea de cada tarea).
