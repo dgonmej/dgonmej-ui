@@ -85,7 +85,7 @@
 }
 /* En pantallas estrechas, si la barra lleva titulo, solo se ve la pieza "dg" */
 @media (max-width: 479px) {
-  .brand-compacta .brand-name {
+  .brand-compact .brand-name {
     display: none;
   }
 }

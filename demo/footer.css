@@ -1,11 +1,11 @@
-/* Pie compartido (mismo diseño que whoami y links). --pie-max: ancho del contenido de la pagina */
-.pie {
+/* Pie compartido (mismo diseño que whoami y links). --footer-max: ancho del contenido de la pagina */
+.site-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--ui-space-2, 8px) var(--ui-space-6, 24px);
-  max-width: var(--pie-max, 1120px);
+  max-width: var(--footer-max, 1120px);
   margin: 0 auto;
   /* Margen inferior: el boton de volver arriba (44px) no tapa el texto al final de la pagina */
   padding:
@@ -18,11 +18,11 @@
   font-size: var(--ui-font-size-footnote, 0.8125rem);
 }
 
-.pie p {
+.site-footer p {
   margin: 0;
 }
 
-.pie-hecho {
+.made-with {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -32,23 +32,23 @@
   font-size: var(--ui-font-size-subhead, 0.9375rem);
 }
 
-.pie-hecho strong {
+.made-with strong {
   color: var(--ui-color-primary-text, #0066cc);
 }
 
 /* Corazon relleno con el acento */
-.pie-corazon {
+.heart {
   display: inline-flex;
   color: var(--ui-color-primary-text, #0066cc);
 }
 
-.pie-corazon svg {
+.heart svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
 }
 
-.pie-version {
+.version {
   padding: 2px 10px;
   border-radius: var(--ui-radius-control, 999px);
   color: var(--ui-color-primary-text, #0066cc);
@@ -59,12 +59,12 @@
 }
 
 @media (max-width: 559px) {
-  .pie {
+  .site-footer {
     flex-direction: column;
   }
 }
 
-.pie-arriba {
+.to-top {
   position: fixed;
   z-index: 20;
   right: calc(var(--ui-space-4, 16px) + env(safe-area-inset-right));
@@ -77,14 +77,14 @@
     transform var(--ui-duration-base, 260ms) var(--ui-ease-standard, cubic-bezier(0.32, 0.72, 0, 1));
 }
 
-.pie-arriba.visible {
+.to-top.visible {
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pie-arriba {
+  .to-top {
     transform: none;
   }
 }
