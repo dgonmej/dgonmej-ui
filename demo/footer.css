@@ -22,6 +22,26 @@
   margin: 0;
 }
 
+.site-footer .copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4, 16px);
+}
+
+.site-footer .copy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .site-footer .copy a:hover {
+    color: var(--ui-color-primary-text, #0066cc);
+  }
+}
+
 .made-with {
   display: inline-flex;
   flex-wrap: wrap;
