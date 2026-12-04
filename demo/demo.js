@@ -123,7 +123,7 @@ const CATALOG = [
         id: 'cookie-notice',
         name: 'Aviso de cookies',
         desc: 'Avisa con humor de que no hay nada que aceptar; la galleta se come al cerrarlo.',
-        preview: `<dgonmej-ui-button variant="secondary" data-cookie>Ver el aviso</dgonmej-ui-button>`,
+        preview: `<dgonmej-ui-button variant="secondary" data-cookie="round">Galleta</dgonmej-ui-button><dgonmej-ui-button variant="secondary" data-cookie="heart">Corazón</dgonmej-ui-button>`,
       },
       {
         id: 'progress',
@@ -321,7 +321,12 @@ function buildGallery() {
   document.querySelectorAll('[data-toast]').forEach((btn) =>
     btn.addEventListener('ui-click', () => $('toast').show('Cambios guardados', { variant: 'success' }))
   );
-  document.querySelectorAll('[data-cookie]').forEach((btn) => btn.addEventListener('ui-click', () => $('cookie').show()));
+  document.querySelectorAll('[data-cookie]').forEach((btn) =>
+    btn.addEventListener('ui-click', () => {
+      $('cookie').shape = btn.dataset.cookie;
+      $('cookie').show();
+    })
+  );
 }
 
 // ---------- Indice ----------

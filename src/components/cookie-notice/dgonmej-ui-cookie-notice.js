@@ -4,6 +4,57 @@ import { t } from '../../shared/i18n.js';
 
 const STORAGE_KEY = 'dgonmej-ui-cookie-notice';
 const BITE_MS = 120;
+
+/* Cada forma: la masa, el mordisco inicial, las pepitas, los bocados al cerrar y las migas */
+const SHAPES = {
+  round: {
+    dough: svg`<circle class="dough" cx="12" cy="12" r="10" />`,
+    firstBite: [21, 4, 4.5],
+    chips: [
+      [8, 8.5, 1.4],
+      [14.5, 9, 1.1],
+      [9.5, 15, 1.3],
+      [15.5, 15.5, 1.5],
+      [12, 12, 0.9],
+    ],
+    bites: [
+      [5, 7, 5.5],
+      [16, 21, 6.5],
+      [4, 18, 6],
+      [13, 12, 10],
+    ],
+    crumbs: [
+      [6, 10, -6],
+      [15, 19, 5],
+      [8, 17, -3],
+    ],
+  },
+  heart: {
+    dough: svg`<path
+      class="dough"
+      d="M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6L12 21.4Z"
+    />`,
+    firstBite: [21.5, 4.5, 4],
+    chips: [
+      [7, 8, 1.3],
+      [12, 9.5, 1],
+      [15.5, 8, 1.2],
+      [9.5, 13.5, 1.3],
+      [14, 14, 1.1],
+    ],
+    bites: [
+      [3.5, 6, 5],
+      [15, 19, 5.5],
+      [5, 14, 5.5],
+      [12, 11, 10.5],
+    ],
+    crumbs: [
+      [5, 9, -6],
+      [14, 17, 5],
+      [8, 15, -3],
+    ],
+  },
+};
 let uid = 0;
 
 const readDismissed = (key) => {
@@ -23,6 +74,7 @@ const readDismissed = (key) => {
  * href: enlace a la politica de privacidad (sin href no se muestra el enlace).
  * delay: ms hasta que aparece (por defecto 1500).
  * storage-key: clave de localStorage (por defecto 'dgonmej-ui-cookie-notice').
+ * shape: 'round' (galleta redonda, por defecto) o 'heart' (galleta en forma de corazon).
  * force: se muestra aunque ya se haya cerrado antes (para demos).
  * heading / message / accept-label / link-label: sustituyen los textos por defecto
  * (heading es la pregunta en negrita; message, la respuesta debajo).
@@ -36,6 +88,7 @@ export class DgonmejUiCookieNotice extends LitElement {
     delay: { type: Number },
     storageKey: { type: String, attribute: 'storage-key' },
     force: { type: Boolean },
+    shape: { type: String, reflect: true },
     heading: { type: String },
     message: { type: String },
     acceptLabel: { type: String, attribute: 'accept-label' },
@@ -55,14 +108,17 @@ export class DgonmejUiCookieNotice extends LitElement {
         --_spring: var(--ui-ease-spring, cubic-bezier(0.34, 1.4, 0.64, 1));
         position: fixed;
         z-index: 900;
-        inset-inline: 0;
+        left: 0;
+        right: 0;
         bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-4, 16px));
-        margin-inline: auto;
-        width: min(600px, calc(100vw - 2 * var(--ui-space-4, 16px)));
         pointer-events: none;
       }
 
+      /* Centrado dentro del shadow DOM: un reset de la pagina (* { margin: 0 }) no lo descoloca */
       .notice {
+        width: min(600px, calc(100vw - 2 * var(--ui-space-4, 16px)));
+        margin-inline: auto;
+        box-sizing: border-box;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -273,6 +329,7 @@ export class DgonmejUiCookieNotice extends LitElement {
     this.delay = 1500;
     this.storageKey = STORAGE_KEY;
     this.force = false;
+    this.shape = 'round';
     this.open = false;
     this._leaving = false;
     this._bites = 0;
@@ -312,17 +369,8 @@ export class DgonmejUiCookieNotice extends LitElement {
 
   render() {
     if (!this.open) return nothing;
-    const bites = [
-      [5, 7, 5.5],
-      [16, 21, 6.5],
-      [4, 18, 6],
-      [13, 12, 10],
-    ];
-    const crumbs = [
-      [6, 10, -6],
-      [15, 19, 5],
-      [8, 17, -3],
-    ];
+    const shape = SHAPES[this.shape] || SHAPES.round;
+    const [fx, fy, fr] = shape.firstBite;
     return html`
       <div
         class="notice material ${this._leaving ? 'leaving' : ''}"
@@ -335,18 +383,14 @@ export class DgonmejUiCookieNotice extends LitElement {
         <svg class="cookie ${this._bites ? `chomp-${this._bites % 2}` : ''}" part="cookie" viewBox="0 0 24 24" aria-hidden="true">
           <mask id=${this._mask} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
             <rect x="-2" y="-2" width="28" height="28" fill="#fff" />
-            <circle cx="21" cy="4" r="4.5" fill="#000" />
-            ${bites.slice(0, this._bites).map(([cx, cy, r]) => svg`<circle cx=${cx} cy=${cy} r=${r} fill="#000" />`)}
+            <circle cx=${fx} cy=${fy} r=${fr} fill="#000" />
+            ${shape.bites.slice(0, this._bites).map(([cx, cy, r]) => svg`<circle cx=${cx} cy=${cy} r=${r} fill="#000" />`)}
           </mask>
           <g mask="url(#${this._mask})">
-            <circle class="dough" cx="12" cy="12" r="10" />
-            <circle class="chip" cx="8" cy="8.5" r="1.4" />
-            <circle class="chip" cx="14.5" cy="9" r="1.1" />
-            <circle class="chip" cx="9.5" cy="15" r="1.3" />
-            <circle class="chip" cx="15.5" cy="15.5" r="1.5" />
-            <circle class="chip" cx="12" cy="12" r="0.9" />
+            ${shape.dough}
+            ${shape.chips.map(([cx, cy, r]) => svg`<circle class="chip" cx=${cx} cy=${cy} r=${r} />`)}
           </g>
-          ${crumbs.map(([cx, cy, dx], i) => svg`<circle class="crumb" style="--i: ${i}; --dx: ${dx}px" cx=${cx} cy=${cy} r="1" />`)}
+          ${shape.crumbs.map(([cx, cy, dx], i) => svg`<circle class="crumb" style="--i: ${i}; --dx: ${dx}px" cx=${cx} cy=${cy} r="1" />`)}
         </svg>
         <p class="message">
           <strong class="heading" part="heading">${this.heading ?? t(this, 'cookie.heading')}</strong>

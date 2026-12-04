@@ -16,7 +16,7 @@ if (footer) {
   footer.innerHTML = `
     <span class="version">v${version}</span>
     <p class="made-with">Hecho con <span class="heart" role="img" aria-label="amor">${svg(HEART)}</span> por <strong>Diego González</strong></p>
-    <p class="copy">© ${new Date().getFullYear()}</p>`;
+    <p class="copy">© ${new Date().getFullYear()}<a href="https://dgonmej.com/legal/">Legal y privacidad</a></p>`;
 
   const toTop = document.createElement('div');
   toTop.className = 'to-top';

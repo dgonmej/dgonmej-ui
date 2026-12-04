@@ -164,6 +164,9 @@ consentimiento: si la web usa cookies que lo necesiten, este aviso no basta.
 <dgonmej-ui-cookie-notice href="/legal/#privacidad"></dgonmej-ui-cookie-notice>
 ```
 
+Con `shape="heart"` la galleta tiene forma de corazón, y `heading`, `message`, `accept-label` y
+`link-label` cambian los textos.
+
 ## Estructura
 
 ```
