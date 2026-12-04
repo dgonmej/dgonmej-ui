@@ -5,7 +5,7 @@ import { t } from '../../shared/i18n.js';
 import { srOnly } from '../../shared/styles.js';
 
 /** A partir de cuántas diapositivas se cambian los puntos por el contador */
-const MAX_PUNTOS = 7;
+const MAX_DOTS = 7;
 
 /**
  * <dgonmej-ui-carousel label="..." autoplay="5">
@@ -159,7 +159,7 @@ export class DgonmejUiCarousel extends LitElement {
     }
 
     /* Contador «3 / 26» en lugar de los puntos cuando hay muchas diapositivas */
-    .contador {
+    .counter {
       display: grid;
       place-items: center;
       min-width: 52px;
@@ -296,8 +296,8 @@ export class DgonmejUiCarousel extends LitElement {
                 </svg>
               </dgonmej-ui-button>
               <div class="dots" part="dots">
-                ${this._count > MAX_PUNTOS
-                  ? html`<span class="contador"
+                ${this._count > MAX_DOTS
+                  ? html`<span class="counter"
                       ><span aria-hidden="true">${this.index + 1} / ${this._count}</span
                       ><span class="sr-only">${t(this, 'carousel.position', { n: this.index + 1, total: this._count })}</span></span
                     >`

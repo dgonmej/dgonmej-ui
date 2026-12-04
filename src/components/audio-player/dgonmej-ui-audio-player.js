@@ -7,24 +7,24 @@ import '../menu/dgonmej-ui-menu.js';
 import { t } from '../../shared/i18n.js';
 
 // Reconexion del directo: esperas crecientes y numero de intentos antes de dar el error
-const ESPERA_MIN_MS = 1000;
-const ESPERA_MAX_MS = 15000;
-const INTENTOS = 12;
+const RETRY_MIN_MS = 1000;
+const RETRY_MAX_MS = 15000;
+const MAX_RETRIES = 12;
 // Temporizador de apagado: fundido final y cada cuanto se repinta lo que falta
-const FUNDIDO_MS = 8000;
-const REPINTAR_MS = 15000;
+const FADE_MS = 8000;
+const REPAINT_MS = 15000;
 
-const leerVolumen = (clave) => {
+const readVolume = (key) => {
   try {
-    const v = JSON.parse(localStorage.getItem(clave) ?? 'null');
+    const v = JSON.parse(localStorage.getItem(key) ?? 'null');
     return v && typeof v.volume === 'number' ? { volume: Math.min(1, Math.max(0, v.volume)), muted: Boolean(v.muted) } : null;
   } catch {
     return null;
   }
 };
-const guardarVolumen = (clave, volume, muted) => {
+const saveVolume = (key, volume, muted) => {
   try {
-    localStorage.setItem(clave, JSON.stringify({ volume, muted }));
+    localStorage.setItem(key, JSON.stringify({ volume, muted }));
   } catch {
     /* sin almacenamiento: no se recuerda */
   }
@@ -467,10 +467,10 @@ export class DgonmejUiAudioPlayer extends LitElement {
   willUpdate(changed) {
     // El volumen recordado, en cuanto se sabe con qué clave
     if (changed.has('volumeKey') && this.volumeKey) {
-      const guardado = leerVolumen(this.volumeKey);
-      if (guardado) {
-        this._volume = guardado.volume;
-        this._muted = guardado.muted;
+      const saved = readVolume(this.volumeKey);
+      if (saved) {
+        this._volume = saved.volume;
+        this._muted = saved.muted;
         const audio = this._audio;
         if (audio) {
           audio.volume = this._volume;
@@ -639,7 +639,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
 
   _fail() {
     if (!this.src) return;
-    if (this.live && this._wantsPlay && this._retries < INTENTOS) {
+    if (this.live && this._wantsPlay && this._retries < MAX_RETRIES) {
       this._reconnect();
       return;
     }
@@ -669,14 +669,14 @@ export class DgonmejUiAudioPlayer extends LitElement {
   }
 
   _saveVolume() {
-    if (this.volumeKey) guardarVolumen(this.volumeKey, this._volume, this._muted);
+    if (this.volumeKey) saveVolume(this.volumeKey, this._volume, this._muted);
   }
 
   /* Temporizador de apagado */
 
   get _sleepChoices() {
-    const opciones = this.sleepOptions?.length ? this.sleepOptions : [15, 30, 60].map((minutes) => ({ minutes }));
-    return opciones.map((o) => ({ ...o, label: o.label ?? t(this, 'player.sleepMinutes', { min: o.minutes }) }));
+    const options = this.sleepOptions?.length ? this.sleepOptions : [15, 30, 60].map((minutes) => ({ minutes }));
+    return options.map((o) => ({ ...o, label: o.label ?? t(this, 'player.sleepMinutes', { min: o.minutes }) }));
   }
 
   /** Minutos que faltan (redondeando hacia arriba) */
@@ -685,15 +685,15 @@ export class DgonmejUiAudioPlayer extends LitElement {
   }
 
   _renderSleep() {
-    const activo = Boolean(this._sleepUntil);
+    const active = Boolean(this._sleepUntil);
     const items = [
       ...this._sleepChoices.map((o, i) => ({ value: String(i), label: o.label })),
-      ...(activo ? [{ separator: true }, { value: 'off', label: t(this, 'player.sleepOff'), destructive: true }] : []),
+      ...(active ? [{ separator: true }, { value: 'off', label: t(this, 'player.sleepOff'), destructive: true }] : []),
     ];
-    const etiqueta = activo ? t(this, 'player.sleepActive', { min: this._sleepLeft }) : t(this, 'player.sleep');
+    const label = active ? t(this, 'player.sleepActive', { min: this._sleepLeft }) : t(this, 'player.sleep');
     return html`<dgonmej-ui-menu class="sleep" placement="top-end" label=${t(this, 'player.sleep')} .items=${items} @ui-select=${this._onSleepSelect}>
-      <button slot="trigger" class=${activo ? 'icon-button sleep-button active' : 'icon-button sleep-button'} type="button" aria-label=${etiqueta} title=${etiqueta}>
-        ${renderIcon('moon', { size: 20 })}${activo ? html`<span class="sleep-left" aria-hidden="true">${this._sleepLeft}′</span>` : ''}
+      <button slot="trigger" class=${active ? 'icon-button sleep-button active' : 'icon-button sleep-button'} type="button" aria-label=${label} title=${label}>
+        ${renderIcon('moon', { size: 20 })}${active ? html`<span class="sleep-left" aria-hidden="true">${this._sleepLeft}′</span>` : ''}
       </button>
     </dgonmej-ui-menu>`;
   }
@@ -701,18 +701,18 @@ export class DgonmejUiAudioPlayer extends LitElement {
   _onSleepSelect(e) {
     const value = e.detail.value;
     if (value === 'off') return this._cancelSleep();
-    const opcion = this._sleepChoices[Number(value)];
-    if (!opcion) return;
-    const hasta = opcion.until ?? Date.now() + opcion.minutes * 60000;
-    if (!(hasta > Date.now())) return;
-    this._startSleep(hasta);
+    const option = this._sleepChoices[Number(value)];
+    if (!option) return;
+    const until = option.until ?? Date.now() + option.minutes * 60000;
+    if (!(until > Date.now())) return;
+    this._startSleep(until);
   }
 
-  _startSleep(hasta) {
+  _startSleep(until) {
     this._cancelSleep();
-    this._sleepUntil = hasta;
-    this._sleepTimer = setTimeout(() => this._sleepNow(), Math.max(0, hasta - Date.now() - FUNDIDO_MS));
-    this._sleepTick = setInterval(() => this.requestUpdate(), REPINTAR_MS);
+    this._sleepUntil = until;
+    this._sleepTimer = setTimeout(() => this._sleepNow(), Math.max(0, until - Date.now() - FADE_MS));
+    this._sleepTick = setInterval(() => this.requestUpdate(), REPAINT_MS);
   }
 
   _cancelSleep() {
@@ -728,22 +728,22 @@ export class DgonmejUiAudioPlayer extends LitElement {
   /** Funde el sonido hasta el silencio y para; luego deja el volumen como estaba */
   _sleepNow() {
     const audio = this._audio;
-    const sonando = audio && this._wantsPlay;
-    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const terminar = () => {
+    const isPlaying = audio && this._wantsPlay;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finish = () => {
       if (this._wantsPlay) this._stop();
       this._cancelSleep();
       this.dispatchEvent(new CustomEvent('ui-sleep', { bubbles: true, composed: true }));
     };
-    if (!sonando || reducir) return terminar();
-    const inicio = performance.now();
-    const paso = (ahora) => {
-      const avance = Math.min(1, (ahora - inicio) / FUNDIDO_MS);
-      audio.volume = this._volume * (1 - avance);
-      if (avance < 1 && this._sleepUntil) this._fading = requestAnimationFrame(paso);
-      else terminar();
+    if (!isPlaying || reduced) return finish();
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / FADE_MS);
+      audio.volume = this._volume * (1 - progress);
+      if (progress < 1 && this._sleepUntil) this._fading = requestAnimationFrame(tick);
+      else finish();
     };
-    this._fading = requestAnimationFrame(paso);
+    this._fading = requestAnimationFrame(tick);
   }
 
   /** El directo se ha cortado mientras sonaba */
@@ -756,7 +756,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     // 'error' y el fallo de play() llegan juntos: un solo intento por corte
     if (this._retryPending) return;
     this._retryPending = true;
-    const wait = Math.min(ESPERA_MIN_MS * 2 ** this._retries, ESPERA_MAX_MS);
+    const wait = Math.min(RETRY_MIN_MS * 2 ** this._retries, RETRY_MAX_MS);
     this._retries += 1;
     this._state = 'loading';
     this._retryTimer = setTimeout(async () => {

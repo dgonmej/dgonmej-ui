@@ -268,13 +268,13 @@ export class DgonmejUiMenu extends LitElement {
     if (side === 'top' && above < margin && below + h <= vh - margin) top = below;
     let left = align === 'end' ? anchor.right - w : anchor.left;
     left = Math.min(Math.max(left, margin), vw - margin - w);
-    const abre = top < anchor.top ? 'bottom' : 'top';
+    const opensFrom = top < anchor.top ? 'bottom' : 'top';
     // right/bottom en auto: las reglas de placement (absolutas) no deben estirarlo
     menu.style.right = 'auto';
     menu.style.bottom = 'auto';
     menu.style.top = `${Math.round(top)}px`;
     menu.style.left = `${Math.round(left)}px`;
-    menu.style.transformOrigin = `${abre} ${align === 'end' ? 'right' : 'left'}`;
+    menu.style.transformOrigin = `${opensFrom} ${align === 'end' ? 'right' : 'left'}`;
   }
 
   _fitInViewport(menu) {
