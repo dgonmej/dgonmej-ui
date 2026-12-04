@@ -19,6 +19,7 @@ export * from './components/segmented-control/dgonmej-ui-segmented-control.js';
 export * from './components/dialog/dgonmej-ui-dialog.js';
 export * from './components/sheet/dgonmej-ui-sheet.js';
 export * from './components/toast/dgonmej-ui-toast.js';
+export * from './components/cookie-notice/dgonmej-ui-cookie-notice.js';
 export * from './components/progress/dgonmej-ui-progress.js';
 export * from './components/spinner/dgonmej-ui-spinner.js';
 export * from './components/menu/dgonmej-ui-menu.js';

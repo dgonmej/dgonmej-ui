@@ -4,7 +4,7 @@ Librería de componentes web inspirada en Apple, hecha con [Lit](https://lit.dev
 Son elementos HTML nativos (Web Components), así que funcionan igual en Angular, Astro,
 React, Vue o HTML plano, sin envoltorios por framework.
 
-- **26 componentes** de formularios, avisos, navegación, estructura y medios.
+- **27 componentes** de formularios, avisos, navegación, estructura y medios.
 - **Personalizable con tokens CSS** (`--ui-*`): color de acento, redondez, tipografía,
   sombras y movimiento, sin tocar la librería.
 - **Modo claro y oscuro** según el sistema o forzado con `data-theme`.
@@ -19,7 +19,7 @@ React, Vue o HTML plano, sin envoltorios por framework.
 |---|---|
 | Base | `button`, `badge`, `avatar`, `icon` |
 | Formularios | `text-field`, `textarea`, `select`, `switch`, `checkbox`, `radio-group`, `segmented-control` |
-| Avisos y capas | `dialog`, `sheet`, `toast`, `progress`, `spinner`, `menu` |
+| Avisos y capas | `dialog`, `sheet`, `toast`, `cookie-notice`, `progress`, `spinner`, `menu` |
 | Estructura | `card`, `list`, `table`, `carousel`, `timeline` |
 | Navegación | `nav-bar`, `tab-bar` |
 | Medios y preferencias | `audio-player`, `theme-toggle` |
@@ -152,6 +152,17 @@ Sobrescribe cualquier token en tu aplicación, sin tocar la librería:
 El playground genera este bloque por ti al elegir acento y redondez. El tema oscuro se
 aplica según el sistema, o se fuerza con `data-theme="dark"` / `data-theme="light"` en
 `<html>`; `<dgonmej-ui-theme-toggle>` lo hace y lo recuerda entre visitas.
+
+## Aviso de cookies
+
+Para webs que no rastrean: `<dgonmej-ui-cookie-notice>` avisa con humor de que no hay nada
+que aceptar y enlaza a la política de privacidad. Sale una vez, tras `delay` ms, y el cierre
+se guarda en `localStorage` (clave `dgonmej-ui-cookie-notice`). No es un gestor de
+consentimiento: si la web usa cookies que lo necesiten, este aviso no basta.
+
+```html
+<dgonmej-ui-cookie-notice href="/legal/#privacidad"></dgonmej-ui-cookie-notice>
+```
 
 ## Estructura
 
