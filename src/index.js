@@ -10,6 +10,7 @@ export * from './components/avatar/dgonmej-ui-avatar.js';
 export * from './components/text-field/dgonmej-ui-text-field.js';
 export * from './components/select/dgonmej-ui-select.js';
 export * from './components/textarea/dgonmej-ui-textarea.js';
+export * from './components/markdown-field/dgonmej-ui-markdown-field.js';
 export * from './components/switch/dgonmej-ui-switch.js';
 export * from './components/checkbox/dgonmej-ui-checkbox.js';
 export * from './components/radio-group/dgonmej-ui-radio-group.js';

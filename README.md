@@ -4,7 +4,7 @@ Librería de componentes web inspirada en Apple, hecha con [Lit](https://lit.dev
 Son elementos HTML nativos (Web Components), así que funcionan igual en Angular, Astro,
 React, Vue o HTML plano, sin envoltorios por framework.
 
-- **27 componentes** de formularios, avisos, navegación, estructura y medios.
+- **28 componentes** de formularios, avisos, navegación, estructura y medios.
 - **Personalizable con tokens CSS** (`--ui-*`): color de acento, redondez, tipografía,
   sombras y movimiento, sin tocar la librería.
 - **Modo claro y oscuro** según el sistema o forzado con `data-theme`.
@@ -18,7 +18,7 @@ React, Vue o HTML plano, sin envoltorios por framework.
 | Grupo | Componentes |
 |---|---|
 | Base | `button`, `badge`, `avatar`, `icon` |
-| Formularios | `text-field`, `textarea`, `select`, `switch`, `checkbox`, `radio-group`, `segmented-control` |
+| Formularios | `text-field`, `textarea`, `markdown-field`, `select`, `switch`, `checkbox`, `radio-group`, `segmented-control` |
 | Avisos y capas | `dialog`, `sheet`, `toast`, `cookie-notice`, `progress`, `spinner`, `menu` |
 | Estructura | `card`, `list`, `table`, `carousel`, `timeline` |
 | Navegación | `nav-bar`, `tab-bar` |
@@ -167,6 +167,38 @@ consentimiento: si la web usa cookies que lo necesiten, este aviso no basta.
 Con `shape="heart"` la galleta tiene forma de corazón y con `shape="vinyl"` es un vinilo que gira mientras
 el aviso está abierto y sale al cerrarlo (para webs de música o radio; sus colores salen de los tokens
 `--ui-color-vinyl*`). `heading`, `message`, `accept-label` y `link-label` cambian los textos.
+
+## Editor de Markdown
+
+`<dgonmej-ui-markdown-field>` es un área de texto para escribir en Markdown sin conocerlo:
+
+- Un selector de estilo convierte la línea en título o subtítulo (`headings`, por defecto `2 3`).
+- Una barra de botones da el formato: negrita, cursiva, enlace, código, listas y cita. Cada botón explica
+  lo que hace al pasar el ratón (o al tocarlo en móvil) y se marca si ese formato está aplicado donde
+  está el cursor.
+- Al pegar desde Word, Google Docs o una web se conserva el formato que permite la barra.
+- La pestaña «Vista previa» muestra cómo quedará.
+- Atajos: ⌘/Ctrl+B, I y K, y ⌘/Ctrl+Alt+0-6 para los títulos. Pegar una URL sobre texto seleccionado crea
+  el enlace, e Intro continúa las listas.
+
+Participa en `<form>` como un textarea.
+
+```html
+<dgonmej-ui-markdown-field label="Cuerpo" name="body" tools="heading bold italic link list"></dgonmej-ui-markdown-field>
+```
+
+`tools` elige las herramientas y su orden (`heading bold italic link code list ordered quote`); conviene
+pedir solo las que entiende la web de destino. Para que la vista previa sea idéntica a la de tu web, pasa
+tu propio render (debe devolver HTML ya saneado o una plantilla de Lit) y la tipografía de la web, con
+selectores relativos a la vista previa:
+
+```js
+field.renderer = (md) => renderMarkdown(md).html;
+field.previewStyles = `font-family: var(--ui-font-family); line-height: 1.65; h2 { font-size: 1.25rem; }`;
+```
+
+Sin `renderer` usa `markdownToHtml()`, que también se exporta: Markdown básico con todo el texto escapado.
+`htmlToMarkdown()` (la conversión al pegar) también se exporta.
 
 ## Estructura
 
