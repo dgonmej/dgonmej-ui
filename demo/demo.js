@@ -64,6 +64,13 @@ const CATALOG = [
         preview: `<dgonmej-ui-textarea rows="2" maxlength="140" autoresize placeholder="Escribe un mensaje"></dgonmej-ui-textarea>`,
       },
       {
+        id: 'markdown-field',
+        name: 'Editor de Markdown',
+        desc: 'Barra de formato, atajos y vista previa para escribir sin saber Markdown.',
+        block: true,
+        preview: `<dgonmej-ui-markdown-field rows="4" autoresize tools="heading bold italic link list" value="## Nueva temporada\n\nVuelve el programa de **los jueves**, con más música y menos charla.\n\n- Estreno el 12 de enero\n- A las 20:00"></dgonmej-ui-markdown-field>`,
+      },
+      {
         id: 'select',
         name: 'Select',
         desc: 'Desplegable nativo con estilo propio; en móvil abre el del sistema.',

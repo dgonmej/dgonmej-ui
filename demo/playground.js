@@ -251,6 +251,30 @@ const components = [
 ></dgonmej-ui-textarea>`,
   },
   {
+    id: 'markdown-field',
+    name: 'Editor de Markdown',
+    group: 'Formularios',
+    tag: 'dgonmej-ui-markdown-field',
+    block: true,
+    controls: [
+      text('label', 'Etiqueta', 'Cuerpo de la noticia'),
+      text('placeholder', 'Placeholder', 'Escribe la noticia'),
+      text('helper', 'Ayuda', 'Usa la barra o los atajos para dar formato'),
+      text('error', 'Error', ''),
+      seg('tools', 'Herramientas', [opt('heading bold italic link code list ordered quote', 'Todas'), opt('heading bold italic link list', 'Básicas'), opt('bold code link list', 'Mínimas')], 'heading bold italic link code list ordered quote'),
+      seg('headings', 'Títulos', [opt('2 3', 'Título y subtítulo'), opt('2 3 4', 'Tres niveles'), opt('2', 'Solo título')], '2 3'),
+      seg('mode', 'Modo', [opt('write', 'Escribir'), opt('preview', 'Vista previa')], 'write'),
+      seg('rows', 'Filas', ['4', '8', '12'].map((v) => opt(v)), '8'),
+      bool('autoresize', 'Crece con el texto', true),
+      bool('required', 'Obligatorio'),
+      bool('disabled', 'Deshabilitado'),
+    ],
+    defaults: { autoresize: false, tools: 'heading bold italic link code list ordered quote', headings: '2 3', mode: 'write', rows: '8' },
+    markup: (s, a) =>
+      `<dgonmej-ui-markdown-field${a('label', 'placeholder', 'helper', 'error', 'tools', 'headings', 'mode', 'rows', 'autoresize', 'required', 'disabled')}
+></dgonmej-ui-markdown-field>`,
+  },
+  {
     id: 'select',
     name: 'Select',
     group: 'Formularios',

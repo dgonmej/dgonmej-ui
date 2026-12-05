@@ -78,6 +78,7 @@
   /* Tipografia (escala inspirada en iOS) */
   --ui-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   --ui-font-family-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --ui-font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --ui-font-size-caption: 0.75rem;     /* 12 */
   --ui-font-size-footnote: 0.8125rem;  /* 13 */
   --ui-font-size-subhead: 0.9375rem;   /* 15 */
