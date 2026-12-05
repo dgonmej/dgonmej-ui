@@ -164,8 +164,9 @@ consentimiento: si la web usa cookies que lo necesiten, este aviso no basta.
 <dgonmej-ui-cookie-notice href="/legal/#privacidad"></dgonmej-ui-cookie-notice>
 ```
 
-Con `shape="heart"` la galleta tiene forma de corazón, y `heading`, `message`, `accept-label` y
-`link-label` cambian los textos.
+Con `shape="heart"` la galleta tiene forma de corazón y con `shape="vinyl"` es un vinilo que gira mientras
+el aviso está abierto y sale al cerrarlo (para webs de música o radio; sus colores salen de los tokens
+`--ui-color-vinyl*`). `heading`, `message`, `accept-label` y `link-label` cambian los textos.
 
 ## Estructura
 

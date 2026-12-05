@@ -122,8 +122,8 @@ const CATALOG = [
       {
         id: 'cookie-notice',
         name: 'Aviso de cookies',
-        desc: 'Avisa con humor de que no hay nada que aceptar; la galleta se come al cerrarlo.',
-        preview: `<dgonmej-ui-button variant="secondary" data-cookie="round">Galleta</dgonmej-ui-button><dgonmej-ui-button variant="secondary" data-cookie="heart">Corazón</dgonmej-ui-button>`,
+        desc: 'Avisa con humor de que no hay nada que aceptar; la galleta se come al cerrarlo (o el vinilo sale, en webs de música).',
+        preview: `<dgonmej-ui-button variant="secondary" data-cookie="round">Galleta</dgonmej-ui-button><dgonmej-ui-button variant="secondary" data-cookie="heart">Corazón</dgonmej-ui-button><dgonmej-ui-button variant="secondary" data-cookie="vinyl">Vinilo</dgonmej-ui-button>`,
       },
       {
         id: 'progress',

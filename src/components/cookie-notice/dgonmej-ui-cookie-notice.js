@@ -4,6 +4,8 @@ import { t } from '../../shared/i18n.js';
 
 const STORAGE_KEY = 'dgonmej-ui-cookie-notice';
 const BITE_MS = 120;
+/* Lo que tarda el vinilo en salir del aviso al cerrarlo */
+const EJECT_MS = 360;
 
 /* Cada forma: la masa, el mordisco inicial, las pepitas, los bocados al cerrar y las migas */
 const SHAPES = {
@@ -55,6 +57,8 @@ const SHAPES = {
     ],
   },
 };
+/* Vinilo (shape="vinyl"): no se muerde; gira mientras el aviso esta abierto y sale al cerrarlo */
+const GROOVES = [9, 7.6, 6.2, 4.8];
 let uid = 0;
 
 const readDismissed = (key) => {
@@ -74,7 +78,8 @@ const readDismissed = (key) => {
  * href: enlace a la politica de privacidad (sin href no se muestra el enlace).
  * delay: ms hasta que aparece (por defecto 1500).
  * storage-key: clave de localStorage (por defecto 'dgonmej-ui-cookie-notice').
- * shape: 'round' (galleta redonda, por defecto) o 'heart' (galleta en forma de corazon).
+ * shape: 'round' (galleta redonda, por defecto), 'heart' (galleta en forma de corazon) o 'vinyl'
+ *   (un disco que gira mientras el aviso esta abierto y sale al cerrarlo; para webs de musica o radio).
  * force: se muestra aunque ya se haya cerrado antes (para demos).
  * heading / message / accept-label / link-label: sustituyen los textos por defecto
  * (heading es la pregunta en negrita; message, la respuesta debajo).
@@ -106,6 +111,8 @@ export class DgonmejUiCookieNotice extends LitElement {
         --_cookie: var(--ui-color-cookie, #d9a25e);
         --_chip: var(--ui-color-cookie-chip, #5c3a1e);
         --_spring: var(--ui-ease-spring, cubic-bezier(0.34, 1.4, 0.64, 1));
+        --_vinyl: var(--ui-color-vinyl, #1d1d1f);
+        --_groove: var(--ui-color-vinyl-groove, rgb(255 255 255 / 0.14));
         position: fixed;
         z-index: 900;
         left: 0;
@@ -166,6 +173,42 @@ export class DgonmejUiCookieNotice extends LitElement {
       }
       .leaving .crumb {
         animation: crumb var(--_slow) var(--_ease) calc(var(--i) * 120ms) both;
+      }
+
+      /* El vinilo: entra rodando, gira despacio mientras suena y al cerrar se para y sale hacia arriba */
+      .vinyl {
+        animation: roll-in var(--_slow) var(--_ease) var(--_base) backwards;
+      }
+      .vinyl .disc {
+        fill: var(--_vinyl);
+      }
+      .vinyl .groove {
+        fill: none;
+        stroke: var(--_groove);
+        stroke-width: 0.35;
+      }
+      .vinyl .sheen {
+        fill: #fff;
+        opacity: 0.16;
+      }
+      .vinyl .label-start {
+        stop-color: var(--ui-color-vinyl-label, #ff9500);
+      }
+      .vinyl .label-end {
+        stop-color: var(--ui-color-vinyl-label-end, #ff2d55);
+      }
+      .vinyl .hole {
+        fill: var(--_vinyl);
+      }
+      .vinyl .spin {
+        transform-origin: 12px 12px;
+        animation: spin 6s linear infinite;
+      }
+      .leaving .vinyl {
+        animation: eject ${EJECT_MS}ms var(--_ease) forwards;
+      }
+      .leaving .vinyl .spin {
+        animation-play-state: paused;
       }
 
       .message {
@@ -276,6 +319,27 @@ export class DgonmejUiCookieNotice extends LitElement {
         }
       }
 
+      @keyframes roll-in {
+        from {
+          opacity: 0;
+          transform: translateX(-12px) rotate(-200deg) scale(0.7);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes eject {
+        30% {
+          transform: translateY(3px);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-28px) scale(0.9);
+        }
+      }
+
       @keyframes crumb {
         0% {
           opacity: 1;
@@ -296,7 +360,9 @@ export class DgonmejUiCookieNotice extends LitElement {
         }
         .cookie,
         .cookie[class*='chomp'],
-        .leaving .crumb {
+        .leaving .crumb,
+        .vinyl .spin,
+        .leaving .vinyl {
           animation: none;
         }
         .link,
@@ -369,6 +435,7 @@ export class DgonmejUiCookieNotice extends LitElement {
 
   render() {
     if (!this.open) return nothing;
+    const vinyl = this.shape === 'vinyl';
     const shape = SHAPES[this.shape] || SHAPES.round;
     const [fx, fy, fr] = shape.firstBite;
     return html`
@@ -380,7 +447,7 @@ export class DgonmejUiCookieNotice extends LitElement {
         aria-label=${t(this, 'cookie.label')}
         @animationend=${this._onAnimationEnd}
       >
-        <svg class="cookie ${this._bites ? `chomp-${this._bites % 2}` : ''}" part="cookie" viewBox="0 0 24 24" aria-hidden="true">
+        ${vinyl ? this._renderVinyl() : html`<svg class="cookie ${this._bites ? `chomp-${this._bites % 2}` : ''}" part="cookie" viewBox="0 0 24 24" aria-hidden="true">
           <mask id=${this._mask} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
             <rect x="-2" y="-2" width="28" height="28" fill="#fff" />
             <circle cx=${fx} cy=${fy} r=${fr} fill="#000" />
@@ -391,7 +458,7 @@ export class DgonmejUiCookieNotice extends LitElement {
             ${shape.chips.map(([cx, cy, r]) => svg`<circle class="chip" cx=${cx} cy=${cy} r=${r} />`)}
           </g>
           ${shape.crumbs.map(([cx, cy, dx], i) => svg`<circle class="crumb" style="--i: ${i}; --dx: ${dx}px" cx=${cx} cy=${cy} r="1" />`)}
-        </svg>
+        </svg>`}
         <p class="message">
           <strong class="heading" part="heading">${this.heading ?? t(this, 'cookie.heading')}</strong>
           <span part="message">${this.message || t(this, 'cookie.message')}</span>
@@ -408,7 +475,28 @@ export class DgonmejUiCookieNotice extends LitElement {
     `;
   }
 
-  /** Lo cierra (con la galleta comida) y recuerda el cierre. */
+  /* Disco con surcos, un brillo fijo y la etiqueta (con una franja para que se note el giro) */
+  _renderVinyl() {
+    const label = `${this._mask}-label`;
+    return html`<svg class="cookie vinyl" part="cookie" viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <linearGradient id=${label} x1="0" y1="0" x2="1" y2="1">
+          <stop class="label-start" offset="0" />
+          <stop class="label-end" offset="1" />
+        </linearGradient>
+      </defs>
+      <circle class="disc" cx="12" cy="12" r="10.5" />
+      ${GROOVES.map((r) => svg`<circle class="groove" cx="12" cy="12" r=${r} />`)}
+      <path class="sheen" d="M12 12 4.6 4.6A10.5 10.5 0 0 1 8.2 2.2Z M12 12 19.4 19.4A10.5 10.5 0 0 1 15.8 21.8Z" />
+      <g class="spin">
+        <circle cx="12" cy="12" r="3.6" fill="url(#${label})" />
+        <path d="M12 8.4a3.6 3.6 0 0 1 3.1 1.8" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round" />
+        <circle class="hole" cx="12" cy="12" r="0.7" />
+      </g>
+    </svg>`;
+  }
+
+  /** Lo cierra (con la galleta comida o el vinilo fuera) y recuerda el cierre. */
   dismiss() {
     if (!this.open || this._leaving) return;
     try {
@@ -419,8 +507,9 @@ export class DgonmejUiCookieNotice extends LitElement {
     // Bocados de uno en uno (cambiar la mascara en el DOM se repinta en todos los motores);
     // con movimiento reducido solo se desvanece.
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const total = reduced ? 0 : 4;
-    this._outDelay = total * BITE_MS;
+    const vinyl = this.shape === 'vinyl';
+    const total = reduced || vinyl ? 0 : 4;
+    this._outDelay = reduced ? 0 : vinyl ? EJECT_MS : total * BITE_MS;
     this._leaving = true;
     this._bites = 0;
     this._chewing = setInterval(() => {
