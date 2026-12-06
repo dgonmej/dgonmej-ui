@@ -1,0 +1,68 @@
+---
+// «Empezar» / «Getting started»: instalación, uso, frameworks, tema e idioma
+import Docs from '../layouts/Docs.astro';
+import Sidebar from './Sidebar.astro';
+import CodeBlock from './CodeBlock.astro';
+import start from '../data/start.js';
+import { routes, tr, ui } from '../lib/i18n.js';
+import { md } from '../lib/md.js';
+import { documented } from '../data/catalog.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const title = tr(start.title, lang);
+const description = tr(start.description, lang);
+const next = lang === 'es' ? 'Siguiente paso: los componentes' : 'Next: the components';
+---
+
+<Docs
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={{ es: routes.es.start, en: routes.en.start }}
+  section="start"
+  schema={{ '@type': 'TechArticle', headline: title, description }}
+>
+  <div class="docs-shell">
+    <Sidebar lang={lang} current="start" />
+    <main id="contenido" class="docs-main">
+      <header class="page-head">
+        <h1>{title}</h1>
+        <p class="lead">{tr(start.lead, lang)}</p>
+        <nav class="toc" aria-label={t.onThisPage}>
+          {start.sections.map((s) => <a href={`#${s.id}`}>{tr(s.title, lang)}</a>)}
+        </nav>
+      </header>
+      {
+        start.sections.map((s, i) => (
+          <section id={s.id} aria-labelledby={`${s.id}-t`}>
+            <h2 id={`${s.id}-t`}>
+              {i < 3 && <span class="step" aria-hidden="true">{i + 1}</span>}
+              {tr(s.title, lang)}
+            </h2>
+            {s.body[lang].map((p) => <p set:html={md(p)} />)}
+            {s.code.map((c) => <CodeBlock code={c.code ?? c[lang]} lang={c.lang} caption={c.caption} ui={lang} />)}
+            {s.after?.[lang].map((p) => <p set:html={md(p)} />)}
+            {s.codeAfter?.map((c) => <CodeBlock code={c.code ?? c[lang]} lang={c.lang} caption={c.caption} ui={lang} />)}
+          </section>
+        ))
+      }
+      <section aria-labelledby="siguiente-t">
+        <h2 id="siguiente-t">{next}</h2>
+        <ul class="next-list">
+          {
+            documented.map((d) => (
+              <li>
+                <a href={routes[lang].component(d.slug)}>{tr(d.name, lang)}</a>
+              </li>
+            ))
+          }
+          <li><a href={routes[lang].components}>{t.catalogTitle}</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</Docs>

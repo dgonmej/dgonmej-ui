@@ -43,6 +43,24 @@ npm run dev
 - **`/demo/playground.html`**: cambia las opciones de cada componente en vivo, prueba el color
   de acento y la redondez global, y copia el HTML, JS y CSS resultantes.
 
+## Documentación
+
+Una página por componente, en español y en inglés, con ejemplos en vivo, la API completa
+(propiedades, eventos, slots y partes) y notas de accesibilidad: **[ui.dgonmej.com/componentes/](https://ui.dgonmej.com/componentes/)**
+(**[en inglés](https://ui.dgonmej.com/en/components/)**). Está hecha con Astro en `site/`:
+
+- La API se lee del propio código del componente (`static properties`, constructor y las líneas
+  «Evento(s):» y «Parts:» del comentario de la clase); las descripciones van a mano en
+  `site/data/components/<nombre>.js`. Si falta describir una propiedad, un evento o una parte, la
+  compilación falla.
+- Para documentar otro componente: crea su archivo en `site/data/components/` y añádelo a
+  `documented` en `site/data/catalog.js`.
+
+```bash
+npm run dev:docs     # documentación en local (http://localhost:4340/componentes/)
+npm run build:site   # demo, playground y documentación juntos en dist-demo
+```
+
 ## Instalación
 
 Desde npm:
@@ -211,6 +229,7 @@ src/
   components/<nombre>/   un componente por carpeta: dgonmej-ui-<nombre>.js
   index.js               registra todos los componentes
 demo/                    portada, playground y mockup de teléfono
+site/                    documentación (Astro): páginas, datos de cada componente y estilos
 ```
 
 ## Añadir un componente

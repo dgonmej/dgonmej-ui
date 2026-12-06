@@ -1,0 +1,24 @@
+---
+// Bloque de código resaltado (Shiki, tema claro y oscuro) con botón de copiar
+import { Code } from 'astro:components';
+import { ui } from '../lib/i18n.js';
+
+interface Props {
+  code: string;
+  lang?: 'html' | 'js' | 'css' | 'bash' | 'ts' | 'astro' | 'jsx';
+  ui: 'es' | 'en';
+  caption?: string;
+}
+const { code, lang = 'html', caption } = Astro.props;
+const t = ui[Astro.props.ui];
+---
+
+<div class="code" data-code>
+  <div class="code-bar">
+    <span class="code-lang">{caption ?? lang}</span>
+    <dgonmej-ui-button variant="ghost" size="small" data-copy data-copied={t.copied}>
+      <span data-copy-label>{t.copy}</span>
+    </dgonmej-ui-button>
+  </div>
+  <Code code={code.trim()} lang={lang} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor="light" />
+</div>
