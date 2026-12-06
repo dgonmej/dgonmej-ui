@@ -48,5 +48,17 @@ export function readApi(slug) {
     properties.push({ name, attribute, type, reflect: /reflect:\s*true/.test(options), default: defaults[name] ?? null });
   }
 
-  return { tag: `dgonmej-ui-${slug}`, properties, events, parts, formAssociated: /static formAssociated = true/.test(source) };
+  const own = { tag: `dgonmej-ui-${slug}`, properties, events, parts, formAssociated: /static formAssociated = true/.test(source) };
+
+  // Si hereda de otro componente (p. ej. sheet de dialog), suma su API: lo propio manda
+  const parent = /extends DgonmejUi\w+ \{/.test(source) && source.match(/from '\.\.\/([\w-]+)\/dgonmej-ui-\1\.js'/)?.[1];
+  if (!parent) return own;
+  const base = readApi(parent);
+  return {
+    ...own,
+    properties: [...base.properties.filter((p) => !properties.some((o) => o.name === p.name)), ...properties],
+    events: events.length ? events : base.events,
+    parts: parts.length ? parts : base.parts,
+    formAssociated: own.formAssociated || base.formAssociated,
+  };
 }

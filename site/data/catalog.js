@@ -14,11 +14,22 @@ import switchData from './components/switch.js';
 import checkbox from './components/checkbox.js';
 import radioGroup from './components/radio-group.js';
 import segmentedControl from './components/segmented-control.js';
+import dialog from './components/dialog.js';
+import sheet from './components/sheet.js';
+import toast from './components/toast.js';
+import cookieNotice from './components/cookie-notice.js';
+import progress from './components/progress.js';
+import spinner from './components/spinner.js';
 import menu from './components/menu.js';
+import card from './components/card.js';
+import list from './components/list.js';
+import table from './components/table.js';
+import carousel from './components/carousel.js';
+import timeline from './components/timeline.js';
 import audioPlayer from './components/audio-player.js';
 
 /** Componentes con página propia, en el orden de la barra lateral */
-export const documented = [button, badge, avatar, icon, textField, textarea, markdownField, select, switchData, checkbox, radioGroup, segmentedControl, menu, audioPlayer];
+export const documented = [button, badge, avatar, icon, textField, textarea, markdownField, select, switchData, checkbox, radioGroup, segmentedControl, dialog, sheet, toast, cookieNotice, progress, spinner, menu, card, list, table, carousel, timeline, audioPlayer];
 
 export const groups = [
   {
