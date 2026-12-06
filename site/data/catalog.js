@@ -26,10 +26,13 @@ import list from './components/list.js';
 import table from './components/table.js';
 import carousel from './components/carousel.js';
 import timeline from './components/timeline.js';
+import navBar from './components/nav-bar.js';
+import tabBar from './components/tab-bar.js';
 import audioPlayer from './components/audio-player.js';
+import themeToggle from './components/theme-toggle.js';
 
 /** Componentes con página propia, en el orden de la barra lateral */
-export const documented = [button, badge, avatar, icon, textField, textarea, markdownField, select, switchData, checkbox, radioGroup, segmentedControl, dialog, sheet, toast, cookieNotice, progress, spinner, menu, card, list, table, carousel, timeline, audioPlayer];
+export const documented = [button, badge, avatar, icon, textField, textarea, markdownField, select, switchData, checkbox, radioGroup, segmentedControl, dialog, sheet, toast, cookieNotice, progress, spinner, menu, card, list, table, carousel, timeline, navBar, tabBar, audioPlayer, themeToggle];
 
 export const groups = [
   {

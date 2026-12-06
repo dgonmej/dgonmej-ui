@@ -53,7 +53,7 @@ Una página por componente, en español y en inglés, con ejemplos en vivo, la A
   «Evento(s):» y «Parts:» del comentario de la clase); las descripciones van a mano en
   `site/data/components/<nombre>.js`. Si falta describir una propiedad, un evento o una parte, la
   compilación falla.
-- Para documentar otro componente: crea su archivo en `site/data/components/` y añádelo a
+- Para documentar un componente nuevo: crea su archivo en `site/data/components/` y añádelo a
   `documented` en `site/data/catalog.js`.
 
 ```bash
@@ -240,6 +240,8 @@ site/                    documentación (Astro): páginas, datos de cada compone
 3. Regístralo con `customElements.define('dgonmej-ui-<nombre>', Clase)` y expórtalo en
    `src/index.js`.
 4. Añádelo a la galería (`demo/demo.js`) y al playground (`demo/playground.js`).
+5. Documéntalo: crea `site/data/components/<nombre>.js` y añádelo a `documented` en
+   `site/data/catalog.js`.
 
 ## Build
 

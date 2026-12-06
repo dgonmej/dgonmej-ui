@@ -1,5 +1,5 @@
 ---
-// Catálogo: todos los componentes por grupos; los documentados enlazan a su página y el resto al playground
+// Catálogo: todos los componentes por grupos; cada uno enlaza a su página (o al playground si aún no la tiene)
 import Docs from '../layouts/Docs.astro';
 import Sidebar from './Sidebar.astro';
 import { groups, total } from '../data/catalog.js';
@@ -43,11 +43,7 @@ const description =
                     <span class="catalog-desc">{tr(c.desc, lang)}</span>
                     <span class="catalog-meta">
                       <code>dgonmej-ui-{c.slug}</code>
-                      {c.documented ? (
-                        <dgonmej-ui-badge variant="accent">{t.documented}</dgonmej-ui-badge>
-                      ) : (
-                        <span class="muted">{t.inPlayground}</span>
-                      )}
+                      {!c.documented && <span class="muted">{t.inPlayground}</span>}
                     </span>
                   </a>
                 </li>
