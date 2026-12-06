@@ -148,6 +148,29 @@ const toc = [
         }
 
         {
+          data.methods?.length > 0 && (
+            <>
+              <h3>{t.methods}</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">{t.colMethod}</th><th scope="col">{t.colDesc}</th></tr>
+                  </thead>
+                  <tbody>
+                    {data.methods.map((m: any) => (
+                      <tr>
+                        <th scope="row"><code>{m.name}</code></th>
+                        <td set:html={md(tr(m, lang))} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )
+        }
+
+        {
           data.slots?.length > 0 && (
             <>
               <h3>{t.slots}</h3>

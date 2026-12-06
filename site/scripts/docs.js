@@ -13,6 +13,15 @@ for (const preview of document.querySelectorAll('[data-example-props]')) {
   }
 }
 
+// Botones de los ejemplos que llaman a un método del componente (abrir un diálogo, lanzar un aviso…):
+// data-call='{"target": "dgonmej-ui-toast", "method": "show", "args": ["Guardado"]}', dentro del mismo ejemplo
+for (const button of document.querySelectorAll('[data-call]')) {
+  button.addEventListener('ui-click', () => {
+    const { target, method, args = [] } = JSON.parse(button.dataset.call);
+    (button.closest('[data-preview]') ?? document).querySelector(target)?.[method](...args);
+  });
+}
+
 // Menú de la barra en el móvil: cada opción es una ruta
 document.querySelector('[data-nav-menu]')?.addEventListener('ui-select', (e) => {
   location.href = e.detail.value;
