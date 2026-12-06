@@ -657,3 +657,20 @@ td:last-child {
     padding: var(--ui-space-6) var(--ui-space-4);
   }
 }
+
+/* Pantalla de muestra con scroll propio, para la barra de navegación */
+.demo-screen {
+  height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--ui-space-6);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-background);
+  box-shadow: var(--ui-shadow-md);
+}
+
+.demo-screen > dgonmej-ui-list {
+  display: block;
+  padding: 0 var(--ui-space-4);
+}
