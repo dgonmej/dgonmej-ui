@@ -1,0 +1,61 @@
+---
+// Catálogo: todos los componentes por grupos; los documentados enlazan a su página y el resto al playground
+import Docs from '../layouts/Docs.astro';
+import Sidebar from './Sidebar.astro';
+import { groups, total } from '../data/catalog.js';
+import { routes, tr, ui } from '../lib/i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const description =
+  lang === 'es'
+    ? `Los ${total} componentes web de dgonmej-ui, por grupos: formularios, avisos, navegación, estructura y medios.`
+    : `All ${total} dgonmej-ui web components, by group: forms, feedback, navigation, structure and media.`;
+---
+
+<Docs
+  lang={lang}
+  title={t.catalogTitle}
+  description={description}
+  alternates={{ es: routes.es.components, en: routes.en.components }}
+  section="components"
+  schema={{ '@type': 'CollectionPage', name: t.catalogTitle, description }}
+>
+  <div class="docs-shell">
+    <Sidebar lang={lang} current="catalog" />
+    <main id="contenido" class="docs-main">
+      <header class="page-head">
+        <h1>{t.catalogTitle}</h1>
+        <p class="lead">{t.catalogLead}</p>
+      </header>
+      {
+        groups.map((g) => (
+          <section class="catalog-group" aria-labelledby={`g-${g.id}`}>
+            <h2 id={`g-${g.id}`}>{tr(g.name, lang)}</h2>
+            <ul class="catalog">
+              {g.items.map((c) => (
+                <li>
+                  <a class:list={['catalog-item', { documented: c.documented }]} href={c.documented ? routes[lang].component(c.slug) : `/playground.html#${c.slug}`}>
+                    <span class="catalog-name">{tr(c.name, lang)}</span>
+                    <span class="catalog-desc">{tr(c.desc, lang)}</span>
+                    <span class="catalog-meta">
+                      <code>dgonmej-ui-{c.slug}</code>
+                      {c.documented ? (
+                        <dgonmej-ui-badge variant="accent">{t.documented}</dgonmej-ui-badge>
+                      ) : (
+                        <span class="muted">{t.inPlayground}</span>
+                      )}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </main>
+  </div>
+</Docs>

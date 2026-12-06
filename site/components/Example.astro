@@ -1,0 +1,43 @@
+---
+// Un ejemplo: vista previa en vivo, su código y, si se pide, el registro de eventos
+import CodeBlock from './CodeBlock.astro';
+import { tr, ui } from '../lib/i18n.js';
+import { md } from '../lib/md.js';
+
+interface Props {
+  example: any;
+  events: string[];
+  lang: 'es' | 'en';
+}
+const { example: ex, events, lang } = Astro.props;
+const t = ui[lang];
+const html = tr(ex.html, lang);
+const code = tr(ex.code, lang) ?? html;
+const js = tr(ex.js, lang);
+const props = ex.props ? JSON.stringify(Object.entries(ex.props).map(([sel, p]) => [sel, Object.fromEntries(Object.entries(p).map(([k, v]) => [k, tr(v, lang)]))])) : undefined;
+const layout = ex.stack ? 'stack' : ex.grid ? 'grid' : ex.narrow ? 'narrow' : 'row';
+---
+
+<section class="example" id={`ejemplo-${ex.id}`} aria-labelledby={`ejemplo-${ex.id}-t`} data-log={ex.log ? events.join(' ') : undefined}>
+  <h3 id={`ejemplo-${ex.id}-t`}>{tr(ex.title, lang)}</h3>
+  {ex.text && <p class="example-text" set:html={md(tr(ex.text, lang))} />}
+  <div class="example-box">
+    {
+      html && (
+        <div class:list={['preview', `preview-${layout}`, { 'preview-color': ex.surface === 'color' }]} data-preview data-example-props={props} set:html={html} />
+      )
+    }
+    {
+      ex.log && (
+        <div class="log">
+          <p class="log-title">{t.log}</p>
+          <ol class="log-list" role="log" aria-live="polite" data-log-output data-empty>
+            <li class="log-empty">{t.logEmpty}</li>
+          </ol>
+        </div>
+      )
+    }
+    <CodeBlock code={code} lang={ex.codeLang ?? "html"} ui={lang} />
+    {js && <CodeBlock code={js} lang="js" ui={lang} />}
+  </div>
+</section>

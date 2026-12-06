@@ -3,3 +3,5 @@ dist
 # Configuracion local de previsualizacion (rutas de esta maquina)
 .claude/launch.json
 dist-demo
+dist-site
+.astro

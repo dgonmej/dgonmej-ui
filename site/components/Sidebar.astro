@@ -1,0 +1,37 @@
+---
+// Barra lateral (escritorio): empezar, catálogo y los componentes con página propia, por grupos
+import { documented, groups } from '../data/catalog.js';
+import { routes, tr, ui } from '../lib/i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+  current?: string;
+}
+const { lang, current } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const sections = groups
+  .map((g) => ({ name: tr(g.name, lang), items: documented.filter((d) => d.group === g.id) }))
+  .filter((g) => g.items.length);
+---
+
+<nav class="sidebar" aria-label={t.sidebar}>
+  <ul class="side-top">
+    <li><a href={r.start} aria-current={current === 'start' ? 'page' : undefined}>{t.nav.start}</a></li>
+    <li><a href={r.components} aria-current={current === 'catalog' ? 'page' : undefined}>{t.catalogTitle}</a></li>
+  </ul>
+  {
+    sections.map((s) => (
+      <div class="side-group">
+        <p class="side-title">{s.name}</p>
+        <ul>
+          {s.items.map((d) => (
+            <li>
+              <a href={r.component(d.slug)} aria-current={current === d.slug ? 'page' : undefined}>{tr(d.name, lang)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</nav>

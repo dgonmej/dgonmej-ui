@@ -1,0 +1,223 @@
+---
+/*
+ * Página de un componente: cabecera, ejemplos en vivo, uso, API (leída del código fuente y descrita a
+ * mano) y accesibilidad. Si el código tiene una propiedad, un evento o una parte sin describir en
+ * site/data/components/, la compilación falla: así la documentación no se queda atrás.
+ */
+import Docs from '../layouts/Docs.astro';
+import Example from './Example.astro';
+import CodeBlock from './CodeBlock.astro';
+import Sidebar from './Sidebar.astro';
+import { readApi } from '../lib/api.js';
+import { documented, groups } from '../data/catalog.js';
+import { routes, tr, ui } from '../lib/i18n.js';
+import { md } from '../lib/md.js';
+
+interface Props {
+  data: any;
+  lang: 'es' | 'en';
+}
+const { data, lang } = Astro.props;
+const t = ui[lang];
+const api = readApi(data.slug);
+
+const missing = [
+  ...api.properties.filter((p) => !data.props?.[p.name]).map((p) => `propiedad ${p.name}`),
+  ...api.events.filter((e) => !data.events?.[e]).map((e) => `evento ${e}`),
+  ...api.parts.filter((p) => !data.parts?.[p]).map((p) => `parte ${p}`),
+];
+if (missing.length) throw new Error(`${api.tag}: falta describir ${missing.join(', ')} en site/data/components/${data.slug}.js`);
+
+const name = tr(data.name, lang);
+const group = groups.find((g) => g.id === data.group);
+const index = documented.findIndex((d) => d.slug === data.slug);
+const prev = documented[index - 1];
+const next = documented[index + 1];
+const alternates = { es: routes.es.component(data.slug), en: routes.en.component(data.slug) };
+const description = tr(data.summary, lang).replace(/`/g, '');
+const source = `https://github.com/dgonmej/dgonmej-ui/blob/main/src/components/${data.slug}/${api.tag}.js`;
+
+const usage = `import 'dgonmej-ui';
+import 'dgonmej-ui/tokens.css';`;
+
+const typeOf = (p: any) => {
+  const values = data.props[p.name].values;
+  if (values) return values.map((v: string) => `'${v}'`).join(' | ');
+  return { String: 'string', Boolean: 'boolean', Number: 'number', Array: 'array', Object: 'object' }[p.type as string] ?? 'object';
+};
+const isPropOnly = (p: any) => p.attribute === null || p.type === 'Array' || p.type === 'Object';
+const defaultOf = (p: any) => (p.default === null || p.default === "''" || p.default === 'null' ? '—' : p.default);
+const toc = [
+  { id: 'ejemplos', text: t.examples },
+  { id: 'uso', text: t.usage },
+  { id: 'api', text: t.api },
+  { id: 'accesibilidad', text: t.a11y },
+];
+---
+
+<Docs
+  lang={lang}
+  title={name}
+  description={description}
+  alternates={alternates}
+  section="components"
+  schema={{ '@type': 'TechArticle', headline: `${name} (${api.tag})`, description }}
+>
+  <div class="docs-shell">
+    <Sidebar lang={lang} current={data.slug} />
+    <main id="contenido" class="docs-main">
+      <header class="page-head">
+        <p class="eyebrow"><a href={routes[lang].components}>{t.catalogTitle}</a> <span aria-hidden="true">/</span> {tr(group?.name, lang)}</p>
+        <h1>{name}</h1>
+        <p class="tag"><code>&lt;{api.tag}&gt;</code></p>
+        <p class="lead" set:html={md(tr(data.summary, lang))} />
+        <div class="head-actions">
+          <dgonmej-ui-button variant="secondary" href={`/playground.html#${data.slug}`}>
+            <dgonmej-ui-icon name="sliders"></dgonmej-ui-icon>{t.openPlayground}
+          </dgonmej-ui-button>
+          <dgonmej-ui-button variant="ghost" href={source} target="_blank">
+            <dgonmej-ui-icon name="code"></dgonmej-ui-icon>{t.viewSource}
+          </dgonmej-ui-button>
+        </div>
+        <nav class="toc" aria-label={t.onThisPage}>
+          {toc.map((s) => <a href={`#${s.id}`}>{s.text}</a>)}
+        </nav>
+      </header>
+
+      <section id="ejemplos" aria-labelledby="ejemplos-t">
+        <h2 id="ejemplos-t">{t.examples}</h2>
+        {data.examples.map((ex: any) => <Example example={ex} events={api.events} lang={lang} />)}
+      </section>
+
+      <section id="uso" aria-labelledby="uso-t">
+        <h2 id="uso-t">{t.usage}</h2>
+        <CodeBlock code={usage} lang="js" ui={lang} />
+        {api.formAssociated && <p set:html={md(t.formNote)} />}
+      </section>
+
+      <section id="api" aria-labelledby="api-t">
+        <h2 id="api-t">{t.api}</h2>
+
+        <h3>{t.properties}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">{t.colProp}</th><th scope="col">{t.colType}</th><th scope="col">{t.colDefault}</th><th scope="col">{t.colDesc}</th></tr>
+            </thead>
+            <tbody>
+              {
+                api.properties.map((p) => (
+                  <tr>
+                    <th scope="row">
+                      <code>{p.name}</code>
+                      {isPropOnly(p) ? <span class="note">{t.propOnly}</span> : p.attribute !== p.name && <span class="note">{t.colAttr}: <code>{p.attribute}</code></span>}
+                    </th>
+                    <td><code class="type">{typeOf(p)}</code></td>
+                    <td><code>{defaultOf(p)}</code></td>
+                    <td set:html={md(tr(data.props[p.name], lang))} />
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        {
+          api.events.length > 0 && (
+            <>
+              <h3>{t.events}</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">{t.colEvent}</th><th scope="col">{t.colDetail}</th><th scope="col">{t.colDesc}</th></tr>
+                  </thead>
+                  <tbody>
+                    {api.events.map((e) => (
+                      <tr>
+                        <th scope="row"><code>{e}</code></th>
+                        <td>{data.events[e].detail ? <code>{data.events[e].detail}</code> : <span class="muted">{t.noDetail}</span>}</td>
+                        <td set:html={md(tr(data.events[e], lang))} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )
+        }
+
+        {
+          data.slots?.length > 0 && (
+            <>
+              <h3>{t.slots}</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">{t.colSlot}</th><th scope="col">{t.colDesc}</th></tr>
+                  </thead>
+                  <tbody>
+                    {data.slots.map((s: any) => (
+                      <tr>
+                        <th scope="row">{s.name ? <code>{s.name}</code> : <span class="muted">{t.defaultSlot}</span>}</th>
+                        <td set:html={md(tr(s, lang))} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )
+        }
+
+        {
+          api.parts.length > 0 && (
+            <>
+              <h3>{t.parts}</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">{t.colPart}</th><th scope="col">{t.colDesc}</th></tr>
+                  </thead>
+                  <tbody>
+                    {api.parts.map((p) => (
+                      <tr>
+                        <th scope="row"><code>::part({p})</code></th>
+                        <td set:html={md(tr(data.parts[p], lang))} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )
+        }
+      </section>
+
+      <section id="accesibilidad" aria-labelledby="accesibilidad-t">
+        <h2 id="accesibilidad-t">{t.a11y}</h2>
+        <ul class="a11y">
+          {data.a11y[lang].map((line: string) => <li set:html={md(line)} />)}
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label={`${t.prev} / ${t.next}`}>
+        {
+          prev ? (
+            <a class="pager-link" href={routes[lang].component(prev.slug)} rel="prev">
+              <span class="pager-label">{t.prev}</span>
+              <span class="pager-name">{tr(prev.name, lang)}</span>
+            </a>
+          ) : <span />
+        }
+        {
+          next && (
+            <a class="pager-link pager-next" href={routes[lang].component(next.slug)} rel="next">
+              <span class="pager-label">{t.next}</span>
+              <span class="pager-name">{tr(next.name, lang)}</span>
+            </a>
+          )
+        }
+      </nav>
+    </main>
+  </div>
+</Docs>

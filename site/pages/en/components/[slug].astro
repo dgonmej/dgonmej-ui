@@ -1,0 +1,10 @@
+---
+import ComponentPage from '../../../components/ComponentPage.astro';
+import { documented } from '../../../data/catalog.js';
+
+export function getStaticPaths() {
+  return documented.map((data) => ({ params: { slug: data.slug }, props: { data } }));
+}
+---
+
+<ComponentPage data={Astro.props.data} lang="en" />

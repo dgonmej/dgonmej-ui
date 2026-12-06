@@ -1,0 +1,152 @@
+---
+/*
+ * Marco de la documentación: cabecera con la barra de la librería (la misma marca que la demo), pie
+ * compartido y metadatos (canonical, hreflang entre idiomas, Open Graph y datos estructurados).
+ * Los componentes que se ven son los de la propia librería, cargados desde src/ (site/scripts/docs.js).
+ */
+import '../../src/tokens/tokens.css';
+import '../../demo/brand.css';
+import '../../demo/footer.css';
+import '../styles/docs.css';
+import { version } from '../../package.json';
+import { routes, ui } from '../lib/i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+  title: string;
+  description: string;
+  /** Ruta de esta página en cada idioma (para hreflang y el cambio de idioma) */
+  alternates: { es: string; en: string };
+  /** Sección activa de la barra */
+  section?: 'start' | 'components';
+  schema?: Record<string, unknown>;
+}
+
+const { lang, title, description, alternates, section, schema } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const site = Astro.site!;
+const canonical = new URL(alternates[lang], site).href;
+const fullTitle = `${title} | dgonmej-ui`;
+const r = routes[lang];
+
+const nav = [
+  { id: 'start', href: r.start, text: t.nav.start },
+  { id: 'components', href: r.components, text: t.nav.components },
+  { id: 'playground', href: '/playground.html', text: t.nav.playground },
+];
+// En el móvil no cabe todo en la barra: un menú con las secciones y el cambio de idioma
+const menuItems = [
+  ...nav.map((n) => ({ value: n.href, label: n.text })),
+  { separator: true },
+  { value: alternates[other], label: t.switchLang },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  ...schema,
+  inLanguage: lang,
+  url: canonical,
+  isPartOf: {
+    '@type': 'SoftwareSourceCode',
+    name: 'dgonmej-ui',
+    url: 'https://ui.dgonmej.com/',
+    codeRepository: 'https://github.com/dgonmej/dgonmej-ui',
+    programmingLanguage: 'JavaScript',
+    license: 'https://opensource.org/licenses/MIT',
+    version,
+    author: { '@type': 'Person', name: 'Diego González', url: 'https://dgonmej.com/' },
+  },
+});
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Diego González" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={new URL(alternates.es, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, site).href} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="dgonmej-ui" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:locale:alternate" content={ui[other].locale} />
+    <meta property="og:image" content="https://ui.dgonmej.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@dgonmej" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://ui.dgonmej.com/og.png" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{t.skip}</a>
+    <header class="site-header">
+      <dgonmej-ui-nav-bar style="--ui-nav-bar-max-width: 1200px">
+        <a slot="leading" class="brand" href="/" aria-label={t.home}>
+          <span class="brand-mark" aria-hidden="true"><span>dg</span></span>
+          <span class="brand-name" aria-hidden="true">dgonmej<span class="brand-ui">ui</span></span>
+        </a>
+        {
+          nav.map((n) => (
+            <dgonmej-ui-button slot="trailing" class="wide-only" variant="ghost" size="small" href={n.href} current={n.id === section ? 'page' : undefined}>
+              {n.text}
+            </dgonmej-ui-button>
+          ))
+        }
+        <dgonmej-ui-button slot="trailing" class="wide-only" variant="ghost" size="small" href={alternates[other]} label={t.switchLangLabel} lang={other}>
+          {t.switchLangShort}
+        </dgonmej-ui-button>
+        <dgonmej-ui-theme-toggle slot="trailing" compact class="wide-only"></dgonmej-ui-theme-toggle>
+        <dgonmej-ui-theme-toggle slot="trailing" variant="button" class="narrow-only"></dgonmej-ui-theme-toggle>
+        <dgonmej-ui-menu slot="trailing" class="narrow-only" label={t.nav.components} placement="bottom-end" data-nav-menu data-props={JSON.stringify({ items: menuItems })}>
+          <dgonmej-ui-button slot="trigger" variant="ghost" icon label={t.nav.components}>
+            <dgonmej-ui-icon name="list" size="20"></dgonmej-ui-icon>
+          </dgonmej-ui-button>
+        </dgonmej-ui-menu>
+      </dgonmej-ui-nav-bar>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer" style="--footer-max: 1200px">
+      <span class="version">v{version}</span>
+      <p class="made-with">
+        {t.footerMade}
+        <span class="heart" role="img" aria-label={t.footerLove}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+            ><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+            ></path></svg
+          >
+        </span>
+        {t.footerBy} <strong>Diego González</strong>
+      </p>
+      <p class="copy">© {new Date().getFullYear()}<a href="https://dgonmej.com/legal/">{t.legal}</a></p>
+    </footer>
+    <div class="to-top" data-to-top>
+      <dgonmej-ui-button variant="glass" icon label={t.toTop}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          ><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg
+        >
+      </dgonmej-ui-button>
+    </div>
+
+    <script>
+      import '../scripts/docs.js';
+    </script>
+  </body>
+</html>

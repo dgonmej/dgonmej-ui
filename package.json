@@ -40,13 +40,16 @@
     "build": "vite build",
     "prepare": "vite build",
     "build:demo": "vite build --config vite.demo.config.js",
-    "comprobar-lock": "scripts/check-lock.sh"
+    "comprobar-lock": "scripts/check-lock.sh",
+    "dev:docs": "astro dev --port 4340",
+    "build:site": "npm run build:demo && astro build && node scripts/juntar-web.mjs"
   },
   "dependencies": {
     "lit": "^3.2.0"
   },
   "devDependencies": {
     "@fontsource/sora": "^5.3.0",
-    "vite": "^5.4.0"
+    "astro": "7.4.13",
+    "vite": "8.3.8"
   }
 }
