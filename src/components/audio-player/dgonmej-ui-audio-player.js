@@ -400,6 +400,22 @@ export class DgonmejUiAudioPlayer extends LitElement {
         }
       }
 
+      /* En contenedores estrechos, la posición va en su propia fila, encima de los botones:
+         junto a reproducir, el volumen y la luna no le quedaría sitio para usarse */
+      @container (max-width: 419px) {
+        :host(:not([live])) .controls {
+          flex-wrap: wrap;
+          row-gap: var(--ui-space-2, 8px);
+        }
+        .position {
+          flex: 1 1 100%;
+          order: -1;
+        }
+        :host(:not([live])) .volume {
+          flex: 1;
+        }
+      }
+
       /* Mini reproductor */
       :host([variant='compact']) .content {
         grid-template-columns: auto minmax(0, 1fr) auto;
