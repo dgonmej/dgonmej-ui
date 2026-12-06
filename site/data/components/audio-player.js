@@ -51,14 +51,14 @@ export default {
       },
       narrow: true,
       html: {
-        es: `<dgonmej-ui-audio-player heading="Atardecer en Lima" subheading="Sesión acústica" src="${sample}" artwork="${cover}" volume-key="docs-volumen"></dgonmej-ui-audio-player>`,
-        en: `<dgonmej-ui-audio-player heading="Lime sunset" subheading="Acoustic session" src="${sample}" artwork="${cover}" volume-key="docs-volume"></dgonmej-ui-audio-player>`,
+        es: `<dgonmej-ui-audio-player heading="Atardecer en Lima" subheading="Sesión acústica" src="${sample}" artwork="${cover}" volume-key="docs-volumen" sleep></dgonmej-ui-audio-player>`,
+        en: `<dgonmej-ui-audio-player heading="Lime sunset" subheading="Acoustic session" src="${sample}" artwork="${cover}" volume-key="docs-volume" sleep></dgonmej-ui-audio-player>`,
       },
       code: {
         es: `<dgonmej-ui-audio-player heading="Atardecer en Lima" subheading="Sesión acústica"
-  src="/audio/atardecer.m4a" artwork="/audio/portada.jpg" volume-key="volumen"></dgonmej-ui-audio-player>`,
+  src="/audio/atardecer.m4a" artwork="/audio/portada.jpg" volume-key="volumen" sleep></dgonmej-ui-audio-player>`,
         en: `<dgonmej-ui-audio-player heading="Lime sunset" subheading="Acoustic session"
-  src="/audio/sunset.m4a" artwork="/audio/cover.jpg" volume-key="volume"></dgonmej-ui-audio-player>`,
+  src="/audio/sunset.m4a" artwork="/audio/cover.jpg" volume-key="volume" sleep></dgonmej-ui-audio-player>`,
       },
       log: true,
     },
