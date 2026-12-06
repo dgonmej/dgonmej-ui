@@ -3,12 +3,22 @@
  * site/data/components/ tiene página propia; el resto enlaza a su sección del playground.
  */
 import button from './components/button.js';
+import badge from './components/badge.js';
+import avatar from './components/avatar.js';
+import icon from './components/icon.js';
 import textField from './components/text-field.js';
+import textarea from './components/textarea.js';
+import markdownField from './components/markdown-field.js';
+import select from './components/select.js';
+import switchData from './components/switch.js';
+import checkbox from './components/checkbox.js';
+import radioGroup from './components/radio-group.js';
+import segmentedControl from './components/segmented-control.js';
 import menu from './components/menu.js';
 import audioPlayer from './components/audio-player.js';
 
 /** Componentes con página propia, en el orden de la barra lateral */
-export const documented = [button, textField, menu, audioPlayer];
+export const documented = [button, badge, avatar, icon, textField, textarea, markdownField, select, switchData, checkbox, radioGroup, segmentedControl, menu, audioPlayer];
 
 export const groups = [
   {

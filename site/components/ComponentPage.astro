@@ -46,7 +46,8 @@ const typeOf = (p: any) => {
   return { String: 'string', Boolean: 'boolean', Number: 'number', Array: 'array', Object: 'object' }[p.type as string] ?? 'object';
 };
 const isPropOnly = (p: any) => p.attribute === null || p.type === 'Array' || p.type === 'Object';
-const defaultOf = (p: any) => (p.default === null || p.default === "''" || p.default === 'null' ? '—' : p.default);
+// El valor por defecto sale del constructor; si es una constante, el dato puede darlo a mano (`default`)
+const defaultOf = (p: any) => data.props[p.name].default ?? ([null, "''", 'null', 'undefined'].includes(p.default) ? '—' : p.default);
 const toc = [
   { id: 'ejemplos', text: t.examples },
   { id: 'uso', text: t.usage },
