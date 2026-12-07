@@ -135,7 +135,7 @@ const jsonLd = JSON.stringify({
         </span>
         {t.footerBy} <strong>Diego González</strong>
       </p>
-      <p class="copy">© {new Date().getFullYear()}<a href="https://dgonmej.com/legal/">{t.legal}</a></p>
+      <p class="copy">© {new Date().getFullYear()}<a href={lang === 'en' ? 'https://dgonmej.com/en/legal/' : 'https://dgonmej.com/legal/'}>{t.legal}</a></p>
     </footer>
     <div class="to-top" data-to-top>
       <dgonmej-ui-button variant="glass" icon label={t.toTop}>
