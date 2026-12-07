@@ -58,9 +58,9 @@ export default {
 <dgonmej-ui-button variant="secondary" data-call='${JSON.stringify({ target: '#galleta', method: 'show' })}'>Galleta</dgonmej-ui-button>
 <dgonmej-ui-button variant="secondary" data-call='${JSON.stringify({ target: '#corazon', method: 'show' })}'>Corazón</dgonmej-ui-button>
 <dgonmej-ui-button variant="secondary" data-call='${JSON.stringify({ target: '#vinilo', method: 'show' })}'>Vinilo</dgonmej-ui-button>`,
-        en: `<dgonmej-ui-cookie-notice id="cookie" href="https://dgonmej.com/legal/" ${DOCS}></dgonmej-ui-cookie-notice>
-<dgonmej-ui-cookie-notice id="heart" shape="heart" href="https://dgonmej.com/legal/" ${DOCS}></dgonmej-ui-cookie-notice>
-<dgonmej-ui-cookie-notice id="vinyl" shape="vinyl" href="https://dgonmej.com/legal/" ${DOCS}></dgonmej-ui-cookie-notice>
+        en: `<dgonmej-ui-cookie-notice id="cookie" href="https://dgonmej.com/en/legal/" ${DOCS}></dgonmej-ui-cookie-notice>
+<dgonmej-ui-cookie-notice id="heart" shape="heart" href="https://dgonmej.com/en/legal/" ${DOCS}></dgonmej-ui-cookie-notice>
+<dgonmej-ui-cookie-notice id="vinyl" shape="vinyl" href="https://dgonmej.com/en/legal/" ${DOCS}></dgonmej-ui-cookie-notice>
 <dgonmej-ui-button variant="secondary" data-call='${JSON.stringify({ target: '#cookie', method: 'show' })}'>Cookie</dgonmej-ui-button>
 <dgonmej-ui-button variant="secondary" data-call='${JSON.stringify({ target: '#heart', method: 'show' })}'>Heart</dgonmej-ui-button>
 <dgonmej-ui-button variant="secondary" data-call='${JSON.stringify({ target: '#vinyl', method: 'show' })}'>Vinyl</dgonmej-ui-button>`,
