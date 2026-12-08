@@ -58,7 +58,13 @@ jobs:
           free_apt() { sudo pkill -x apt-get || true; for _ in {1..20}; do sudo pgrep -x 'apt-get|dpkg' >/dev/null || break; sleep 1; done; sudo dpkg --configure -a || true; }
           retry() { for i in 1 2 3; do timeout --kill-after=10 "$1" "${@:2}" && return 0; echo "::warning::Intento $i de «${*:2}» fallido o colgado; se reintenta"; free_apt; sleep 5; done; return 1; }
           packages=~/.cache/webkit-packages
-          if [ "$CACHED" = true ] && sudo DEBIAN_FRONTEND=noninteractive timeout 120 apt-get install -y --no-download --no-install-recommends "$packages"/*.deb; then
+          # Sin repositorios, apt-get solo puede usar los archivos de la caché
+          from_cache() {
+            local lists; lists=$(mktemp -d); mkdir "$lists/partial"
+            sudo DEBIAN_FRONTEND=noninteractive timeout 120 apt-get install -y --no-install-recommends \
+              -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null -o Dir::State::Lists="$lists" "$packages"/*.deb
+          }
+          if [ "$CACHED" = true ] && from_cache; then
             echo "Paquetes instalados desde la caché, sin descargas"
           else
             [ "$CACHED" != true ] || { echo "::warning::Los paquetes de la caché no se han podido instalar; se descargan"; free_apt; }
