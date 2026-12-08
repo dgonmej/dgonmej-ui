@@ -29,23 +29,45 @@ jobs:
         run: npm run build
       - name: Compilar la web (demo, playground y documentación)
         run: npm run build:site
-      # El navegador se guarda en caché por versión de Playwright. La descarga a veces se queda colgada
-      # (sobre todo la de FFmpeg, DG-62): cada intento tiene un tiempo límite y se reintenta solo.
-      - name: Versión de Playwright
-        id: playwright
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      # El navegador y los paquetes de Ubuntu que necesita se guardan en caché, para no depender de los
+      # servidores de Ubuntu en cada ejecución (DG-91). Los paquetes dependen también de la versión de la
+      # imagen de GitHub: cuando la cambian (más o menos cada semana) se descargan una vez y se guardan de nuevo.
+      - name: Versiones de Playwright y de la imagen
+        id: versions
+        run: |
+          echo "playwright=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+          echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
       - name: Caché del navegador
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-webkit-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-webkit-${{ runner.os }}-${{ steps.versions.outputs.playwright }}
+      - name: Caché de los paquetes de Ubuntu
+        id: packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/webkit-packages
+          key: webkit-packages-${{ steps.versions.outputs.image }}-${{ steps.versions.outputs.playwright }}
       - name: Navegador para los tests (WebKit, el de Safari)
         timeout-minutes: 14
+        env:
+          CACHED: ${{ steps.packages.outputs.cache-hit }}
         run: |
+          # Las descargas a veces se quedan colgadas (DG-62): cada intento tiene un tiempo límite y se reintenta solo.
           # apt-get corre como root y «timeout» no puede pararlo: si se queda vivo, bloquea el siguiente intento
           free_apt() { sudo pkill -x apt-get || true; for _ in {1..20}; do sudo pgrep -x 'apt-get|dpkg' >/dev/null || break; sleep 1; done; sudo dpkg --configure -a || true; }
           retry() { for i in 1 2 3; do timeout --kill-after=10 "$1" "${@:2}" && return 0; echo "::warning::Intento $i de «${*:2}» fallido o colgado; se reintenta"; free_apt; sleep 5; done; return 1; }
-          retry 180 npx playwright install-deps webkit
+          packages=~/.cache/webkit-packages
+          if [ "$CACHED" = true ] && sudo DEBIAN_FRONTEND=noninteractive timeout 120 apt-get install -y --no-download --no-install-recommends "$packages"/*.deb; then
+            echo "Paquetes instalados desde la caché, sin descargas"
+          else
+            [ "$CACHED" != true ] || { echo "::warning::Los paquetes de la caché no se han podido instalar; se descargan"; free_apt; }
+            sudo apt-get clean
+            echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99keep-packages >/dev/null
+            retry 180 npx playwright install-deps webkit
+            mkdir -p "$packages"
+            cp /var/cache/apt/archives/*.deb "$packages"/
+          fi
           retry 120 npx playwright install webkit
       - name: Tests de los componentes
         run: npm run test:e2e
