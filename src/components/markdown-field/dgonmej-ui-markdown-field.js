@@ -613,9 +613,9 @@ export class DgonmejUiMarkdownField extends LitElement {
     this.value = '';
   }
 
-  focus() {
-    if (this.mode === 'preview') this.renderRoot.querySelector('.tab')?.focus();
-    else this._ta?.focus();
+  focus(options) {
+    if (this.mode === 'preview') this.renderRoot?.querySelector('.tab')?.focus(options);
+    else this._ta?.focus(options);
   }
 
   /** Cambia entre escribir y la vista previa, sin saltos de altura. */

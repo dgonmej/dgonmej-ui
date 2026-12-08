@@ -45,6 +45,9 @@ export default {
     },
   },
   events: { 'ui-change': { detail: '{ value }', es: 'Al elegir otro segmento.', en: 'When another segment is chosen.' } },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al segmento elegido. Admite las opciones del `focus()` nativo.', en: 'Moves focus to the chosen segment. Takes the native `focus()` options.' },
+  ],
   parts: {
     control: { es: 'El carril completo.', en: 'The whole track.' },
     segment: { es: 'Cada segmento.', en: 'Each segment.' },

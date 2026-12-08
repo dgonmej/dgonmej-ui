@@ -25,6 +25,9 @@ export default {
     'ui-input': { detail: '{ value }', es: 'Con cada tecla.', en: 'On every keystroke.' },
     'ui-change': { detail: '{ value }', es: 'Al confirmar el valor (al salir del campo).', en: 'When the value is committed (on blur).' },
   },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
+  ],
   parts: {
     field: { es: 'La caja del campo.', en: 'The field box.' },
     textarea: { es: 'El `<textarea>` nativo.', en: 'The native `<textarea>`.' },

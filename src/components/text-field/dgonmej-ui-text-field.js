@@ -335,8 +335,8 @@ export class DgonmejUiTextField extends LitElement {
     this.value = '';
   }
 
-  focus() {
-    this.renderRoot.querySelector('input')?.focus();
+  focus(options) {
+    this.renderRoot?.querySelector('input')?.focus(options);
   }
 
   get _input() {

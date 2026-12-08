@@ -128,6 +128,11 @@ export class DgonmejUiSwitch extends LitElement {
     if (changed.has('checked')) this._internals.setFormValue(this.checked ? 'on' : null);
   }
 
+  /** Lleva el foco al control interno. */
+  focus(options) {
+    this.renderRoot?.querySelector('button')?.focus(options);
+  }
+
   render() {
     return html`
       <button

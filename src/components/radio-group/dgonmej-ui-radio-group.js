@@ -166,6 +166,12 @@ export class DgonmejUiRadioGroup extends LitElement {
     if (changed.has('value')) this._internals.setFormValue(this.value || null);
   }
 
+  /** Lleva el foco a la opcion elegida o, si no hay, a la primera disponible. */
+  focus(options) {
+    const root = this.renderRoot;
+    (root?.querySelector('input:checked:not(:disabled)') ?? root?.querySelector('input:not(:disabled)'))?.focus(options);
+  }
+
   render() {
     return html`
       <fieldset part="group" ?disabled=${this.disabled}>

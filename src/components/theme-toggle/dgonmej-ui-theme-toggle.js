@@ -74,6 +74,11 @@ export class DgonmejUiThemeToggle extends LitElement {
     instances.delete(this);
   }
 
+  /** Lleva el foco al control interno. */
+  focus(options) {
+    this.renderRoot?.querySelector('dgonmej-ui-button, dgonmej-ui-segmented-control')?.focus(options);
+  }
+
   render() {
     if (this.variant === 'button') {
       return html`

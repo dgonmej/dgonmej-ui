@@ -34,6 +34,9 @@ export default {
     variant: { values: ['filled', 'outlined'], es: 'filled: relleno suave; outlined: borde fino.', en: 'filled: soft fill; outlined: thin border.' },
   },
   events: { 'ui-change': { detail: '{ value }', es: 'Al elegir otra opción.', en: 'When another option is chosen.' } },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
+  ],
   parts: {
     field: { es: 'La caja del campo.', en: 'The field box.' },
     select: { es: 'El `<select>` nativo.', en: 'The native `<select>`.' },

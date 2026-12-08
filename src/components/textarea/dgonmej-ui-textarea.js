@@ -186,8 +186,8 @@ export class DgonmejUiTextarea extends LitElement {
     this.value = '';
   }
 
-  focus() {
-    this.renderRoot.querySelector('textarea')?.focus();
+  focus(options) {
+    this.renderRoot?.querySelector('textarea')?.focus(options);
   }
 
   render() {

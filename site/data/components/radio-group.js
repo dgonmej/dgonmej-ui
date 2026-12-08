@@ -30,6 +30,9 @@ export default {
     disabled: { es: 'Desactiva todo el grupo.', en: 'Disables the whole group.' },
   },
   events: { 'ui-change': { detail: '{ value }', es: 'Al elegir otra opción.', en: 'When another option is chosen.' } },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco a la opción elegida o, si no hay, a la primera disponible. Admite las opciones del `focus()` nativo.', en: 'Moves focus to the chosen option or, if there is none, to the first available one. Takes the native `focus()` options.' },
+  ],
   parts: {
     group: { es: 'El contenedor del grupo.', en: 'The group container.' },
     option: { es: 'Cada opción.', en: 'Each option.' },

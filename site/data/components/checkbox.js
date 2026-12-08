@@ -13,6 +13,9 @@ export default {
     value: { es: 'Valor que se envía si está marcada.', en: 'Value submitted when checked.' },
   },
   events: { 'ui-change': { detail: '{ checked }', es: 'Al marcar o desmarcar.', en: 'When checked or unchecked.' } },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
+  ],
   parts: { box: { es: 'El cuadrado de la casilla.', en: 'The checkbox square.' } },
   slots: [{ name: '', es: 'La etiqueta (puede llevar enlaces).', en: 'The label (it can contain links).' }],
   examples: [

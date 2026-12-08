@@ -13,6 +13,9 @@ export default {
     size: { values: ['small', 'medium'], es: 'Tamaño.', en: 'Size.' },
   },
   events: { 'ui-change': { detail: '{ checked }', es: 'Al cambiar.', en: 'When toggled.' } },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
+  ],
   parts: {
     track: { es: 'El carril.', en: 'The track.' },
     thumb: { es: 'La bola que se desliza.', en: 'The sliding thumb.' },
