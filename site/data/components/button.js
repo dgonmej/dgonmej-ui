@@ -45,6 +45,9 @@ export default {
   events: {
     'ui-click': { detail: null, es: 'Al pulsarlo, con ratón, toque o teclado. No salta si está desactivado.', en: 'When pressed by mouse, touch or keyboard. Not fired while disabled.' },
   },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
+  ],
   parts: {
     control: { es: 'El `<button>` o `<a>` interno: fondo, borde, radio y tipografía.', en: 'The inner `<button>` or `<a>`: background, border, radius and type.' },
   },

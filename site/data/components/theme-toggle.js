@@ -25,6 +25,7 @@ export default {
   },
   parts: {},
   methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
     {
       name: 'applyTheme(tema)',
       es: 'Función exportada del módulo (no un método del elemento): aplica y guarda un tema sin pasar por el control, y sincroniza los selectores de la página.',

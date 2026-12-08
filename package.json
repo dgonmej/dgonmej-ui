@@ -42,6 +42,7 @@
     "build:demo": "vite build --config vite.demo.config.js",
     "comprobar-lock": "scripts/check-lock.sh",
     "dev:docs": "astro dev --port 4340",
+    "test:e2e": "playwright test",
     "build:site": "npm run build:demo && astro build && node scripts/juntar-web.mjs"
   },
   "dependencies": {
@@ -49,6 +50,7 @@
   },
   "devDependencies": {
     "@fontsource/sora": "^5.3.0",
+    "@playwright/test": "1.65.1",
     "astro": "7.4.13",
     "vite": "8.3.8"
   }

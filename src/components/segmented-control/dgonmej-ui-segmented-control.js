@@ -137,6 +137,11 @@ export class DgonmejUiSegmentedControl extends LitElement {
     if (changed.has('value') && this.name) this._internals.setFormValue(this.value);
   }
 
+  /** Lleva el foco al segmento elegido. */
+  focus(options) {
+    this.renderRoot?.querySelector('button[tabindex="0"]')?.focus(options);
+  }
+
   render() {
     const index = Math.max(0, this.options.findIndex((o) => o.value === this.value));
     return html`

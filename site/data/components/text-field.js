@@ -40,6 +40,9 @@ export default {
     'ui-input': { detail: '{ value }', es: 'Con cada tecla.', en: 'On every keystroke.' },
     'ui-change': { detail: '{ value }', es: 'Al confirmar el valor: al salir del campo, con Intro o al vaciarlo con el botón.', en: 'When the value is committed: on blur, on Enter or when cleared with the button.' },
   },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al control. Admite las opciones del `focus()` nativo, como `preventScroll`.', en: 'Moves focus to the control. Takes the native `focus()` options, such as `preventScroll`.' },
+  ],
   parts: {
     field: { es: 'La caja del campo (fondo, borde y radio).', en: 'The field box (background, border and radius).' },
     input: { es: 'El `<input>` nativo.', en: 'The native `<input>`.' },

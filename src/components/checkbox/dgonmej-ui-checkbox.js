@@ -119,6 +119,11 @@ export class DgonmejUiCheckbox extends LitElement {
     }
   }
 
+  /** Lleva el foco al control interno. */
+  focus(options) {
+    this.renderRoot?.querySelector('input')?.focus(options);
+  }
+
   render() {
     return html`
       <label>

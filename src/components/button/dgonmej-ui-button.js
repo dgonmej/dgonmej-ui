@@ -201,6 +201,11 @@ export class DgonmejUiButton extends LitElement {
     this.label = '';
   }
 
+  /** Lleva el foco al control interno. */
+  focus(options) {
+    this.renderRoot?.querySelector('.control')?.focus(options);
+  }
+
   render() {
     if (this.href) {
       return html`

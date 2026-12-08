@@ -39,6 +39,9 @@ export default {
     'ui-change': { detail: '{ value }', es: 'Al confirmar el valor.', en: 'When the value is committed.' },
     'ui-mode': { detail: '{ mode }', es: 'Al cambiar entre escribir y vista previa.', en: 'When switching between write and preview.' },
   },
+  methods: [
+    { name: 'focus(options)', es: 'Lleva el foco al texto o, en la vista previa, a las pestañas. Admite las opciones del `focus()` nativo.', en: 'Moves focus to the text or, in the preview, to the tabs. Takes the native `focus()` options.' },
+  ],
   parts: {
     field: { es: 'La caja del campo.', en: 'The field box.' },
     toolbar: { es: 'La barra de formato.', en: 'The format bar.' },

@@ -147,6 +147,11 @@ export class DgonmejUiSelect extends LitElement {
     if (changed.has('value')) this._internals.setFormValue(this.value || null);
   }
 
+  /** Lleva el foco al control interno. */
+  focus(options) {
+    this.renderRoot?.querySelector('select')?.focus(options);
+  }
+
   render() {
     const helperId = `${this._id}-helper`;
     return html`
