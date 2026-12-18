@@ -26,7 +26,7 @@
 - [ ] Contraste AA (4.5:1 texto, 3:1 UI), tambien sobre gradientes/vidrio.
 - [ ] `:focus-visible` claro y navegacion completa por teclado.
 - [ ] Semantica nativa o roles/ARIA correctos.
-- [ ] Probado a 375px y en escritorio.
+- [ ] Sin desbordes entre 320 y 1280 px.
 
 ## API e integracion
 - [ ] Propiedades, eventos `ui-*` y parts documentados en el JSDoc.

@@ -7,23 +7,13 @@ description: Crear o modificar componentes Lit de dgonmej-ui (dgonmej-ui-*) con 
 
 Guia para construir componentes de dgonmej-ui. La direccion visual esta en la skill global `ui-design` y las reglas de tokens en `CLAUDE.md`; esta skill es el proceso.
 
-## 1. Entender antes de disenar
+## 1. Antes de escribir codigo
 
-- Que problema resuelve el componente, donde se usara (web, movil, ambos) y que estados tiene (reposo, hover, pulsado, foco, deshabilitado, cargando, vacio, error).
-- Revisar los componentes existentes en `src/components/` para reutilizar patrones (p. ej. el carrusel compone `dgonmej-ui-button`).
+- Tener claro que problema resuelve, donde se usara (web, movil, ambos) y que estados tiene (reposo, hover, pulsado, foco, deshabilitado, cargando, vacio, error).
+- Reutilizar patrones de `src/components/` (p. ej. el carrusel compone `dgonmej-ui-button`).
+- Si faltan tokens, anadirlos a `src/tokens/tokens.css` con variante oscura.
 
-## 2. Plan de diseno breve (antes de escribir codigo)
-
-Escribir en pocas lineas:
-- **Jerarquia**: que es contenido y que es control.
-- **Tokens** que usa y cuales faltan (anadirlos a `src/tokens/tokens.css` con variante oscura).
-- **Material**: superficie solida o translucida (solo controles flotantes).
-- **Momento de movimiento**: la unica animacion que define al componente y que comunica.
-- **Elemento memorable**: un detalle con caracter (un gradiente sutil, un brillo, una transicion de forma). Quitar cualquier otro adorno que no aporte.
-
-Revisar el plan: si algo suena a plantilla generica (gradiente indigo, tarjeta con sombra estandar, hover en todo), cambiarlo.
-
-## 3. Implementar
+## 2. Implementar
 
 Partir de `reference/component-template.js`. Reglas:
 - Archivo `src/components/<nombre>/dgonmej-ui-<nombre>.js`, clase `DgonmejUi<Nombre>`, `customElements.define('dgonmej-ui-<nombre>', ...)`.
@@ -37,22 +27,12 @@ Partir de `reference/component-template.js`. Reglas:
 - Exponer `::part()` en las piezas que el consumidor pueda querer personalizar.
 - Incluir siempre: `:focus-visible`, `@media (hover: hover)`, `@media (prefers-reduced-motion: reduce)` y fallback de `backdrop-filter` si se usa.
 
-## 4. Integrar
+## 3. Integrar
 
 - Exportarlo en `src/index.js`.
 - Anadir una seccion en `demo/index.html` con todas sus variantes y estados, y registrar sus eventos en el log de la demo.
 - Actualizar el README si cambia la API publica.
 
-## 5. Verificar en el navegador
+## 4. Verificar
 
-Con la preview `dgonmej-ui-demo` (`/demo/`):
-- Consola sin errores.
-- Modo claro y oscuro (`data-theme="dark"`).
-- Ancho movil (375px) y escritorio.
-- Teclado: tabular, activar, ver el foco.
-- Movimiento reducido.
-- Captura de pantalla y critica honesta frente a `reference/checklist.md`; iterar hasta cumplirlo.
-
-## 6. Cerrar
-
-Resumir que se ha hecho y como se ha verificado. **No hacer commit sin pedir permiso** (regla global).
+En la preview `dgonmej-ui-demo` (`/demo/`, oscuro con `data-theme="dark"`), repasar lo que afecte al cambio de `reference/checklist.md`.
