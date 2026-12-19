@@ -43,6 +43,8 @@ npm run dev
 - **`/demo/playground.html`**: cambia las opciones de cada componente en vivo, prueba el color
   de acento y la redondez global, y copia el HTML, JS y CSS resultantes.
 
+La configuración de nginx (ya con el certificado de Certbot) y sus cabeceras de seguridad están en `deploy/`. Es una copia: si cambia en el servidor, se actualiza aquí.
+
 ## Documentación
 
 Una página por componente, en español y en inglés, con ejemplos en vivo, la API completa
