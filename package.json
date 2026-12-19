@@ -53,5 +53,8 @@
     "@playwright/test": "1.66.0",
     "astro": "7.5.0",
     "vite": "8.4.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
