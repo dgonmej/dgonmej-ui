@@ -16,8 +16,13 @@ export class DgonmejUiSheet extends DgonmejUiDialog {
       }
 
       @media (max-width: 639px) {
-        dialog {
+        /* También con size: sus anchos en el diálogo son más específicos que «dialog» */
+        dialog,
+        :host([size]) dialog {
           width: 100%;
+        }
+
+        dialog {
           max-width: none;
           max-height: calc(100dvh - var(--ui-space-8, 32px) - env(safe-area-inset-top));
           margin: auto 0 0;
