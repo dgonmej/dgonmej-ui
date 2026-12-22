@@ -1,16 +1,16 @@
-/* El ancho de la hoja según la pantalla y su tamaño (UI-15) */
+/* The sheet's width depending on the screen and its size (UI-15) */
 import { expect, test } from '@playwright/test';
 
 const SIZES = [undefined, 'small', 'large'];
 
-/** Abre una hoja y devuelve sus márgenes a los lados y su ancho, sin contar la animación */
+/** Opens a sheet and returns its side margins and its width, ignoring the animation */
 async function open(page, size, width) {
   await page.setViewportSize({ width, height: 700 });
   await page.goto('/e2e/page.html');
   return page.evaluate(async (size) => {
     await customElements.whenDefined('dgonmej-ui-sheet');
     const sheet = document.createElement('dgonmej-ui-sheet');
-    sheet.heading = 'Filtros';
+    sheet.heading = 'Filters';
     if (size) sheet.size = size;
     document.querySelector('main').append(sheet);
     await sheet.updateComplete;
@@ -24,13 +24,13 @@ async function open(page, size, width) {
 
 for (const size of SIZES) {
   for (const width of [320, 639]) {
-    test(`en móvil ocupa todo el ancho: size ${size ?? 'sin indicar'}, ${width} px`, async ({ page }) => {
+    test(`on mobile it takes the full width: size ${size ?? 'not set'}, ${width} px`, async ({ page }) => {
       expect(await open(page, size, width)).toEqual({ left: 0, right: 0, width });
     });
   }
 }
 
-test('en escritorio va centrada y con el ancho de su tamaño', async ({ page }) => {
+test('on desktop it is centred and has the width of its size', async ({ page }) => {
   const widths = [];
   for (const size of SIZES) {
     const box = await open(page, size, 1280);

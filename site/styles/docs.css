@@ -1,6 +1,6 @@
 /*
- * Estilos de la documentación. Todo sale de los tokens de la librería (src/tokens/tokens.css), como en la
- * demo. Elemento propio: el «lienzo» punteado de las vistas previas, como una mesa de diseño.
+ * Documentation styles. Everything comes from the library's tokens (src/tokens/tokens.css), as in the
+ * demo. Own element: the dotted «canvas» of the previews, like a design table.
  */
 *,
 *::before,
@@ -30,7 +30,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Fondo del lienzo: gris claro en claro; gris elevado en oscuro (igual que la demo) */
+/* Canvas background: light grey in light mode; elevated grey in dark mode (same as the demo) */
 :root {
   --preview-bg: var(--ui-color-background);
   --preview-dot: var(--ui-color-separator);
@@ -87,7 +87,7 @@ code {
   z-index: 1000;
 }
 
-/* En pantallas estrechas la barra usa el menú */
+/* On narrow screens the bar uses the menu */
 .narrow-only {
   display: none;
 }
@@ -105,7 +105,7 @@ dgonmej-ui-button[current]::part(control) {
   color: var(--ui-color-primary-text);
 }
 
-/* ---------- Marco: barra lateral + contenido ---------- */
+/* ---------- Frame: sidebar + content ---------- */
 .docs-shell {
   display: grid;
   gap: var(--ui-space-8);
@@ -187,7 +187,7 @@ dgonmej-ui-button[current]::part(control) {
   padding-top: var(--ui-space-6);
 }
 
-/* ---------- Tipografía ---------- */
+/* ---------- Typography ---------- */
 h1,
 h2,
 h3 {
@@ -226,7 +226,7 @@ li {
   color: var(--ui-color-text-muted);
 }
 
-/* ---------- Cabecera de página ---------- */
+/* ---------- Page header ---------- */
 .page-head {
   padding-bottom: var(--ui-space-2);
 }
@@ -268,7 +268,7 @@ li {
   margin-top: var(--ui-space-6);
 }
 
-/* Índice de la página: píldoras que saltan de línea */
+/* Page index: pills that wrap */
 .toc {
   display: flex;
   flex-wrap: wrap;
@@ -297,7 +297,7 @@ li {
   }
 }
 
-/* ---------- Ejemplos ---------- */
+/* ---------- Examples ---------- */
 .example h3 {
   margin-bottom: var(--ui-space-1);
 }
@@ -352,7 +352,7 @@ li {
   width: min(100%, 360px);
 }
 
-/* Fondo de color para enseñar el vidrio, el mismo de la portada de la demo */
+/* Coloured background to show off the glass, the same as the demo's home page */
 .preview-color {
   background-color: transparent;
   background-image:
@@ -408,7 +408,7 @@ li {
   }
 }
 
-/* ---------- Código ---------- */
+/* ---------- Code ---------- */
 .code {
   border-top: 1px solid var(--ui-color-separator);
 }
@@ -449,7 +449,7 @@ section > .code,
   outline-offset: -2px;
 }
 
-/* Shiki con dos temas: el oscuro se activa igual que el de la librería */
+/* Shiki with two themes: the dark one is activated the same way as the library's */
 [data-theme='dark'] .astro-code,
 [data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
@@ -461,7 +461,7 @@ section > .code,
   }
 }
 
-/* ---------- Tablas de la API ---------- */
+/* ---------- API tables ---------- */
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--ui-color-separator);
@@ -521,7 +521,7 @@ td:last-child {
   min-width: 16rem;
 }
 
-/* ---------- Accesibilidad y paginación ---------- */
+/* ---------- Accessibility and pagination ---------- */
 .a11y,
 .next-list {
   padding-left: 1.2em;
@@ -570,7 +570,7 @@ td:last-child {
   font-weight: 600;
 }
 
-/* ---------- Empezar ---------- */
+/* ---------- Getting started ---------- */
 .step {
   display: inline-grid;
   place-items: center;
@@ -584,7 +584,7 @@ td:last-child {
   vertical-align: 0.2em;
 }
 
-/* ---------- Catálogo ---------- */
+/* ---------- Catalogue ---------- */
 .catalog {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -658,7 +658,7 @@ td:last-child {
   }
 }
 
-/* Pantalla de muestra con scroll propio, para la barra de navegación */
+/* Sample screen with its own scroll, for the navigation bar */
 .demo-screen {
   height: 360px;
   overflow-y: auto;

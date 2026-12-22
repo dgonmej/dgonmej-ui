@@ -9,11 +9,11 @@ let uid = 0;
 
 /**
  * <dgonmej-ui-toast placement="top|bottom|top-start|top-end|bottom-start|bottom-end"></dgonmej-ui-toast>
- * top / bottom: centrado. *-start / *-end: esquinas (izquierda / derecha).
- * Se coloca una vez en la pagina y se usa con:
- *   toast.show('Cambios guardados', { variant: 'success', duration: 3000 });
- * variant: 'info' | 'success' | 'warning' | 'danger'. duration: ms (0 = no se cierra solo).
- * Los avisos 'danger' se anuncian de inmediato; el resto, de forma educada.
+ * top / bottom: centred. *-start / *-end: corners (left / right).
+ * Placed once on the page and used with:
+ *   toast.show('Changes saved', { variant: 'success', duration: 3000 });
+ * variant: 'info' | 'success' | 'warning' | 'danger'. duration: ms (0 = doesn't close on its own).
+ * 'danger' toasts are announced immediately; the rest, politely.
  * Parts: 'toast'
  */
 export class DgonmejUiToast extends LitElement {
@@ -44,7 +44,7 @@ export class DgonmejUiToast extends LitElement {
         bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-4, 16px));
       }
 
-      /* Esquinas: alineados al lado correspondiente */
+      /* Corners: aligned to the corresponding side */
       :host([placement$='-start']),
       :host([placement$='-end']) {
         transform: none;
@@ -62,7 +62,7 @@ export class DgonmejUiToast extends LitElement {
         justify-items: end;
       }
 
-      /* Abajo, el mas nuevo queda pegado al borde */
+      /* At the bottom, the newest one sits against the edge */
       :host([placement^='bottom']) {
         align-content: end;
       }
@@ -160,7 +160,7 @@ export class DgonmejUiToast extends LitElement {
     this._items = [];
   }
 
-  /** Muestra un aviso y devuelve una funcion para cerrarlo antes de tiempo. */
+  /** Shows a toast and returns a function to close it early. */
   show(message, { variant = 'info', duration = 3500 } = {}) {
     const id = ++uid;
     this._items = [...this._items, { id, message, variant, leaving: false }];

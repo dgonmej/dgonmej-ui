@@ -2,8 +2,8 @@ import { LitElement, html, css } from 'lit';
 import { hostBase } from '../../shared/styles.js';
 
 /**
- * <dgonmej-ui-badge variant="neutral|accent|success|warning|danger" size="small|medium|large" dot>Pagada</dgonmej-ui-badge>
- * Etiqueta de estado tintada. `dot` anade un punto del color de la variante.
+ * <dgonmej-ui-badge variant="neutral|accent|success|warning|danger" size="small|medium|large" dot>Paid</dgonmej-ui-badge>
+ * Tinted status label. `dot` adds a dot in the variant's colour.
  * Parts: 'badge'
  */
 export class DgonmejUiBadge extends LitElement {

@@ -3,17 +3,17 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 /**
  * <dgonmej-ui-button variant="primary|secondary|danger|ghost|glass" size="small|medium|large" block icon label="..." disabled>
- * - primary/danger: relleno con gradiente; secondary: tintado; ghost: solo texto;
- *   glass: material translucido para controles flotantes sobre contenido.
- * - size: small (32px, para zonas densas con puntero), medium (44px), large (52px).
- * - block: ocupa todo el ancho disponible.
- * - icon: boton circular para un solo icono (usar `label` como nombre accesible).
- * - href: se comporta como enlace (genera un <a>); `target` opcional. Con `disabled` el
- *   enlace queda inactivo. Sigue emitiendo 'ui-click'.
- * - current: se reenvia como aria-current (p. ej. current="page" en la navegacion).
- * - expanded / haspopup: se reenvian como aria-expanded / aria-haspopup al <button> interno
- *   (los usa dgonmej-ui-menu cuando el boton es su disparador).
- * Evento: 'ui-click' (CustomEvent, sin detail)
+ * - primary/danger: gradient fill; secondary: tinted; ghost: text only;
+ *   glass: translucent material for floating controls over content.
+ * - size: small (32px, for dense pointer areas), medium (44px), large (52px).
+ * - block: takes the full available width.
+ * - icon: circular button for a single icon (use `label` as the accessible name).
+ * - href: behaves as a link (renders an <a>); `target` optional. With `disabled` the
+ *   link becomes inactive. It still emits 'ui-click'.
+ * - current: forwarded as aria-current (e.g. current="page" in navigation).
+ * - expanded / haspopup: forwarded as aria-expanded / aria-haspopup to the inner <button>
+ *   (dgonmej-ui-menu uses them when the button is its trigger).
+ * Event: 'ui-click' (CustomEvent, no detail)
  * Parts: 'control'
  */
 export class DgonmejUiButton extends LitElement {
@@ -101,7 +101,7 @@ export class DgonmejUiButton extends LitElement {
       width: 52px;
     }
 
-    /* Relleno con gradiente + brillo superior */
+    /* Gradient fill + top highlight */
     :host([variant='primary']) .control,
     :host([variant='danger']) .control {
       color: var(--ui-color-primary-contrast, #fff);
@@ -124,7 +124,7 @@ export class DgonmejUiButton extends LitElement {
         0 6px 16px -6px var(--ui-color-danger-glow, rgb(196 0 26 / 0.35));
     }
 
-    /* Tintado: fondo del acento a baja opacidad */
+    /* Tinted: accent background at low opacity */
     :host([variant='secondary']) .control {
       background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.12));
     }
@@ -133,7 +133,7 @@ export class DgonmejUiButton extends LitElement {
       padding-inline: var(--ui-space-3, 12px);
     }
 
-    /* Material translucido (fallback opaco si no hay backdrop-filter) */
+    /* Translucent material (opaque fallback without backdrop-filter) */
     :host([variant='glass']) .control {
       color: var(--ui-material-text, #1d1d1f);
       background: var(--ui-material-bg, rgb(250 250 252 / 0.94));
@@ -201,7 +201,7 @@ export class DgonmejUiButton extends LitElement {
     this.label = '';
   }
 
-  /** Lleva el foco al control interno. */
+  /** Moves the focus to the inner control. */
   focus(options) {
     this.renderRoot?.querySelector('.control')?.focus(options);
   }

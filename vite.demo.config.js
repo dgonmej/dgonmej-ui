@@ -3,16 +3,16 @@ import { resolve } from 'node:path';
 import { copyFileSync, mkdirSync } from 'node:fs';
 
 /**
- * Compila la demo y el playground como web estatica (ui.dgonmej.com).
- * A diferencia de la libreria, aqui Lit si va incluido: es una pagina final.
+ * Builds the demo and the playground as a static site (ui.dgonmej.com).
+ * Unlike the library, Lit is included here: it is a final page.
  */
 export default defineConfig({
   root: resolve(__dirname, 'demo'),
   base: '/',
   plugins: [
     {
-      // Los recursos de ejemplo (avatar, audio y portada) se usan en atributos de componentes que
-      // Vite no procesa: se copian tal cual
+      // The sample assets (avatar, audio and cover) are used in component attributes that
+      // Vite doesn't process: they are copied as is
       name: 'copiar-recursos-demo',
       closeBundle() {
         const out = resolve(__dirname, 'dist-demo');
@@ -22,7 +22,7 @@ export default defineConfig({
     },
   ],
   build: {
-    // La demo usa await en el nivel superior (navegadores actuales)
+    // The demo uses top-level await (current browsers)
     target: 'es2022',
     outDir: resolve(__dirname, 'dist-demo'),
     emptyOutDir: true,

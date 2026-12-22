@@ -3,9 +3,9 @@ import { hostBase } from '../../shared/styles.js';
 
 /**
  * <dgonmej-ui-switch name="wifi" size="small|medium" checked disabled>Wi-Fi</dgonmej-ui-switch>
- * Interruptor estilo iOS. El texto del slot es su etiqueta.
- * Participa en <form>: envia "on" cuando esta activado.
- * Evento: 'ui-change' con detail = { checked }
+ * iOS-style switch. The slot text is its label.
+ * Takes part in <form>: sends "on" when it is on.
+ * Event: 'ui-change' with detail = { checked }
  * Parts: 'track', 'thumb'
  */
 export class DgonmejUiSwitch extends LitElement {
@@ -80,7 +80,7 @@ export class DgonmejUiSwitch extends LitElement {
         transform: translateX(calc(var(--_w) - var(--_t) - 4px));
       }
 
-      /* Al pulsar, el pulgar se estira como en iOS */
+      /* When pressed, the thumb stretches as in iOS */
       button:active .thumb {
         transform: scaleX(1.15);
         transform-origin: left center;
@@ -128,7 +128,7 @@ export class DgonmejUiSwitch extends LitElement {
     if (changed.has('checked')) this._internals.setFormValue(this.checked ? 'on' : null);
   }
 
-  /** Lleva el foco al control interno. */
+  /** Moves the focus to the inner control. */
   focus(options) {
     this.renderRoot?.querySelector('button')?.focus(options);
   }

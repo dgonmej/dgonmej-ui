@@ -15,7 +15,7 @@ const URL_ONLY = /^(https?:\/\/|mailto:)\S+$/i;
 const POPOVER = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
 const TIP_DELAY = 450;
 
-/* Herramientas de la barra. `marker` y `re` sirven para saber si el cursor esta dentro de ese formato. */
+/* Toolbar tools. `marker` and `re` are used to know whether the cursor is inside that format. */
 const TOOLS = {
   heading: { group: 'style' },
   bold: { icon: 'bold', key: 'b', group: 'inline', marker: '**', re: /\*\*(?!\s)(?:[^*]|\*(?!\*))+?(?<!\s)\*\*/g },
@@ -34,24 +34,24 @@ const ANY_PREFIX = /^(#{1,6}\s+|[-*+]\s+|\d+[.)]\s+|>\s?)/;
 const isMac = () => /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent || '');
 
 /**
- * <dgonmej-ui-markdown-field label="Cuerpo" name="body" rows="8" helper="..." error="..."
+ * <dgonmej-ui-markdown-field label="Body" name="body" rows="8" helper="..." error="..."
  *   tools="heading bold italic link code list ordered quote" headings="2 3" autoresize required disabled>
- * Campo de texto largo para escribir en Markdown sin conocerlo: barra de formato que inserta la sintaxis
- * en el cursor (o alrededor de la seleccion), con los botones marcados segun donde esta el cursor, un
- * selector de titulos, una explicacion breve en cada boton y la pestana «Vista previa».
- * - tools: herramientas de la barra y su orden. Conviene pedir solo las que entiende el render de destino.
- * - headings: niveles de titulo del selector (por defecto «2 3»: titulo y subtitulo).
- * - renderer (propiedad JS): funcion (markdown) => HTML (string) o plantilla de Lit para la vista previa,
- *   para que se vea igual que en la web. Si devuelve un string, se inserta tal cual: debe venir saneado.
- *   Por defecto usa markdownToHtml(), que escapa todo.
- * - previewStyles (propiedad JS): CSS para la vista previa con la tipografia de la web. Los selectores son
- *   relativos a la vista previa (p. ej. `h2 { font-family: ... }`).
+ * Long text field to write Markdown without knowing it: a format toolbar that inserts the syntax
+ * at the cursor (or around the selection), with the buttons marked according to where the cursor is, a
+ * heading picker, a short explanation on each button and the «Vista previa» (preview) tab.
+ * - tools: toolbar tools and their order. Best to ask only for those the target renderer understands.
+ * - headings: heading levels in the picker («2 3» by default: title and subtitle).
+ * - renderer (JS property): function (markdown) => HTML (string) or Lit template for the preview,
+ *   so it looks the same as on the site. If it returns a string, it is inserted as is: it must come sanitised.
+ *   By default it uses markdownToHtml(), which escapes everything.
+ * - previewStyles (JS property): CSS for the preview with the site's typography. The selectors are
+ *   relative to the preview (e.g. `h2 { font-family: ... }`).
  * - mode: 'write' | 'preview'.
- * Al pegar desde Word, Google Docs o una web se conserva el formato que permiten `tools`. Atajos: ⌘/Ctrl+B,
- * ⌘/Ctrl+I, ⌘/Ctrl+K y ⌘/Ctrl+Alt+0-6 para los titulos. Pegar una URL con texto seleccionado crea el enlace,
- * e Intro dentro de una lista la continua (o la termina si el elemento esta vacio).
- * Participa en <form> como un textarea nativo.
- * Eventos: 'ui-input' y 'ui-change' con detail = { value }; 'ui-mode' con detail = { mode }.
+ * When pasting from Word, Google Docs or a web page, the formatting allowed by `tools` is kept. Shortcuts: ⌘/Ctrl+B,
+ * ⌘/Ctrl+I, ⌘/Ctrl+K and ⌘/Ctrl+Alt+0-6 for headings. Pasting a URL with selected text creates the link,
+ * and Enter inside a list continues it (or ends it if the item is empty).
+ * Takes part in <form> like a native textarea.
+ * Events: 'ui-input' and 'ui-change' with detail = { value }; 'ui-mode' with detail = { mode }.
  * Parts: 'field', 'toolbar', 'textarea', 'preview', 'tooltip'
  */
 export class DgonmejUiMarkdownField extends LitElement {
@@ -107,7 +107,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         font-weight: 400;
       }
 
-      /* Escribir / Vista previa: segmentado con una pastilla que se desliza */
+      /* Write / Preview: segmented control with a sliding pill */
       .tabs {
         position: relative;
         display: grid;
@@ -195,7 +195,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         gap: 2px;
         padding: var(--ui-space-1, 4px) var(--ui-space-2, 8px);
         border-bottom: 1px solid var(--ui-color-separator, rgb(60 60 67 / 0.14));
-        /* En pantallas estrechas pasa a dos filas: todos los botones a la vista */
+        /* On narrow screens it switches to two rows: all the buttons in view */
         flex-wrap: wrap;
       }
 
@@ -219,7 +219,7 @@ export class DgonmejUiMarkdownField extends LitElement {
           transform var(--_fast) ease-out;
       }
 
-      /* Formato activo donde esta el cursor */
+      /* Active format where the cursor is */
       .tool[aria-pressed='true'] {
         background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.12));
         color: var(--ui-color-primary-text, #0066cc);
@@ -236,7 +236,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         }
       }
 
-      /* Selector de titulos: muestra el estilo de la linea actual */
+      /* Heading picker: shows the style of the current line */
       .style-trigger {
         display: inline-flex;
         align-items: center;
@@ -312,7 +312,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         resize: none;
       }
 
-      /* Vista previa: tipografia de lectura con los tokens (previewStyles la ajusta a la web) */
+      /* Preview: reading typography with the tokens (previewStyles adjusts it to the site) */
       .preview {
         box-sizing: border-box;
         padding: var(--ui-space-3, 12px) var(--ui-space-4, 16px);
@@ -442,7 +442,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         color: var(--ui-color-text-muted, #6e6e73);
       }
 
-      /* Explicacion de cada boton: en la capa superior para que no la recorte ningun contenedor */
+      /* Explanation of each button: in the top layer so no container clips it */
       .tip {
         position: fixed;
         inset: auto;
@@ -596,7 +596,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     }
   }
 
-  /* Estilos de la vista previa que pasa el consumidor, anidados bajo .preview */
+  /* Preview styles passed by the consumer, nested under .preview */
   _applyPreviewStyles() {
     if (!this._baseSheets || typeof CSSStyleSheet === 'undefined') return;
     const source = String(this.previewStyles ?? '');
@@ -618,7 +618,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     else this._ta?.focus(options);
   }
 
-  /** Cambia entre escribir y la vista previa, sin saltos de altura. */
+  /** Switches between writing and the preview, without height jumps. */
   setMode(mode) {
     if (mode === this.mode) return;
     if (mode === 'preview') this._previewHeight = this.renderRoot.querySelector('.write')?.offsetHeight ?? 0;
@@ -718,7 +718,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     `;
   }
 
-  /* Textos de cada herramienta: nombre, explicacion y atajo */
+  /* Texts for each tool: name, explanation and shortcut */
   _info(name) {
     const mac = isMac();
     const mod = mac ? '⌘' : 'Ctrl+';
@@ -787,7 +787,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         this._focusIndex = i;
         this._hideTip();
         this.run(name);
-        // En pantallas tactiles no hay hover: la explicacion sale un momento al tocar
+        // Touch screens have no hover: the explanation shows briefly on tap
         if (this._touchTip?.name === name) {
           const { el } = this._touchTip;
           this._touchTip = null;
@@ -852,7 +852,7 @@ export class DgonmejUiMarkdownField extends LitElement {
 
   _scheduleTip(name, el) {
     clearTimeout(this._tipTimer);
-    // Si acaba de verse otra explicacion, la siguiente sale sin esperar (como en macOS)
+    // If another explanation was just shown, the next one shows without waiting (as in macOS)
     const warm = Date.now() - this._tipShownAt < 600;
     this._tipTimer = setTimeout(() => this._showTip(name, el), warm ? 0 : TIP_DELAY);
   }
@@ -894,7 +894,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     return typeof result === 'string' ? unsafeHTML(result) : result;
   }
 
-  /** Aplica una herramienta de la barra ('bold', 'italic', 'link', 'code', 'list', 'ordered', 'quote'). */
+  /** Applies a toolbar tool ('bold', 'italic', 'link', 'code', 'list', 'ordered', 'quote'). */
   run(name) {
     if (this.disabled || !TOOLS[name] || name === 'heading') return;
     if (this.mode !== 'write') this.setMode('write');
@@ -905,9 +905,9 @@ export class DgonmejUiMarkdownField extends LitElement {
     else this._prefix(name);
   }
 
-  /* ---------- Estado del cursor ---------- */
+  /* ---------- Cursor state ---------- */
 
-  /* Tramos de un formato en la linea del cursor: [inicio, fin] absolutos */
+  /* Spans of a format on the cursor's line: absolute [start, end] */
   _spans(name, value = this._ta.value, pos = this._ta.selectionStart) {
     const start = value.lastIndexOf('\n', pos - 1) + 1;
     let end = value.indexOf('\n', pos);
@@ -920,7 +920,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     const ta = this._ta;
     const s = ta.selectionStart;
     const e = ta.selectionEnd;
-    // Con el cursor justo antes o justo despues de las marcas no se cuenta como dentro
+    // With the cursor right before or right after the markers it doesn't count as inside
     return this._spans(name).find(([a, b]) => (s === e ? a < s && s < b : a <= s && e <= b));
   }
 
@@ -945,9 +945,9 @@ export class DgonmejUiMarkdownField extends LitElement {
     if (changed) this._active = active;
   }
 
-  /* ---------- Edicion ---------- */
+  /* ---------- Editing ---------- */
 
-  /* Sustituye un tramo del texto conservando el deshacer del navegador cuando se puede */
+  /* Replaces a span of the text keeping the browser's undo when possible */
   _replace(start, end, text, selStart = start + text.length, selEnd = selStart) {
     const ta = this._ta;
     ta.focus();
@@ -971,7 +971,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     const { value } = ta;
     let s = ta.selectionStart;
     let e = ta.selectionEnd;
-    // Al hacer doble clic se suele seleccionar tambien el espacio final
+    // Double-clicking usually also selects the trailing space
     while (s < e && /\s/.test(value[s])) s++;
     while (e > s && /\s/.test(value[e - 1])) e--;
     return { value, s, e, text: value.slice(s, e) };
@@ -981,7 +981,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     const { marker } = TOOLS[name];
     const n = marker.length;
     const { value, s, e, text } = this._selection();
-    // La seleccion incluye las marcas: se quitan
+    // The selection includes the markers: they are removed
     const inside =
       text.length > 2 * n &&
       text.startsWith(marker) &&
@@ -992,7 +992,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       this._replace(s, e, inner, s, s + inner.length);
       return;
     }
-    // El cursor o la seleccion estan dentro de un tramo con ese formato: se quita el formato del tramo
+    // The cursor or the selection are inside a span with that format: the span's format is removed
     const span = this._spanAt(name);
     if (span) {
       const [a, b] = span;
@@ -1022,7 +1022,7 @@ export class DgonmejUiMarkdownField extends LitElement {
 
   _link() {
     const { value, s, e, text } = this._selection();
-    // Dentro de un enlace: se selecciona su direccion para cambiarla
+    // Inside a link: its address is selected to change it
     const span = this._spanAt('link');
     if (span) {
       const md = value.slice(span[0], span[1]);
@@ -1046,7 +1046,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     }
   }
 
-  /* Aplica `map` a cada linea de la seleccion (o a la del cursor) */
+  /* Applies `map` to each line of the selection (or to the cursor's line) */
   _mapLines(map) {
     const ta = this._ta;
     const { value } = ta;
@@ -1086,7 +1086,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     });
   }
 
-  /** Pone la linea (o las lineas seleccionadas) como titulo del nivel indicado, o como texto normal con 0. */
+  /** Makes the line (or the selected lines) a heading of the given level, or normal text with 0. */
   _setHeading(level) {
     if (this.mode !== 'write') this.setMode('write');
     this._mapLines((lines) =>
@@ -1098,7 +1098,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     );
   }
 
-  /* ---------- Eventos ---------- */
+  /* ---------- Events ---------- */
 
   _onInput(e) {
     this.value = e.target.value;
@@ -1141,7 +1141,7 @@ export class DgonmejUiMarkdownField extends LitElement {
     let lineEnd = value.indexOf('\n', s);
     if (lineEnd < 0) lineEnd = value.length;
     if (line.trim() === m[0].trim() && !value.slice(s, lineEnd).trim()) {
-      // Elemento vacio: se termina la lista con una linea en blanco (si no, el texto siguiente seguiria dentro)
+      // Empty item: the list ends with a blank line (otherwise the following text would stay inside)
       this._replace(start, lineEnd, '\n', start + 1);
       return;
     }
@@ -1155,13 +1155,13 @@ export class DgonmejUiMarkdownField extends LitElement {
     const plain = data.getData('text/plain') ?? '';
     const pasted = plain.trim();
     const { value, s, e: end, text } = this._selection();
-    // Una direccion pegada sobre texto seleccionado: enlace
+    // An address pasted over selected text: link
     if (pasted && text && URL_ONLY.test(pasted) && !URL_ONLY.test(text) && !text.includes('\n') && this._tools.includes('link')) {
       e.preventDefault();
       this._replace(s, end, `[${text}](${pasted})`);
       return;
     }
-    // HTML con formato (Word, Google Docs, una web): a Markdown
+    // Formatted HTML (Word, Google Docs, a web page): to Markdown
     const source = data.getData('text/html');
     if (!source) return;
     const md = htmlToMarkdown(source, { tools: this._tools, headings: this._levels });

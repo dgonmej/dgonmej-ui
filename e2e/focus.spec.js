@@ -1,4 +1,4 @@
-/* El foco por código en los controles y su vuelta al disparador al cerrar un menú (UI-11) */
+/* Programmatic focus on the controls and its return to the trigger when a menu closes (UI-11) */
 import { expect, test } from '@playwright/test';
 
 const options = [
@@ -6,7 +6,7 @@ const options = [
   { value: 'b', label: 'B' },
 ];
 
-/** Pone un componente en la página vacía, con sus propiedades JS, y espera a que se pinte */
+/** Puts a component on the empty page, with its JS properties, and waits for it to render */
 async function mount(page, markup, props = {}) {
   await page.goto('/e2e/page.html');
   await page.evaluate(
@@ -22,7 +22,7 @@ async function mount(page, markup, props = {}) {
   );
 }
 
-/** El elemento que tiene el foco de verdad, dentro de los Shadow DOM que haga falta */
+/** The element that really has the focus, inside as many Shadow DOMs as needed */
 const focused = (page) =>
   page.evaluate(() => {
     let el = document.activeElement;
@@ -31,23 +31,23 @@ const focused = (page) =>
   });
 
 const controls = [
-  ['botón', '<dgonmej-ui-button>Guardar</dgonmej-ui-button>', {}, 'button'],
-  ['botón con href', '<dgonmej-ui-button href="#x">Ver</dgonmej-ui-button>', {}, 'a'],
-  ['campo de texto', '<dgonmej-ui-text-field label="Nombre"></dgonmej-ui-text-field>', {}, 'input'],
-  ['área de texto', '<dgonmej-ui-textarea label="Nota"></dgonmej-ui-textarea>', {}, 'textarea'],
-  ['editor de Markdown', '<dgonmej-ui-markdown-field label="Texto"></dgonmej-ui-markdown-field>', {}, 'textarea'],
-  ['select', '<dgonmej-ui-select label="País"></dgonmej-ui-select>', { options }, 'select'],
+  ['button', '<dgonmej-ui-button>Save</dgonmej-ui-button>', {}, 'button'],
+  ['button with href', '<dgonmej-ui-button href="#x">View</dgonmej-ui-button>', {}, 'a'],
+  ['text field', '<dgonmej-ui-text-field label="Name"></dgonmej-ui-text-field>', {}, 'input'],
+  ['textarea', '<dgonmej-ui-textarea label="Note"></dgonmej-ui-textarea>', {}, 'textarea'],
+  ['Markdown editor', '<dgonmej-ui-markdown-field label="Text"></dgonmej-ui-markdown-field>', {}, 'textarea'],
+  ['select', '<dgonmej-ui-select label="Country"></dgonmej-ui-select>', { options }, 'select'],
   ['switch', '<dgonmej-ui-switch>Wi-Fi</dgonmej-ui-switch>', {}, 'button'],
-  ['checkbox', '<dgonmej-ui-checkbox>Acepto</dgonmej-ui-checkbox>', {}, 'input'],
-  ['radios sin elegir', '<dgonmej-ui-radio-group label="Plan"></dgonmej-ui-radio-group>', { options }, 'input=a'],
-  ['radios con una opción elegida', '<dgonmej-ui-radio-group label="Plan"></dgonmej-ui-radio-group>', { options, value: 'b' }, 'input=b'],
-  ['control segmentado', '<dgonmej-ui-segmented-control></dgonmej-ui-segmented-control>', { options, value: 'b' }, 'button'],
-  ['selector de tema', '<dgonmej-ui-theme-toggle></dgonmej-ui-theme-toggle>', {}, 'button'],
-  ['selector de tema en botón', '<dgonmej-ui-theme-toggle variant="button"></dgonmej-ui-theme-toggle>', {}, 'button'],
+  ['checkbox', '<dgonmej-ui-checkbox>I accept</dgonmej-ui-checkbox>', {}, 'input'],
+  ['radios with nothing chosen', '<dgonmej-ui-radio-group label="Plan"></dgonmej-ui-radio-group>', { options }, 'input=a'],
+  ['radios with a chosen option', '<dgonmej-ui-radio-group label="Plan"></dgonmej-ui-radio-group>', { options, value: 'b' }, 'input=b'],
+  ['segmented control', '<dgonmej-ui-segmented-control></dgonmej-ui-segmented-control>', { options, value: 'b' }, 'button'],
+  ['theme toggle', '<dgonmej-ui-theme-toggle></dgonmej-ui-theme-toggle>', {}, 'button'],
+  ['theme toggle as a button', '<dgonmej-ui-theme-toggle variant="button"></dgonmej-ui-theme-toggle>', {}, 'button'],
 ];
 
 for (const [name, markup, props, expected] of controls) {
-  test(`focus() lleva el foco al control: ${name}`, async ({ page }) => {
+  test(`focus() moves the focus to the control: ${name}`, async ({ page }) => {
     await mount(page, markup, props);
     expect(await focused(page)).toBe('body');
     await page.evaluate(() => document.querySelector('main').firstElementChild.focus());
@@ -55,20 +55,20 @@ for (const [name, markup, props, expected] of controls) {
   });
 }
 
-test('focus() en el control segmentado va al segmento elegido', async ({ page }) => {
+test('focus() on the segmented control goes to the chosen segment', async ({ page }) => {
   await mount(page, '<dgonmej-ui-segmented-control></dgonmej-ui-segmented-control>', { options, value: 'b' });
   await page.evaluate(() => document.querySelector('main').firstElementChild.focus());
   await expect(page.getByRole('radio', { name: 'B' })).toBeFocused();
 });
 
-test('focus({ preventScroll }) no mueve la página', async ({ page }) => {
-  await mount(page, '<dgonmej-ui-button style="margin-top: 3000px">Abajo</dgonmej-ui-button>');
+test('focus({ preventScroll }) does not scroll the page', async ({ page }) => {
+  await mount(page, '<dgonmej-ui-button style="margin-top: 3000px">Down</dgonmej-ui-button>');
   await page.evaluate(() => document.querySelector('dgonmej-ui-button').focus({ preventScroll: true }));
   expect(await focused(page)).toBe('button');
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
-test('un botón deshabilitado no recibe el foco', async ({ page }) => {
+test('a disabled button does not receive the focus', async ({ page }) => {
   for (const attrs of ['disabled', 'disabled href="#x"']) {
     await mount(page, `<dgonmej-ui-button ${attrs}>No</dgonmej-ui-button>`);
     await page.evaluate(() => document.querySelector('dgonmej-ui-button').focus());
@@ -76,22 +76,22 @@ test('un botón deshabilitado no recibe el foco', async ({ page }) => {
   }
 });
 
-test.describe('menú con un dgonmej-ui-button de disparador', () => {
+test.describe('menu with a dgonmej-ui-button as trigger', () => {
   test.beforeEach(async ({ page }) => {
-    await mount(page, '<dgonmej-ui-menu><dgonmej-ui-button slot="trigger">Acciones</dgonmej-ui-button></dgonmej-ui-menu>', { items: options });
-    await page.getByRole('button', { name: 'Acciones' }).click();
+    await mount(page, '<dgonmej-ui-menu><dgonmej-ui-button slot="trigger">Actions</dgonmej-ui-button></dgonmej-ui-menu>', { items: options });
+    await page.getByRole('button', { name: 'Actions' }).click();
     await expect(page.getByRole('menuitem', { name: 'A', exact: true })).toBeFocused();
   });
 
-  test('Escape devuelve el foco al disparador', async ({ page }) => {
+  test('Escape returns the focus to the trigger', async ({ page }) => {
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: 'Acciones' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Actions' })).toBeFocused();
   });
 
-  test('elegir una opción devuelve el foco al disparador', async ({ page }) => {
+  test('choosing an option returns the focus to the trigger', async ({ page }) => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('button', { name: 'Acciones' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Actions' })).toBeFocused();
     await expect(page.getByRole('menu')).toBeHidden();
   });
 });

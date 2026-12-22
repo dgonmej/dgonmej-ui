@@ -2,10 +2,10 @@ import { html, css } from 'lit';
 import { DgonmejUiDialog } from '../dialog/dgonmej-ui-dialog.js';
 
 /**
- * <dgonmej-ui-sheet heading="Filtros" light-dismiss> ... </dgonmej-ui-sheet>
- * Misma API que dgonmej-ui-dialog. En movil sube desde abajo (hoja estilo iOS)
- * y se puede cerrar arrastrando hacia abajo; en escritorio se muestra centrada.
- * Evento: 'ui-close' con detail = { returnValue }
+ * <dgonmej-ui-sheet heading="Filters" light-dismiss> ... </dgonmej-ui-sheet>
+ * Same API as dgonmej-ui-dialog. On mobile it slides up from the bottom (iOS-style sheet)
+ * and can be closed by dragging down; on desktop it is shown centred.
+ * Event: 'ui-close' with detail = { returnValue }
  */
 export class DgonmejUiSheet extends DgonmejUiDialog {
   static styles = [
@@ -16,7 +16,7 @@ export class DgonmejUiSheet extends DgonmejUiDialog {
       }
 
       @media (max-width: 639px) {
-        /* También con size: sus anchos en el diálogo son más específicos que «dialog» */
+        /* Also with size: its widths in the dialog are more specific than «dialog» */
         dialog,
         :host([size]) dialog {
           width: 100%;

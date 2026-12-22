@@ -1,16 +1,16 @@
 import { iconNames } from '../src/components/icon/dgonmej-ui-icon.js';
 
-// Foto de ejemplo incluida en la demo (Vite la copia y le pone huella al compilar)
-// Recursos de ejemplo: ilustración de avatar, audio propio (sin derechos) y portada genérica
+// Sample photo included in the demo (Vite copies it and fingerprints it on build)
+// Sample assets: avatar illustration, own audio (royalty-free) and a generic cover
 const PROFILE_PHOTO = new URL('./avatar.png', import.meta.url).href;
 const SAMPLE_AUDIO = new URL('./audio/sample.m4a', import.meta.url).href;
 const SAMPLE_ARTWORK = new URL('./audio/cover.jpg', import.meta.url).href;
 
 /*
- * Playground: cada componente declara sus controles y como se pinta.
- * - Los controles normales se aplican en vivo como atributo del componente (se ven sus transiciones).
- * - Los marcados con `rebuild` cambian el contenido (slots, datos) y vuelven a montar el escenario.
- * - El codigo HTML/JS solo incluye lo que difiere del valor por defecto del componente.
+ * Playground: each component declares its controls and how it is rendered.
+ * - Regular controls are applied live as an attribute of the component (its transitions are visible).
+ * - Those marked with `rebuild` change the content (slots, data) and remount the stage.
+ * - The HTML/JS code only includes what differs from the component's default value.
  */
 
 const $ = (id) => document.getElementById(id);
@@ -25,7 +25,7 @@ const text = (key, label, value = '', extra = {}) => ({ key, label, type: 'text'
 
 const opt = (value, label = value) => ({ value, label });
 
-// ---------- Datos de ejemplo ----------
+// ---------- Sample data ----------
 const ICON_SVG = (name) => `<dgonmej-ui-icon name="${name}"></dgonmej-ui-icon>`;
 
 const listItems = (desc) => [
@@ -111,7 +111,7 @@ const SLIDES = [
 
 const JSON_ = (v) => JSON.stringify(v, null, 2);
 
-// Mockup de telefono: bisel, barra de estado y pantalla con scroll propio
+// Phone mockup: bezel, status bar and screen with its own scroll
 const phone = (inner) =>
   `<div class="phone"><div class="phone-frame"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="icons"><svg viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg><span class="battery"></span></span></div><div class="phone-scroll" id="phone">${inner}</div><span class="home-indicator" aria-hidden="true"></span></div></div></div>`;
 
@@ -183,7 +183,7 @@ const components = [
     markup: (s, a) => `<dgonmej-ui-icon${a('name', 'size', 'label')}></dgonmej-ui-icon>`,
   },
 
-  // Formularios
+  // Forms
   {
     id: 'text-field',
     name: 'Campo de texto',
@@ -367,7 +367,7 @@ const components = [
     markup: (s, a) => `<dgonmej-ui-segmented-control label="Vista" value="week"${a('variant', 'size')}></dgonmej-ui-segmented-control>`,
   },
 
-  // Avisos y capas
+  // Notices and layers
   {
     id: 'dialog',
     name: 'Diálogo',
@@ -490,7 +490,7 @@ const components = [
     preview: (el) => (el.open = true),
   },
 
-  // Estructura
+  // Structure
   {
     id: 'card',
     name: 'Card',
@@ -563,7 +563,7 @@ const components = [
     tag: 'dgonmej-ui-carousel',
     controls: [
       seg('autoplay', 'Autoplay', [opt('0', 'No'), opt('3', '3 s'), opt('5', '5 s')], '0'),
-      // Con más de 7, el carrusel cambia los puntos por el contador «3 / 12»
+      // With more than 7, the carousel swaps the dots for the «3 / 12» counter
       seg('count', 'Diapositivas', ['2', '3', '5', '12'].map((v) => opt(v)), '3', { rebuild: true, attr: false }),
     ],
     frame: 'card',
@@ -591,7 +591,7 @@ const components = [
     note: 'En contenedores de menos de 720px el modo alterno pasa a una columna. Prueba el ancho Móvil.',
   },
 
-  // Navegacion
+  // Navigation
   {
     id: 'nav-bar',
     name: 'Barra de navegación',
@@ -626,7 +626,7 @@ const components = [
     stage: (m) => phone(`<div class="phone-content" style="padding-top: 4cqw">${'<div class="filler"></div>'.repeat(8)}</div>${m}`),
   },
 
-  // Medios y preferencias
+  // Media and preferences
   {
     id: 'audio-player',
     name: 'Reproductor',
@@ -674,7 +674,7 @@ const defaultOf = (c) => {
   return c.value;
 };
 
-/** Construye los atributos que difieren del valor por defecto del componente. */
+/** Builds the attributes that differ from the component's default value. */
 const attrs = (...keys) =>
   keys
     .map((key) => {
@@ -726,7 +726,7 @@ function applyLive(key) {
     });
     renderCode();
   }
-  // Componentes que solo se ven al abrirse: se muestran al cambiar una opcion
+  // Components that are only visible when open: they are shown when an option changes
   if (current.preview) {
     clearTimeout(previewTimer);
     previewTimer = setTimeout(() => {
@@ -801,7 +801,7 @@ function renderControls() {
   });
 }
 
-// Valores de ejemplo validos para cada tipo de campo
+// Valid sample values for each field type
 const SAMPLE_VALUES = {
   text: 'Alex Moreno',
   email: 'alex@example.com',
@@ -824,7 +824,7 @@ function update(key, value) {
     renderStage();
     return;
   }
-  // El vidrio solo se aprecia sobre contenido con color
+  // Glass can only be appreciated over coloured content
   if (current.wantsColor?.(state)) setBackground('color');
   applyLive(key);
 }
@@ -895,9 +895,9 @@ const ACCENTS = {
   grafito: { name: 'Grafito', top: '#48484a', bot: '#2c2c2e', text: '#3a3a3c', dark: '#d1d1d6', rgb: '72 72 74' },
 };
 /*
- * Un solo control de redondez que mueve todos los tokens de forma a la vez:
- * superficies (sm/md/lg), controles (cápsula o no) y la escala proporcional
- * (avatar redondeado, spinner). 'normal' son los valores por defecto de tokens.css.
+ * A single roundness control that moves every shape token at once:
+ * surfaces (sm/md/lg), controls (capsule or not) and the proportional scale
+ * (rounded avatar, spinner). 'normal' is the default values in tokens.css.
  */
 const ROUNDNESS = {
   square: { sm: 3, md: 5, lg: 8, control: '2px', scale: 0.35 },

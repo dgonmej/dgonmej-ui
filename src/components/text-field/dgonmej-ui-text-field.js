@@ -7,19 +7,19 @@ import { t } from '../../shared/i18n.js';
 let uid = 0;
 
 /**
- * <dgonmej-ui-text-field label="Correo" name="email" type="email" placeholder="..."
- *   helper="Texto de ayuda" error="Mensaje de error" size="small|medium|large"
+ * <dgonmej-ui-text-field label="Email" name="email" type="email" placeholder="..."
+ *   helper="Help text" error="Error message" size="small|medium|large"
  *   variant="filled|outlined" min="..." max="..." step="..." required clearable disabled>
- * Participa en <form> como un input nativo.
+ * Takes part in <form> like a native input.
  *
- * Icono a la derecha segun el tipo (sustituye al indicador nativo del navegador):
- * - search: lupa decorativa.
- * - date, month, week, datetime-local: calendario; time: reloj. Al pulsarlo se abre el
- *   selector nativo del sistema (showPicker), asi que en movil sigue saliendo la rueda de iOS/Android.
- * - year: campo numerico de 4 cifras (no existe como tipo nativo) con icono de calendario.
- * - password: boton para mostrar u ocultar la contrasena.
- * `no-icon` quita el icono automatico.
- * Eventos: 'ui-input' y 'ui-change' con detail = { value }
+ * Icon on the right depending on the type (replaces the browser's native indicator):
+ * - search: decorative magnifying glass.
+ * - date, month, week, datetime-local: calendar; time: clock. Pressing it opens the
+ *   system's native picker (showPicker), so on mobile the iOS/Android wheel still shows up.
+ * - year: 4-digit numeric field (it doesn't exist as a native type) with a calendar icon.
+ * - password: button to show or hide the password.
+ * `no-icon` removes the automatic icon.
+ * Events: 'ui-input' and 'ui-change' with detail = { value }
  * Parts: 'field', 'input'
  */
 export class DgonmejUiTextField extends LitElement {
@@ -96,7 +96,7 @@ export class DgonmejUiTextField extends LitElement {
         box-shadow: inset 0 0 0 1px var(--ui-color-fill-strong, rgb(120 120 128 / 0.22));
       }
 
-      /* Anillo de foco suave del acento alrededor de todo el campo */
+      /* Soft accent focus ring around the whole field */
       .field:focus-within {
         background: var(--ui-color-surface, #fff);
         box-shadow:
@@ -105,10 +105,10 @@ export class DgonmejUiTextField extends LitElement {
       }
 
       /*
-       * Autorrelleno (correo o contraseña guardados): el navegador pinta su fondo solo dentro del <input>,
-       * que no llega a los bordes redondeados ni a los iconos, y queda un rectángulo de otro color dentro
-       * del campo. Se tiñe el campo entero con un tinte suave del acento y el <input> se pinta del mismo
-       * color con una sombra interior (el fondo del autorrelleno no se puede quitar, sí tapar).
+       * Autofill (saved email or password): the browser paints its background only inside the <input>,
+       * which doesn't reach the rounded borders or the icons, leaving a rectangle of another colour inside
+       * the field. The whole field is tinted with a soft accent tint and the <input> is painted the same
+       * colour with an inset shadow (the autofill background can't be removed, but it can be covered).
        */
       .field {
         --_autorrelleno: color-mix(in srgb, var(--ui-color-primary, #0066cc) 9%, var(--ui-color-surface, #fff));
@@ -139,8 +139,8 @@ export class DgonmejUiTextField extends LitElement {
       }
 
       input {
-        /* Ancho base 0: el input crece con flex y no impone su ancho nativo (~20 caracteres),
-           asi el campo cabe en contenedores estrechos */
+        /* Base width 0: the input grows with flex and doesn't impose its native width (~20 characters),
+           so the field fits in narrow containers */
         flex: 1;
         width: 0;
         min-width: 0;
@@ -154,7 +154,7 @@ export class DgonmejUiTextField extends LitElement {
         font-size: var(--_fs);
       }
 
-      /* Zona de iconos a la derecha: no se encoge, el texto si */
+      /* Icon area on the right: it doesn't shrink, the text does */
       .trailing {
         display: flex;
         flex: none;
@@ -184,7 +184,7 @@ export class DgonmejUiTextField extends LitElement {
         outline: 2px solid var(--_focus);
       }
 
-      /* Con el foco, el icono toma el acento de forma sutil */
+      /* With focus, the icon subtly takes the accent */
       .field:focus-within .type-icon {
         color: var(--ui-color-primary-text, #0066cc);
       }
@@ -201,7 +201,7 @@ export class DgonmejUiTextField extends LitElement {
         height: 28px;
       }
 
-      /* Quitar los indicadores nativos: los sustituye nuestro icono */
+      /* Remove the native indicators: our icon replaces them */
       input::-webkit-calendar-picker-indicator {
         display: none;
       }
@@ -214,7 +214,7 @@ export class DgonmejUiTextField extends LitElement {
         -webkit-appearance: none;
         appearance: none;
       }
-      /* Fechas y horas: alineadas a la izquierda y sin ancho minimo propio (Safari/iOS) */
+      /* Dates and times: aligned left and without their own minimum width (Safari/iOS) */
       input[type='date'],
       input[type='time'],
       input[type='month'],
@@ -233,11 +233,11 @@ export class DgonmejUiTextField extends LitElement {
       input::-webkit-datetime-edit-fields-wrapper {
         padding: 0;
       }
-      /* Sin valor, los campos de fecha se ven atenuados como un placeholder */
+      /* Without a value, date fields look dimmed like a placeholder */
       :host([empty]) input::-webkit-datetime-edit {
         color: var(--ui-color-text-muted, #6e6e73);
       }
-      /* Año: sin flechas de numero */
+      /* Year: no number arrows */
       input.year::-webkit-inner-spin-button,
       input.year::-webkit-outer-spin-button {
         -webkit-appearance: none;
@@ -248,7 +248,7 @@ export class DgonmejUiTextField extends LitElement {
         font-variant-numeric: tabular-nums;
       }
 
-      /* Cursor y seleccion con el color de acento, como en iOS */
+      /* Cursor and selection in the accent colour, as in iOS */
       input {
         caret-color: var(--ui-color-primary, #0066cc);
       }
@@ -343,7 +343,7 @@ export class DgonmejUiTextField extends LitElement {
     return this.renderRoot.querySelector('input');
   }
 
-  /** Tipo nativo del input (year y la contrasena visible no existen como tal). */
+  /** Native input type (year and the visible password don't exist as such). */
   get _nativeType() {
     if (this.type === 'year') return 'number';
     if (this.type === 'password' && this._reveal) return 'text';
@@ -369,7 +369,7 @@ export class DgonmejUiTextField extends LitElement {
     }
     const picker = { date: 'calendar', month: 'calendar', week: 'calendar', 'datetime-local': 'calendar', time: 'clock' }[this.type];
     if (picker) {
-      // tabindex -1: con teclado el selector se abre desde el propio campo (Alt+Abajo / Espacio)
+      // tabindex -1: with the keyboard the picker opens from the field itself (Alt+Down / Space)
       return html`<button
         class="type-icon"
         type="button"
@@ -393,7 +393,7 @@ export class DgonmejUiTextField extends LitElement {
     try {
       input.showPicker?.();
     } catch {
-      /* algunos navegadores solo lo permiten con gesto del usuario: el foco ya basta */
+      /* some browsers only allow it with a user gesture: focus is enough */
     }
   }
 
@@ -450,7 +450,7 @@ export class DgonmejUiTextField extends LitElement {
   }
 
   _onInput(e) {
-    // Año: como maximo 4 cifras
+    // Year: 4 digits at most
     if (this.type === 'year' && e.target.value?.length > 4) e.target.value = e.target.value.slice(0, 4);
     this.value = e.target.value;
     this.dispatchEvent(new CustomEvent('ui-input', { detail: { value: this.value }, bubbles: true, composed: true }));

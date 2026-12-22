@@ -4,10 +4,10 @@ import { t } from '../../shared/i18n.js';
 
 const STORAGE_KEY = 'dgonmej-ui-cookie-notice';
 const BITE_MS = 120;
-/* Lo que tarda el vinilo en salir del aviso al cerrarlo */
+/* How long the vinyl takes to leave the notice when it is closed */
 const EJECT_MS = 360;
 
-/* Cada forma: la masa, el mordisco inicial, las pepitas, los bocados al cerrar y las migas */
+/* Each shape: the dough, the initial bite, the chips, the bites when closing and the crumbs */
 const SHAPES = {
   round: {
     dough: svg`<circle class="dough" cx="12" cy="12" r="10" />`,
@@ -57,7 +57,7 @@ const SHAPES = {
     ],
   },
 };
-/* Vinilo (shape="vinyl"): no se muerde; gira mientras el aviso esta abierto y sale al cerrarlo */
+/* Vinyl (shape="vinyl"): it isn't bitten; it spins while the notice is open and leaves when closed */
 const GROOVES = [9, 7.6, 6.2, 4.8];
 let uid = 0;
 
@@ -70,21 +70,21 @@ const readDismissed = (key) => {
 };
 
 /**
- * Aviso flotante de privacidad: cuenta, con humor, que no se pide consentimiento porque
- * no se guarda nada que identifique a nadie. Aparece una vez tras `delay` ms y, al
- * cerrarlo, la galleta se come a bocados y el cierre se recuerda en localStorage.
+ * Floating privacy notice: it explains, with humour, that no consent is asked for because
+ * nothing that identifies anyone is stored. It appears once after `delay` ms and, when
+ * closed, the cookie is eaten bite by bite and the dismissal is remembered in localStorage.
  *
- * <dgonmej-ui-cookie-notice href="/legal/#privacidad" delay="1500"></dgonmej-ui-cookie-notice>
- * href: enlace a la politica de privacidad (sin href no se muestra el enlace).
- * delay: ms hasta que aparece (por defecto 1500).
- * storage-key: clave de localStorage (por defecto 'dgonmej-ui-cookie-notice').
- * shape: 'round' (galleta redonda, por defecto), 'heart' (galleta en forma de corazon) o 'vinyl'
- *   (un disco que gira mientras el aviso esta abierto y sale al cerrarlo; para webs de musica o radio).
- * force: se muestra aunque ya se haya cerrado antes (para demos).
- * heading / message / accept-label / link-label: sustituyen los textos por defecto
- * (heading es la pregunta en negrita; message, la respuesta debajo).
- * Metodos: show() lo muestra ya; reset() olvida el cierre.
- * Evento: 'ui-dismiss' (sin detail) al pulsar el boton.
+ * <dgonmej-ui-cookie-notice href="/legal/#privacy" delay="1500"></dgonmej-ui-cookie-notice>
+ * href: link to the privacy policy (without href the link isn't shown).
+ * delay: ms until it appears (1500 by default).
+ * storage-key: localStorage key ('dgonmej-ui-cookie-notice' by default).
+ * shape: 'round' (round cookie, default), 'heart' (heart-shaped cookie) or 'vinyl'
+ *   (a record that spins while the notice is open and leaves when closed; for music or radio sites).
+ * force: shown even if it was already closed before (for demos).
+ * heading / message / accept-label / link-label: replace the default texts
+ * (heading is the question in bold; message, the answer below).
+ * Methods: show() shows it right away; reset() forgets the dismissal.
+ * Event: 'ui-dismiss' (no detail) when the button is pressed.
  * Parts: 'notice', 'cookie', 'heading', 'message', 'link', 'accept'
  */
 export class DgonmejUiCookieNotice extends LitElement {
@@ -121,7 +121,7 @@ export class DgonmejUiCookieNotice extends LitElement {
         pointer-events: none;
       }
 
-      /* Centrado dentro del shadow DOM: un reset de la pagina (* { margin: 0 }) no lo descoloca */
+      /* Centred inside the shadow DOM: a page reset (* { margin: 0 }) doesn't throw it off */
       .notice {
         width: min(600px, calc(100vw - 2 * var(--ui-space-4, 16px)));
         margin-inline: auto;
@@ -138,7 +138,7 @@ export class DgonmejUiCookieNotice extends LitElement {
         line-height: 1.4;
         pointer-events: auto;
         transform-origin: 50% 100%;
-        /* backwards: al acabar no deja transform puesto (WebKit pierde el desenfoque) */
+        /* backwards: when it ends it doesn't leave a transform set (WebKit loses the blur) */
         animation: notice-in var(--_slow) var(--_spring) backwards;
       }
 
@@ -146,7 +146,7 @@ export class DgonmejUiCookieNotice extends LitElement {
         animation: notice-out var(--_base) var(--_ease) var(--_out-delay, 0ms) forwards;
       }
 
-      /* La galleta: entra con un meneo y se come a bocados al cerrar */
+      /* The cookie: comes in with a wiggle and is eaten bite by bite when closed */
       .cookie {
         flex: none;
         width: 36px;
@@ -154,7 +154,7 @@ export class DgonmejUiCookieNotice extends LitElement {
         overflow: visible;
         animation: wobble var(--_slow) var(--_ease) var(--_base) backwards;
       }
-      /* Dos nombres iguales para que cada bocado reinicie la animacion */
+      /* Two identical names so that each bite restarts the animation */
       .cookie.chomp-1 {
         animation: chomp var(--_fast) var(--_spring);
       }
@@ -175,7 +175,7 @@ export class DgonmejUiCookieNotice extends LitElement {
         animation: crumb var(--_slow) var(--_ease) calc(var(--i) * 120ms) both;
       }
 
-      /* El vinilo: entra rodando, gira despacio mientras suena y al cerrar se para y sale hacia arriba */
+      /* The vinyl: rolls in, spins slowly while it plays and when closed stops and leaves upwards */
       .vinyl {
         animation: roll-in var(--_slow) var(--_ease) var(--_base) backwards;
       }
@@ -415,7 +415,7 @@ export class DgonmejUiCookieNotice extends LitElement {
     clearInterval(this._chewing);
   }
 
-  /** Lo muestra ya, aunque se hubiera cerrado antes. */
+  /** Shows it right away, even if it was closed before. */
   show() {
     clearTimeout(this._timer);
     clearInterval(this._chewing);
@@ -424,7 +424,7 @@ export class DgonmejUiCookieNotice extends LitElement {
     this.open = true;
   }
 
-  /** Olvida el cierre: volvera a aparecer en la proxima visita. */
+  /** Forgets the dismissal: it will appear again on the next visit. */
   reset() {
     try {
       localStorage.removeItem(this.storageKey);
@@ -475,7 +475,7 @@ export class DgonmejUiCookieNotice extends LitElement {
     `;
   }
 
-  /* Disco con surcos, un brillo fijo y la etiqueta (con una franja para que se note el giro) */
+  /* Record with grooves, a fixed shine and the label (with a stripe so the spin is noticeable) */
   _renderVinyl() {
     const label = `${this._mask}-label`;
     return html`<svg class="cookie vinyl" part="cookie" viewBox="0 0 24 24" aria-hidden="true">
@@ -496,16 +496,16 @@ export class DgonmejUiCookieNotice extends LitElement {
     </svg>`;
   }
 
-  /** Lo cierra (con la galleta comida o el vinilo fuera) y recuerda el cierre. */
+  /** Closes it (with the cookie eaten or the vinyl gone) and remembers the dismissal. */
   dismiss() {
     if (!this.open || this._leaving) return;
     try {
       localStorage.setItem(this.storageKey, 'dismissed');
     } catch {
-      /* sin almacenamiento: volvera a salir en la proxima visita */
+      /* no storage: it will show up again on the next visit */
     }
-    // Bocados de uno en uno (cambiar la mascara en el DOM se repinta en todos los motores);
-    // con movimiento reducido solo se desvanece.
+    // Bites one at a time (changing the mask in the DOM repaints in every engine);
+    // with reduced motion it just fades out.
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const vinyl = this.shape === 'vinyl';
     const total = reduced || vinyl ? 0 : 4;

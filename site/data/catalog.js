@@ -1,6 +1,6 @@
 /*
- * Catálogo de la librería, por grupos (los mismos que el README y la demo). Cada componente con datos en
- * site/data/components/ tiene página propia; el resto enlaza a su sección del playground.
+ * Library catalogue, by group (the same as the README and the demo). Each component with data in
+ * site/data/components/ has its own page; the rest link to their playground section.
  */
 import button from './components/button.js';
 import badge from './components/badge.js';
@@ -31,7 +31,7 @@ import tabBar from './components/tab-bar.js';
 import audioPlayer from './components/audio-player.js';
 import themeToggle from './components/theme-toggle.js';
 
-/** Componentes con página propia, en el orden de la barra lateral */
+/** Components with their own page, in sidebar order */
 export const documented = [button, badge, avatar, icon, textField, textarea, markdownField, select, switchData, checkbox, radioGroup, segmentedControl, dialog, sheet, toast, cookieNotice, progress, spinner, menu, card, list, table, carousel, timeline, navBar, tabBar, audioPlayer, themeToggle];
 
 export const groups = [

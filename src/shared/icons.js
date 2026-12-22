@@ -1,5 +1,5 @@
 /*! @license
- * Iconos de Lucide v0.460.0 (https://lucide.dev), copiados como trazos SVG.
+ * Lucide icons v0.460.0 (https://lucide.dev), copied as SVG strokes.
  *
  * ISC License
  *
@@ -21,10 +21,10 @@ import { html, svg } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 /*
- * Set de iconos de linea (rejilla 24x24, trazo 2, extremos redondeados), de Lucide.
- * Se usan desde <dgonmej-ui-icon name="..."> o con renderIcon() dentro de otros componentes.
- * Los nombres son los de dgonmej-ui; el comentario de cada linea indica el icono de Lucide.
- * Para anadir uno: copiar el contenido del SVG de https://lucide.dev/icons/<nombre>.
+ * Line icon set (24x24 grid, stroke 2, rounded ends), from Lucide.
+ * Used from <dgonmej-ui-icon name="..."> or with renderIcon() inside other components.
+ * The names are dgonmej-ui's; the comment on each line gives the Lucide icon.
+ * To add one: copy the SVG content from https://lucide.dev/icons/<name>.
  */
 const FILL = 'currentColor';
 
@@ -79,8 +79,8 @@ export const icons = {
 };
 
 /**
- * Devuelve el SVG de un icono. Sin `label` es decorativo (aria-hidden);
- * con `label` se anuncia como imagen.
+ * Returns an icon's SVG. Without `label` it is decorative (aria-hidden);
+ * with `label` it is announced as an image.
  */
 export function renderIcon(name, { size = 20, label } = {}) {
   const body = icons[name];

@@ -4,20 +4,20 @@ import { hostBase } from '../../shared/styles.js';
 
 /**
  * <dgonmej-ui-card elevation="flat|raised|floating" layout="vertical|horizontal"
- *   padding="compact|regular|spacious" glass href="/detalle" interactive>
+ *   padding="compact|regular|spacious" glass href="/detail" interactive>
  *   <img slot="media" src="..." alt="..." />
- *   <div slot="header"><dgonmej-ui-avatar ...></dgonmej-ui-avatar> Titulo</div>
- *   Contenido
- *   <div slot="footer">Acciones</div>
+ *   <div slot="header"><dgonmej-ui-avatar ...></dgonmej-ui-avatar> Title</div>
+ *   Content
+ *   <div slot="footer">Actions</div>
  * </dgonmej-ui-card>
- * - elevation: profundidad de la sombra (por defecto 'raised').
- * - layout: 'horizontal' pone la imagen al lado (vuelve a vertical si la tarjeta es estrecha).
- * - padding: aire interior.
- * - glass: material translucido (solo sobre contenido o fondos con color).
- * - href: toda la tarjeta es un enlace. interactive: respuesta al pasar y pulsar sin ser enlace.
- * Las zonas media, header y footer solo aparecen si tienen contenido.
- * Se adapta al ancho de su contenedor (container queries): dale ancho desde fuera
- * (bloque, grid o flex con `flex: 1`); en un flex que ajusta al contenido quedaria a 0.
+ * - elevation: depth of the shadow ('raised' by default).
+ * - layout: 'horizontal' puts the image beside it (back to vertical if the card is narrow).
+ * - padding: inner spacing.
+ * - glass: translucent material (only over content or coloured backgrounds).
+ * - href: the whole card is a link. interactive: hover and press feedback without being a link.
+ * The media, header and footer areas only appear if they have content.
+ * It adapts to its container's width (container queries): give it width from outside
+ * (block, grid or flex with `flex: 1`); in a flex that shrinks to content it would end up at 0.
  * Parts: 'card', 'media', 'header', 'body', 'footer'
  */
 export class DgonmejUiCard extends LitElement {
@@ -72,8 +72,8 @@ export class DgonmejUiCard extends LitElement {
         box-shadow: var(--ui-shadow-lg, 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.22));
       }
 
-      /* Vidrio: fondo translucido + desenfoque de lo que hay detras + borde de luz.
-         Sin soporte de backdrop-filter, cae a un material casi opaco. */
+      /* Glass: translucent background + blur of what is behind + light border.
+         Without backdrop-filter support, it falls back to an almost opaque material. */
       :host([glass]) .card {
         --ui-color-text-muted: color-mix(in srgb, var(--ui-material-text, #1d1d1f) 72%, transparent);
         color: var(--ui-material-text, #1d1d1f);
@@ -157,7 +157,7 @@ export class DgonmejUiCard extends LitElement {
         padding: 0 var(--_pad) var(--_pad);
       }
 
-      /* Imagen al lado en tarjetas anchas */
+      /* Image beside the content in wide cards */
       @container (min-width: 480px) {
         :host([layout='horizontal']) .card {
           flex-direction: row;

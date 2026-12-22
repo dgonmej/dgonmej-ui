@@ -4,12 +4,12 @@ import { renderIcon } from '../../shared/icons.js';
 import { t } from '../../shared/i18n.js';
 
 /**
- * <dgonmej-ui-tab-bar value="home" fixed icon-only label="Principal"
+ * <dgonmej-ui-tab-bar value="home" fixed icon-only label="Main"
  *   .items=${[{ value, label, icon }]}>
- * Barra de pestanas flotante de vidrio (estilo iOS reciente), con un resaltado que se desliza.
- * `fixed` la fija abajo respetando la zona segura; sin el, se coloca en el flujo.
- * `icon` es un nombre del set de iconos (ver dgonmej-ui-icon).
- * Evento: 'ui-change' con detail = { value }
+ * Floating glass tab bar (recent iOS style), with a sliding highlight.
+ * `fixed` pins it to the bottom respecting the safe area; without it, it sits in the flow.
+ * `icon` is a name from the icon set (see dgonmej-ui-icon).
+ * Event: 'ui-change' with detail = { value }
  * Parts: 'bar', 'tab', 'indicator'
  */
 export class DgonmejUiTabBar extends LitElement {

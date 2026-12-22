@@ -2,7 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { hostBase } from '../../shared/styles.js';
 import { t } from '../../shared/i18n.js';
 
-// Pares de colores vecinos para el fondo de las iniciales (texto blanco con contraste AA)
+// Pairs of neighbouring colours for the initials background (white text with AA contrast)
 const GRADIENTS = [
   ['#0071e3', '#004fa3'],
   ['#5e5ce6', '#3634a3'],
@@ -23,26 +23,26 @@ const initials = (name = '') =>
 
 const hash = (s = '') => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-// El aro de la gota gira animando un ángulo. Para poder animarlo hay que registrar la
-// propiedad, y @property no funciona dentro de Shadow DOM: se registra una vez desde aquí.
+// The blob's ring spins by animating an angle. To animate it the property has to be
+// registered, and @property doesn't work inside Shadow DOM: it is registered once from here.
 if (typeof CSS !== 'undefined' && CSS.registerProperty) {
   try {
     CSS.registerProperty({ name: '--ui-avatar-angle', syntax: '<angle>', inherits: false, initialValue: '200deg' });
   } catch {
-    // Ya registrada (por ejemplo, si el módulo se carga dos veces)
+    // Already registered (for example, if the module is loaded twice)
   }
 }
 
 /**
- * <dgonmej-ui-avatar name="Diego Gonzalez" src="foto.jpg" size="sm|md|lg|xl"
+ * <dgonmej-ui-avatar name="Diego Gonzalez" src="photo.jpg" size="sm|md|lg|xl"
  *   shape="circle|rounded|blob" status="online|away|busy" ring>
- * Si no hay imagen (o falla), muestra las iniciales sobre un gradiente que depende del nombre.
- * `ring`: aro con el gradiente del acento. `status`: punto de estado (se anuncia junto al nombre).
- * `shape="blob"`: forma de gota de agua que cambia sin moverse de sitio y flota suavemente; con
- *   `ring`, el aro es un degradado que gira (colores --ui-color-ring-1/2/3, derivados del acento). Con «reducir
- *   movimiento» se queda redonda y quieta.
- * `--ui-avatar-size`: tamaño libre (p. ej. 128px), por encima de `size`.
- * Parts: 'avatar', 'image' (p. ej. ::part(image) { object-position: 50% 20% } para encuadrar la foto)
+ * Without an image (or if it fails), shows the initials over a gradient that depends on the name.
+ * `ring`: ring with the accent gradient. `status`: status dot (announced together with the name).
+ * `shape="blob"`: water drop shape that morphs without moving and floats gently; with
+ *   `ring`, the ring is a spinning gradient (colours --ui-color-ring-1/2/3, derived from the accent). With «reduce
+ *   motion» it stays round and still.
+ * `--ui-avatar-size`: free size (e.g. 128px), takes precedence over `size`.
+ * Parts: 'avatar', 'image' (e.g. ::part(image) { object-position: 50% 20% } to frame the photo)
  */
 export class DgonmejUiAvatar extends LitElement {
   static properties = {
@@ -60,7 +60,7 @@ export class DgonmejUiAvatar extends LitElement {
     css`
       :host {
         --_size: 44px;
-        /* Tamaño final: el libre (--ui-avatar-size) o el de "size" */
+        /* Final size: the free one (--ui-avatar-size) or the one from "size" */
         --_s: var(--ui-avatar-size, var(--_size));
         --_shape: 50%;
         position: relative;
@@ -137,7 +137,7 @@ export class DgonmejUiAvatar extends LitElement {
         background: linear-gradient(160deg, var(--_from), var(--_to));
       }
 
-      /* Con foto, las zonas transparentes muestran la superficie, no el degradado de las iniciales */
+      /* With a photo, the transparent areas show the surface, not the initials gradient */
       .inner.has-image {
         background: var(--ui-color-surface, #fff);
       }
@@ -153,11 +153,11 @@ export class DgonmejUiAvatar extends LitElement {
       }
 
       /*
-       * Gota de agua. Lo que funciona en Safari (iPhone):
-       * - La forma la anima .avatar y la recorta (overflow), y la foto la sigue con "inherit".
-       * - El giro del aro va en otra capa (::before): si la forma y el giro se animan en el
-       *   mismo elemento, Safari deja de animar la forma.
-       * - La capa del aro mide lo mismo que la foto (no más) para que no asome ningún cuadrado.
+       * Water drop. What works in Safari (iPhone):
+       * - .avatar animates the shape and clips it (overflow), and the photo follows it with "inherit".
+       * - The ring's spin goes on another layer (::before): if the shape and the spin are animated on the
+       *   same element, Safari stops animating the shape.
+       * - The ring layer is the same size as the photo (no bigger) so that no square peeks out.
        */
       :host([shape='blob']) .inner {
         border-radius: inherit;

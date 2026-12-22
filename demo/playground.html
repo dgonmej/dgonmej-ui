@@ -56,8 +56,8 @@
       }
 
       :root {
-        /* Donde se pegan los paneles al hacer scroll: justo bajo la barra superior,
-           a la misma altura a la que empiezan sin scroll */
+        /* Where the panels stick when scrolling: just below the top bar,
+           at the same height where they start without scrolling */
         --pg-sticky-top: calc(57px + var(--ui-space-2) + env(safe-area-inset-top));
       }
 
@@ -118,12 +118,12 @@
         font-weight: 600;
       }
 
-      /* Selector de componente (estrecho) */
+      /* Component picker (narrow) */
       .picker {
         grid-area: picker;
       }
 
-      /* Barra lateral (ancho) */
+      /* Sidebar (wide) */
       .sidebar {
         grid-area: sidebar;
         display: none;
@@ -179,7 +179,7 @@
         outline-offset: -2px;
       }
 
-      /* Escenario */
+      /* Stage */
       .stage-panel {
         grid-area: stage;
         overflow: hidden;
@@ -193,7 +193,7 @@
         padding: var(--ui-space-3) var(--ui-space-4);
         border-bottom: 1px solid var(--ui-color-separator);
       }
-      /* Nombre del elemento (etiqueta HTML) bajo el nombre del componente */
+      /* Element name (HTML tag) under the component name */
       .tag-name {
         display: block;
         margin-top: 2px;
@@ -248,7 +248,7 @@
         }
       }
 
-      /* Codigo */
+      /* Code */
       .code-panel {
         grid-area: code;
         overflow: hidden;
@@ -277,7 +277,7 @@
         border-top: 1px solid var(--ui-color-separator);
       }
 
-      /* Controles */
+      /* Controls */
       .controls {
         grid-area: controls;
         display: grid;

@@ -1,13 +1,13 @@
-// Foto de ejemplo incluida en la demo (Vite la copia y le pone huella al compilar)
-// Recursos de ejemplo: ilustración de avatar, audio propio (sin derechos) y portada genérica
+// Sample photo included in the demo (Vite copies it and fingerprints it on build)
+// Sample assets: avatar illustration, own audio (royalty-free) and a generic cover
 const PROFILE_PHOTO = new URL('./avatar.png', import.meta.url).href;
 const SAMPLE_AUDIO = new URL('./audio/sample.m4a', import.meta.url).href;
 const SAMPLE_ARTWORK = new URL('./audio/cover.jpg', import.meta.url).href;
 
 /*
- * Portada de la demo: galeria de componentes por categorias (con vista previa en vivo y
- * enlace a su pagina del playground) y ejemplos completos.
- * Los ids coinciden con los del playground (playground.html#<id>).
+ * Demo home page: component gallery by category (with a live preview and a
+ * link to its playground page) and complete examples.
+ * The ids match the playground's (playground.html#<id>).
  */
 
 const $ = (id) => document.getElementById(id);
@@ -234,7 +234,7 @@ const CATALOG = [
   },
 ];
 
-// ---------- Datos de ejemplo ----------
+// ---------- Sample data ----------
 const DATA = {
   countries: [
     { value: 'es', label: 'España' },
@@ -309,7 +309,7 @@ function buildGallery() {
       </section>`
   ).join('');
 
-  // Datos de las vistas previas
+  // Preview data
   document.querySelectorAll('[data-options]').forEach((el) => (el.options = DATA[el.dataset.options]));
   document.querySelectorAll('[data-items]').forEach((el) => (el.items = DATA[el.dataset.items]));
   document.querySelectorAll('[data-table]').forEach((el) => {
@@ -387,7 +387,7 @@ function buildExamples() {
   ];
   $('tabs').items = [...DATA.tabs, { value: 'settings', label: 'Ajustes', icon: 'sliders' }];
 
-  // Trayectoria de ejemplo (persona inventada)
+  // Sample career path (made-up person)
   $('life').items = [
     { milestone: true, kind: 'start', title: 'La trayectoria de Alex', description: 'Empieza el viaje' },
     {
@@ -435,14 +435,14 @@ function buildExamples() {
 }
 
 // ---------- Navegacion ----------
-// Los botones con data-href llevan a otra pagina o a una seccion
+// Buttons with data-href lead to another page or to a section
 document.addEventListener('ui-click', (e) => {
   const href = e.target.closest?.('[data-href]')?.dataset.href;
   if (href) location.href = href;
 });
 $('nav-playground').addEventListener('ui-click', () => (location.href = './playground.html'));
 
-// La barra de progreso de la galeria avanza sola
+// The gallery's progress bar advances on its own
 setInterval(() => {
   const p = $('mini-progress');
   if (p) p.value = p.value >= 100 ? 0 : p.value + 5;

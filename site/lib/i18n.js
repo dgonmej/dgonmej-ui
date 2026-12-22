@@ -1,6 +1,6 @@
 /*
- * Idiomas de la documentación: español (por defecto, sin prefijo) e inglés (/en/). Rutas y textos de la
- * interfaz; el contenido de cada componente está en site/data/components/.
+ * Documentation languages: Spanish (default, no prefix) and English (/en/). Interface paths and
+ * texts; each component's content is in site/data/components/.
  */
 export const LANGS = ['es', 'en'];
 
@@ -9,7 +9,7 @@ export const routes = {
   en: { components: '/en/components/', component: (slug) => `/en/components/${slug}/`, start: '/en/getting-started/' },
 };
 
-/** Texto en el idioma pedido: admite un valor común o un objeto { es, en } */
+/** Text in the requested language: accepts a shared value or an object { es, en } */
 export const tr = (value, lang) => (value && typeof value === 'object' && !Array.isArray(value) && lang in value ? value[lang] : value);
 
 export const ui = {

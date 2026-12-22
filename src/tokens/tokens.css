@@ -1,17 +1,17 @@
 /*
- * Design tokens: la unica fuente de verdad visual.
- * Se importa UNA vez en la app consumidora (Angular, Astro, lo que sea).
- * Cada componente lee estas variables con fallback, asi que la libreria
- * funciona incluso si el consumidor no importa este archivo.
+ * Design tokens: the single visual source of truth.
+ * Imported ONCE in the consuming app (Angular, Astro, whatever).
+ * Each component reads these variables with a fallback, so the library
+ * works even if the consumer doesn't import this file.
  *
- * Direccion visual inspirada en Apple: base neutra, un acento azul dominante,
- * gradientes suaves de colores vecinos, materiales translucidos y movimiento corto.
- * Todos los pares texto/fondo cumplen WCAG AA.
+ * Apple-inspired visual direction: neutral base, one dominant blue accent,
+ * soft gradients of neighbouring colours, translucent materials and short motion.
+ * Every text/background pair meets WCAG AA.
  */
 :root {
   color-scheme: light;
 
-  /* Color */
+  /* Colour */
   --ui-color-primary: #0066cc;
   --ui-color-primary-hover: #0058b0;
   --ui-color-primary-contrast: #ffffff;
@@ -35,21 +35,21 @@
   --ui-color-text: #1d1d1f;
   --ui-color-text-muted: #6e6e73;
   --ui-color-focus: #0071e3;
-  /* Galleta del aviso de cookies (masa y pepitas) */
+  /* Cookie of the cookie notice (dough and chips) */
   --ui-color-cookie: #d9a25e;
   --ui-color-cookie-chip: #5c3a1e;
-  /* Vinilo del aviso de cookies (shape="vinyl"): disco, surcos y degradado de la etiqueta */
+  /* Vinyl of the cookie notice (shape="vinyl"): record, grooves and label gradient */
   --ui-color-vinyl: #1d1d1f;
   --ui-color-vinyl-groove: rgb(255 255 255 / 0.14);
   --ui-color-vinyl-label: #ff9500;
   --ui-color-vinyl-label-end: #ff2d55;
 
-  /* Gradientes (colores vecinos, con texto blanco AA encima) */
+  /* Gradients (neighbouring colours, with AA white text on top) */
   --ui-gradient-primary: linear-gradient(180deg, #0071e3 0%, #005bbf 100%);
   --ui-gradient-danger: linear-gradient(180deg, #d92d24 0%, #b8131a 100%);
 
-  /* Aro animado del avatar (shape="blob" con ring): tres colores vecinos del acento.
-     Estos valores son el respaldo; donde hay color relativo salen de --ui-color-primary (ver al final). */
+  /* Animated avatar ring (shape="blob" with ring): three colours neighbouring the accent.
+     These values are the fallback; where relative colour is supported they come from --ui-color-primary (see the end). */
   --ui-color-ring-1: #0066cc;
   --ui-color-ring-2: #32ade6;
   --ui-color-ring-3: #5e5ce6;
@@ -59,14 +59,14 @@
     radial-gradient(50% 45% at 95% 10%, rgb(90 200 250 / 0.16), transparent 70%),
     radial-gradient(55% 50% at 60% 100%, rgb(255 149 0 / 0.08), transparent 70%);
 
-  /* Materiales (controles flotantes) */
+  /* Materials (floating controls) */
   --ui-material-bg: rgb(250 250 252 / 0.94);
   --ui-material-bg-translucent: rgb(255 255 255 / 0.6);
   --ui-material-border: rgb(255 255 255 / 0.55);
   --ui-material-text: #1d1d1f;
   --ui-material-blur: blur(20px) saturate(180%);
 
-  /* Espaciado (rejilla de 4/8px) */
+  /* Spacing (4/8px grid) */
   --ui-space-1: 4px;
   --ui-space-2: 8px;
   --ui-space-3: 12px;
@@ -75,7 +75,7 @@
   --ui-space-6: 24px;
   --ui-space-8: 32px;
 
-  /* Tipografia (escala inspirada en iOS) */
+  /* Typography (iOS-inspired scale) */
   --ui-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   --ui-font-family-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
   --ui-font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -90,39 +90,39 @@
   --ui-letter-spacing-tight: -0.02em;
   --ui-line-height-body: 1.45;
 
-  /* Forma */
+  /* Shape */
   --ui-radius-sm: 6px;
   --ui-radius-md: 10px;
   --ui-radius-lg: 16px;
   --ui-radius-pill: 999px;
-  /* Forma de los controles (botones, badges, switch, segmentado, progreso, toasts...):
-     999px = capsula (por defecto), var(--ui-radius-md) = redondeada, 2px = recta */
+  /* Shape of the controls (buttons, badges, switch, segmented, progress, toasts...):
+     999px = capsule (default), var(--ui-radius-md) = rounded, 2px = straight */
   --ui-radius-control: 999px;
-  /* Escala para radios proporcionales al tamano (p. ej. avatar redondeado) */
+  /* Scale for radii proportional to size (e.g. rounded avatar) */
   --ui-radius-scale: 1;
   --ui-control-height: 44px;
 
-  /* Sombras en capas: una corta y nitida + una larga y difusa */
+  /* Layered shadows: a short sharp one + a long diffuse one */
   --ui-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.04);
   --ui-shadow-md: 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.14);
   --ui-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.22);
 
-  /* Movimiento */
+  /* Motion */
   --ui-ease-standard: cubic-bezier(0.32, 0.72, 0, 1);
   --ui-ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
-  /* Entrada con un pequeno rebote (avisos que llegan desde fuera) */
+  /* Entrance with a small bounce (notices that arrive from outside) */
   --ui-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --ui-duration-fast: 160ms;
   --ui-duration-base: 260ms;
   --ui-duration-slow: 400ms;
-  /* Bucles ambientales lentos (p. ej. la gota del avatar) */
+  /* Slow ambient loops (e.g. the avatar's blob) */
   --ui-duration-ambient: 4s;
 }
 
 /*
- * Tema oscuro. Se aplica con data-theme="dark" en <html> o <body>,
- * o automaticamente segun el sistema salvo que se fuerce data-theme="light".
- * (El bloque se repite porque CSS no permite compartirlo entre ambos selectores.)
+ * Dark theme. Applied with data-theme="dark" on <html> or <body>,
+ * or automatically following the system unless data-theme="light" is forced.
+ * (The block is repeated because CSS doesn't allow sharing it between both selectors.)
  */
 [data-theme="dark"] {
   color-scheme: dark;
@@ -217,9 +217,9 @@
 }
 
 /*
- * Colores derivados del acento: si cambia --ui-color-primary (o el tema), el tinte, el brillo
- * y el aro del avatar le siguen. Los valores fijos de arriba quedan como respaldo.
- * Se declaran tambien en [data-theme] para que se recalculen con el acento de ese tema.
+ * Colours derived from the accent: if --ui-color-primary (or the theme) changes, the tint, the shine
+ * and the avatar ring follow it. The fixed values above remain as the fallback.
+ * They are also declared in [data-theme] so they are recomputed with that theme's accent.
  */
 @supports (color: oklch(from red l c h)) {
   :root,

@@ -3,9 +3,9 @@ import { t } from '../../shared/i18n.js';
 
 /**
  * <dgonmej-ui-list .items=${[{ id, label, description? }]} variant="inset|plain" hide-chevron empty-text="...">
- * Lista agrupada estilo iOS: filas pulsables con separadores interiores y chevron.
- * variant 'plain': sin tarjeta, para integrarla en otra superficie.
- * Evento: 'ui-select' con detail = item elegido
+ * iOS-style grouped list: tappable rows with inset separators and a chevron.
+ * variant 'plain': without a card, to embed it in another surface.
+ * Event: 'ui-select' with detail = chosen item
  * Parts: 'list', 'row'
  */
 export class DgonmejUiList extends LitElement {
@@ -36,7 +36,7 @@ export class DgonmejUiList extends LitElement {
     }
 
     li + li .row::before {
-      /* Separador interior: empieza alineado con el texto, como en iOS */
+      /* Inset separator: it starts aligned with the text, as in iOS */
       content: '';
       position: absolute;
       top: 0;

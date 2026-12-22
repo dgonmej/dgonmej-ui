@@ -1,4 +1,4 @@
-// Ilustración de ejemplo de la demo (sin derechos de terceros)
+// The demo's sample illustration (no third-party rights)
 import photo from '../../../demo/avatar.png?url';
 
 export default {

@@ -4,10 +4,10 @@ import { hostBase } from '../../shared/styles.js';
 import { renderIcon } from '../../shared/icons.js';
 
 /**
- * <dgonmej-ui-checkbox name="terms" value="yes" checked disabled>Acepto las condiciones</dgonmej-ui-checkbox>
- * Usa un input nativo (accesible y con teclado) con apariencia propia.
- * Participa en <form>.
- * Evento: 'ui-change' con detail = { checked }
+ * <dgonmej-ui-checkbox name="terms" value="yes" checked disabled>I accept the terms</dgonmej-ui-checkbox>
+ * Uses a native input (accessible and keyboard-friendly) with its own look.
+ * Takes part in <form>.
+ * Event: 'ui-change' with detail = { checked }
  * Parts: 'box'
  */
 export class DgonmejUiCheckbox extends LitElement {
@@ -119,7 +119,7 @@ export class DgonmejUiCheckbox extends LitElement {
     }
   }
 
-  /** Lleva el foco al control interno. */
+  /** Moves the focus to the inner control. */
   focus(options) {
     this.renderRoot?.querySelector('input')?.focus(options);
   }

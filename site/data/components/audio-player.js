@@ -1,4 +1,4 @@
-// Audio propio y sin derechos de terceros, y una portada genérica (los mismos que la demo)
+// Own audio with no third-party rights, and a generic cover (the same as the demo)
 import sample from '../../../demo/audio/sample.m4a?url';
 import cover from '../../../demo/audio/cover.jpg?url';
 
