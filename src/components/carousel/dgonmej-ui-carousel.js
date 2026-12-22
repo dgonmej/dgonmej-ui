@@ -114,8 +114,8 @@ export class DgonmejUiCarousel extends LitElement {
       bottom: var(--ui-space-3, 12px);
       transform: translateX(-50%);
       display: flex;
-      gap: 2px;
-      padding: 2px var(--ui-space-1, 4px);
+      gap: 0;
+      padding: 0 var(--ui-space-1, 4px);
       border-radius: var(--ui-radius-pill, 999px);
       background: var(--ui-material-bg, rgb(250 250 252 / 0.94));
       border: 1px solid var(--ui-material-border, rgb(255 255 255 / 0.55));
@@ -132,8 +132,9 @@ export class DgonmejUiCarousel extends LitElement {
     .dot {
       display: grid;
       place-items: center;
-      width: 20px;
-      height: 20px;
+      /* 24 px: the minimum target size of WCAG 2.2 (UI-16) */
+      width: 24px;
+      height: 24px;
       padding: 0;
       border: 0;
       background: transparent;

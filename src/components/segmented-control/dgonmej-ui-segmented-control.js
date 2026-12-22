@@ -74,7 +74,7 @@ export class DgonmejUiSegmentedControl extends LitElement {
         border: 0;
         border-radius: max(0px, calc(var(--ui-radius-control, 999px) - 2px));
         background: transparent;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font: inherit;
         font-size: var(--ui-font-size-subhead, 0.9375rem);
         font-weight: 600;
@@ -91,7 +91,7 @@ export class DgonmejUiSegmentedControl extends LitElement {
       }
 
       button[aria-checked='true'] {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
 
       :host([variant='filled']) .indicator {

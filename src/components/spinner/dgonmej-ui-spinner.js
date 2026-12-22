@@ -61,7 +61,7 @@ export class DgonmejUiSpinner extends LitElement {
       }
 
       :host([tone='neutral']) {
-        --_color: var(--ui-color-text-muted, #6e6e73);
+        --_color: var(--ui-color-text-muted, #5e5e63);
       }
       :host([tone='current']) {
         --_color: currentColor;

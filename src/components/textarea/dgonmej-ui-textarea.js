@@ -51,7 +51,7 @@ export class DgonmejUiTextarea extends LitElement {
       }
 
       .required {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-weight: 400;
       }
 
@@ -102,7 +102,7 @@ export class DgonmejUiTextarea extends LitElement {
       }
 
       textarea::placeholder {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
 
       textarea::selection {
@@ -121,7 +121,7 @@ export class DgonmejUiTextarea extends LitElement {
         justify-content: space-between;
         gap: var(--ui-space-2, 8px);
         margin: var(--ui-space-2, 8px) var(--ui-space-1, 4px) 0;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
       }
 

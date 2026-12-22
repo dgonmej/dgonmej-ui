@@ -92,7 +92,7 @@ export class DgonmejUiTimeline extends LitElement {
         height: var(--_marker);
         margin-top: var(--ui-space-4, 16px);
         border-radius: 50%;
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         background: var(--ui-color-surface, #fff);
         box-shadow:
           inset 0 0 0 1.5px var(--ui-color-primary-tint, rgb(0 113 227 / 0.12)),
@@ -145,7 +145,7 @@ export class DgonmejUiTimeline extends LitElement {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
@@ -169,7 +169,7 @@ export class DgonmejUiTimeline extends LitElement {
 
       p {
         margin: var(--ui-space-2, 8px) 0 0;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-subhead, 0.9375rem);
         line-height: var(--ui-line-height-body, 1.45);
       }
@@ -203,7 +203,7 @@ export class DgonmejUiTimeline extends LitElement {
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         font-size: var(--ui-font-size-subhead, 0.9375rem);
         font-weight: 600;
         text-decoration: none;

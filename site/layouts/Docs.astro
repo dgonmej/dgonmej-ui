@@ -97,9 +97,10 @@ const jsonLd = JSON.stringify({
     <a class="skip" href="#contenido">{t.skip}</a>
     <header class="site-header">
       <dgonmej-ui-nav-bar style="--ui-nav-bar-max-width: 1200px">
-        <a slot="leading" class="brand" href="/" aria-label={t.home}>
+        <a slot="leading" class="brand" href="/">
           <span class="brand-mark" aria-hidden="true"><span>dg</span></span>
-          <span class="brand-name" aria-hidden="true">dgonmej<span class="brand-ui">ui</span></span>
+          <span class="brand-name">dgonmej<span class="brand-ui">ui</span></span>
+          <span class="sr-only">{t.home}</span>
         </a>
         {
           nav.map((n) => (

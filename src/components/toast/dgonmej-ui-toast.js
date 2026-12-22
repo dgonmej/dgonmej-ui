@@ -91,7 +91,7 @@ export class DgonmejUiToast extends LitElement {
       }
 
       .toast[data-variant='info'] .icon {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
       .toast[data-variant='success'] .icon {
         color: var(--ui-color-success, #1a7030);

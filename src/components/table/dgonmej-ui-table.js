@@ -72,7 +72,7 @@ export class DgonmejUiTable extends LitElement {
     }
 
     th {
-      color: var(--ui-color-text-muted, #6e6e73);
+      color: var(--ui-color-text-muted, #5e5e63);
       font-size: var(--ui-font-size-footnote, 0.8125rem);
       font-weight: 600;
       background: var(--ui-color-fill, rgb(120 120 128 / 0.12));
@@ -97,7 +97,7 @@ export class DgonmejUiTable extends LitElement {
     .empty {
       padding: var(--ui-space-6, 24px) var(--ui-space-4, 16px);
       text-align: center;
-      color: var(--ui-color-text-muted, #6e6e73);
+      color: var(--ui-color-text-muted, #5e5e63);
       white-space: normal;
     }
 

@@ -51,7 +51,7 @@ export default {
       title: { es: 'Facturas', en: 'Invoices' },
       text: { es: 'Los importes, alineados a la derecha para compararlos de un vistazo.', en: 'Amounts are right-aligned so they compare at a glance.' },
       stack: true,
-      html: { es: `<dgonmej-ui-table label="Facturas" striped></dgonmej-ui-table>`, en: `<dgonmej-ui-table label="Invoices" striped></dgonmej-ui-table>` },
+      html: { es: `<dgonmej-ui-table label="Facturas del trimestre" striped></dgonmej-ui-table>`, en: `<dgonmej-ui-table label="Quarterly invoices" striped></dgonmej-ui-table>` },
       props: { 'dgonmej-ui-table': { columns, rows } },
       js: {
         es: `tabla.columns = [\n  { key: 'invoice', header: 'Factura' },\n  { key: 'client', header: 'Cliente' },\n  { key: 'amount', header: 'Importe', align: 'end' },\n];\ntabla.rows = [{ invoice: '0042', client: 'Estudio Lima', amount: '1.250,00 €' }];`,

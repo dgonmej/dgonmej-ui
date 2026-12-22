@@ -32,6 +32,10 @@ export default {
   props: {
     heading: { es: 'Título de la pantalla.', en: 'Screen title.' },
     large: { es: 'Muestra el título grande bajo la barra; al hacer scroll pasa a la barra en pequeño.', en: 'Shows the large title below the bar; on scroll it moves into the bar, small.' },
+    headingLevel: {
+      es: 'Nivel de título del título grande para los lectores de pantalla, de 1 a 6 (1 por defecto). Con 0 queda como texto normal.',
+      en: 'Heading level of the large title for screen readers, 1 to 6 (1 by default). With 0 it stays as plain text.',
+    },
     scrollTarget: {
       es: 'Selector del contenedor cuyo scroll observa. Sin él, el de la ventana.',
       en: 'Selector of the container whose scroll it watches. Without it, the window’s.',
@@ -58,13 +62,13 @@ export default {
       narrow: true,
       html: {
         es: `<div class="demo-screen" id="pantalla-ajustes">
-  <dgonmej-ui-nav-bar heading="Ajustes" large scroll-target="#pantalla-ajustes">
+  <dgonmej-ui-nav-bar heading="Ajustes" large heading-level="4" scroll-target="#pantalla-ajustes">
     <dgonmej-ui-button slot="trailing" variant="ghost">Editar</dgonmej-ui-button>
   </dgonmej-ui-nav-bar>
   <dgonmej-ui-list></dgonmej-ui-list>
 </div>`,
         en: `<div class="demo-screen" id="settings-screen">
-  <dgonmej-ui-nav-bar heading="Settings" large scroll-target="#settings-screen">
+  <dgonmej-ui-nav-bar heading="Settings" large heading-level="4" scroll-target="#settings-screen">
     <dgonmej-ui-button slot="trailing" variant="ghost">Edit</dgonmej-ui-button>
   </dgonmej-ui-nav-bar>
   <dgonmej-ui-list></dgonmej-ui-list>

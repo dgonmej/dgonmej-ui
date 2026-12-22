@@ -47,6 +47,8 @@ const fmt = (s) => {
  * (block, grid or flex with `flex: 1`); in a flex that shrinks to content it would end up at 0.
  * Live (`live`), if the stream drops while playing, it reconnects on its own: it waits 1, 2, 4… up to
  * 15 s between attempts and, after about 2 minutes without success, shows the error with a «Retry» button.
+ * - heading-level: level of the title for screen readers, 1 to 6 (3 by default); 0 leaves it as plain text,
+ *   for a player that is not the heading of a section (a fixed bar, a hero).
  * - volume-key: if given, the volume and mute are remembered in this browser (localStorage) under that key.
  * - sleep: shows the sleep timer (moon). Options in `sleepOptions` (property):
  *   [{ label, minutes }] or [{ label, until }] (time in ms); by default 15, 30 and 60 minutes. When the
@@ -60,6 +62,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     src: { type: String },
     heading: { type: String },
     subheading: { type: String },
+    headingLevel: { type: Number, attribute: 'heading-level' },
     artwork: { type: String },
     live: { type: Boolean, reflect: true },
     variant: { type: String, reflect: true },
@@ -178,7 +181,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         }
       }
 
-      h3 {
+      .title {
         margin: 0;
         overflow: hidden;
         font-size: var(--ui-font-size-body, 1.0625rem);
@@ -191,7 +194,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
       .sub {
         margin: 2px 0 0;
         overflow: hidden;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-subhead, 0.9375rem);
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -248,7 +251,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
       .times {
         display: flex;
         justify-content: space-between;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-caption, 0.75rem);
         font-variant-numeric: tabular-nums;
       }
@@ -274,7 +277,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         padding: 0;
         border: 0;
         border-radius: var(--ui-radius-control, 999px);
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         background: transparent;
         cursor: pointer;
       }
@@ -350,7 +353,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         padding: 0 var(--ui-space-3, 12px);
         border: 0;
         border-radius: var(--ui-radius-control, 999px);
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.1));
         font: inherit;
         font-weight: 600;
@@ -372,7 +375,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
 
       .sleep-button.active {
         padding: 0 var(--ui-space-2, 8px);
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.1));
       }
 
@@ -458,6 +461,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     this.src = '';
     this.heading = '';
     this.subheading = '';
+    this.headingLevel = 3;
     this.artwork = '';
     this.live = false;
     this.variant = 'card';
@@ -542,6 +546,12 @@ export class DgonmejUiAudioPlayer extends LitElement {
     }
   }
 
+  /** Valid heading level (1-6), or 0 when the title is not a heading (UI-16). */
+  get _headingLevel() {
+    const level = Math.trunc(Number(this.headingLevel));
+    return level >= 1 && level <= 6 ? level : 0;
+  }
+
   render() {
     const playing = this._state === 'playing';
     const loading = this._state === 'loading';
@@ -556,7 +566,13 @@ export class DgonmejUiAudioPlayer extends LitElement {
           </div>
           <div class="info">
             ${this.live ? html`<div class="live">${t(this, 'player.live')}</div>` : ''}
-            <h3>${this.heading}</h3>
+            <p
+              class="title"
+              role=${ifDefined(this._headingLevel ? 'heading' : undefined)}
+              aria-level=${ifDefined(this._headingLevel || undefined)}
+            >
+              ${this.heading}
+            </p>
             ${this.subheading ? html`<p class="sub">${this.subheading}</p>` : ''}
           </div>
           <div class="controls">

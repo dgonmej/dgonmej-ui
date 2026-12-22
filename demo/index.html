@@ -63,6 +63,25 @@
       a {
         color: var(--ui-color-primary-text);
       }
+      /*
+       * No shifts while loading (UI-16): the bar takes its final height before its component is defined
+       * (the 44 px control plus its 6 px paddings and 1 px border), and the examples and the footer wait for
+       * the gallery, which demo.js builds, so they do not jump down when it appears. The count is the
+       * real one (demo.js updates it), so the lead does not reflow.
+       */
+      dgonmej-ui-nav-bar:not(:defined) {
+        display: block;
+        height: calc(env(safe-area-inset-top) + var(--ui-control-height) + 13px);
+        overflow: hidden;
+      }
+      dgonmej-ui-nav-bar:not(:defined) > * {
+        visibility: hidden;
+      }
+      #componentes:empty ~ #ejemplos,
+      body:has(#componentes:empty) > #site-footer {
+        display: none;
+      }
+
       main {
         max-width: 1120px;
         margin: 0 auto;
@@ -481,11 +500,9 @@
 
       /* The only orchestrated moment: staggered entrance of the header */
       @media (prefers-reduced-motion: no-preference) {
-        .hero > * {
-          animation: reveal var(--ui-duration-slow) var(--ui-ease-standard) both;
-        }
+        /* Only the showcase: the title and the lead are the first paint (LCP) and appear at once (UI-16) */
         .hero > :nth-child(2) {
-          animation-delay: 120ms;
+          animation: reveal var(--ui-duration-slow) var(--ui-ease-standard) 120ms both;
         }
         @keyframes reveal {
           from {
@@ -497,10 +514,11 @@
     </style>
   </head>
   <body>
-    <dgonmej-ui-nav-bar style="--ui-nav-bar-max-width: 1120px">
-      <a slot="leading" class="brand" href="#" aria-label="dgonmej-ui, ir al inicio">
+    <!-- role="banner": the page header for screen readers (a <header> around it would break the sticky bar) -->
+    <dgonmej-ui-nav-bar role="banner" style="--ui-nav-bar-max-width: 1120px">
+      <a slot="leading" class="brand" href="#">
         <span class="brand-mark" aria-hidden="true"><span>dg</span></span>
-        <span class="brand-name" aria-hidden="true">dgonmej<span class="brand-ui">ui</span></span>
+        <span class="brand-name">dgonmej<span class="brand-ui">ui</span></span>
       </a>
       <dgonmej-ui-button slot="trailing" variant="ghost" size="small" href="/componentes/" label="Documentación">
         <dgonmej-ui-icon name="list" size="16"></dgonmej-ui-icon><span class="wide-only">Documentación</span>
@@ -518,7 +536,7 @@
         <div>
           <h1>Componentes web con alma de Apple</h1>
           <p class="lead">
-            <span id="count">Más de 20</span> componentes Lit con tokens compartidos, modo oscuro y accesibilidad de serie. Funcionan igual en Angular,
+            <span id="count">28</span> componentes Lit con tokens compartidos, modo oscuro y accesibilidad de serie. Funcionan igual en Angular,
             Astro, React o HTML plano.
           </p>
           <div class="actions">
@@ -548,6 +566,7 @@
               variant="compact"
               live
               sleep
+              heading-level="0"
               heading="Radio Aurora 101.5"
               subheading="Música y voces de la ciudad"
               src="./audio/sample.m4a"
@@ -609,7 +628,7 @@
               <div class="screen">
                 <div class="status" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="icons"><svg viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg><span class="battery"></span></span></div>
                 <div class="phone-scroll" id="phone-scroll">
-                  <dgonmej-ui-nav-bar heading="Ajustes" large scroll-target="#phone-scroll">
+                  <dgonmej-ui-nav-bar heading="Ajustes" heading-level="4" large scroll-target="#phone-scroll">
                     <dgonmej-ui-button slot="trailing" variant="ghost">Editar</dgonmej-ui-button>
                   </dgonmej-ui-nav-bar>
                   <div class="phone-content">
@@ -620,7 +639,7 @@
                     <div class="group-label">Privacidad</div>
                     <dgonmej-ui-list id="phone-list-3"></dgonmej-ui-list>
                   </div>
-                  <dgonmej-ui-tab-bar id="tabs" value="settings"></dgonmej-ui-tab-bar>
+                  <dgonmej-ui-tab-bar id="tabs" label="Pestañas del ejemplo móvil" value="settings"></dgonmej-ui-tab-bar>
                 </div>
                 <span class="home-indicator" aria-hidden="true"></span>
               </div>
@@ -633,6 +652,7 @@
           <div class="panel">
             <h3 class="panel-title">Reproductor de radio</h3>
             <dgonmej-ui-audio-player
+              heading-level="4"
               live
               sleep
               volume-key="demo-volumen"

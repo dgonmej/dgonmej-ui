@@ -68,7 +68,7 @@ const CATALOG = [
         name: 'Editor de Markdown',
         desc: 'Barra de formato, atajos y vista previa para escribir sin saber Markdown.',
         block: true,
-        preview: `<dgonmej-ui-markdown-field rows="4" autoresize tools="heading bold italic link list" value="## Nueva temporada\n\nVuelve el programa de **los jueves**, con más música y menos charla.\n\n- Estreno el 12 de enero\n- A las 20:00"></dgonmej-ui-markdown-field>`,
+        preview: `<dgonmej-ui-markdown-field placeholder="Escribe la noticia" rows="4" autoresize tools="heading bold italic link list" value="## Nueva temporada\n\nVuelve el programa de **los jueves**, con más música y menos charla.\n\n- Estreno el 12 de enero\n- A las 20:00"></dgonmej-ui-markdown-field>`,
       },
       {
         id: 'select',
@@ -209,7 +209,7 @@ const CATALOG = [
         name: 'Barra de pestañas',
         desc: 'Barra flotante de vidrio con resaltado deslizante.',
         color: true,
-        preview: `<dgonmej-ui-tab-bar data-items="tabs" value="home"></dgonmej-ui-tab-bar>`,
+        preview: `<dgonmej-ui-tab-bar data-items="tabs" label="Pestañas de ejemplo" value="home"></dgonmej-ui-tab-bar>`,
       },
     ],
   },
@@ -222,7 +222,7 @@ const CATALOG = [
         name: 'Reproductor',
         desc: 'Radio en directo o pistas; tarjeta o mini reproductor.',
         block: true,
-        preview: `<dgonmej-ui-audio-player variant="compact" live heading="Radio Aurora 101.5" subheading="Música y voces de la ciudad" src="${SAMPLE_AUDIO}" artwork="${SAMPLE_ARTWORK}"></dgonmej-ui-audio-player>`,
+        preview: `<dgonmej-ui-audio-player variant="compact" live heading-level="0" heading="Radio Aurora 101.5" subheading="Música y voces de la ciudad" src="${SAMPLE_AUDIO}" artwork="${SAMPLE_ARTWORK}"></dgonmej-ui-audio-player>`,
       },
       {
         id: 'theme-toggle',
@@ -298,7 +298,7 @@ function buildGallery() {
                 <h3 id="tile-${c.id}">${c.name}</h3>
                 <code class="tag-name">&lt;dgonmej-ui-${c.id}&gt;</code>
                 <p>${c.desc}</p>
-                <a class="tile-link" href="./playground.html#${c.id}" aria-label="Probar ${c.name} en el playground">
+                <a class="tile-link" href="./playground.html#${c.id}" aria-label="Probar en el playground: ${c.name}">
                   Probar en el playground<dgonmej-ui-icon name="chevron-right" size="16"></dgonmej-ui-icon>
                 </a>
               </div>
