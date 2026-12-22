@@ -2,14 +2,14 @@ import { LitElement, html, css } from 'lit';
 import { hostBase, material } from '../../shared/styles.js';
 
 /**
- * <dgonmej-ui-nav-bar heading="Ajustes" large scroll-target="#contenedor">
- *   <dgonmej-ui-button slot="leading" variant="ghost">Atras</dgonmej-ui-button>
- *   <dgonmej-ui-button slot="trailing" variant="ghost">Editar</dgonmej-ui-button>
+ * <dgonmej-ui-nav-bar heading="Settings" large scroll-target="#container">
+ *   <dgonmej-ui-button slot="leading" variant="ghost">Back</dgonmej-ui-button>
+ *   <dgonmej-ui-button slot="trailing" variant="ghost">Edit</dgonmej-ui-button>
  * </dgonmej-ui-nav-bar>
- * Barra superior pegajosa estilo iOS: transparente arriba del todo y con material
- * translucido al hacer scroll. `large` muestra un titulo grande que se recoge al bajar.
- * Por defecto observa el scroll de la ventana; `scroll-target` acepta un selector.
- * `--ui-nav-bar-max-width` alinea su contenido con el de la pagina.
+ * iOS-style sticky top bar: transparent at the very top and with translucent material
+ * when scrolling. `large` shows a large title that collapses when scrolling down.
+ * By default it observes the window's scroll; `scroll-target` accepts a selector.
+ * `--ui-nav-bar-max-width` aligns its content with the page's.
  * Parts: 'bar', 'title', 'large-title'
  */
 export class DgonmejUiNavBar extends LitElement {
@@ -31,7 +31,7 @@ export class DgonmejUiNavBar extends LitElement {
         display: block;
       }
 
-      /* --ui-nav-bar-max-width alinea la barra con el contenido de la pagina */
+      /* --ui-nav-bar-max-width aligns the bar with the page content */
       .bar > *,
       .large-title {
         box-sizing: border-box;
@@ -40,14 +40,14 @@ export class DgonmejUiNavBar extends LitElement {
       .bar {
         --_inset: max(var(--ui-space-2, 8px), (100% - var(--ui-nav-bar-max-width, 100%)) / 2);
         display: grid;
-        /* Cada lado toma al menos lo que necesita su contenido; el titulo queda centrado si cabe */
+        /* Each side takes at least what its content needs; the title stays centred if it fits */
         grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
         align-items: center;
         gap: var(--ui-space-2, 8px);
         min-height: var(--ui-control-height, 44px);
-        /* Aire vertical: el resaltado de los botones no llega al borde de la ventana */
+        /* Vertical spacing: the buttons' highlight doesn't reach the window edge */
         padding: calc(env(safe-area-inset-top) + 6px) var(--_inset) 6px;
-        /* En horizontal, la isla dinamica ocupa un lateral: no meter controles debajo */
+        /* In landscape, the dynamic island takes one side: don't put controls under it */
         padding-left: max(var(--_inset), calc(env(safe-area-inset-left) + var(--ui-space-2, 8px)));
         padding-right: max(var(--_inset), calc(env(safe-area-inset-right) + var(--ui-space-2, 8px)));
         border-width: 0 0 1px;
@@ -56,7 +56,7 @@ export class DgonmejUiNavBar extends LitElement {
           border-color var(--_base) var(--_ease);
       }
 
-      /* Arriba del todo: sin material ni separador */
+      /* At the very top: no material or separator */
       :host(:not([scrolled])) .bar.material {
         background: transparent;
         border-color: transparent;
@@ -71,7 +71,7 @@ export class DgonmejUiNavBar extends LitElement {
       .leading {
         justify-self: start;
         display: flex;
-        /* Controles de distinta altura quedan centrados entre si */
+        /* Controls of different heights stay centred with each other */
         align-items: center;
         gap: var(--ui-space-1, 4px);
       }
@@ -120,7 +120,7 @@ export class DgonmejUiNavBar extends LitElement {
         pointer-events: none;
       }
 
-      /* El titulo grande no ocupa sitio en la barra pegajosa: se superpone al contenido */
+      /* The large title takes no room in the sticky bar: it overlaps the content */
       .large-wrap {
         position: absolute;
         left: 0;
@@ -150,7 +150,7 @@ export class DgonmejUiNavBar extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    // Esperar a que el resto del documento exista para resolver scroll-target
+    // Wait for the rest of the document to exist to resolve scroll-target
     requestAnimationFrame(() => this._attach());
   }
 

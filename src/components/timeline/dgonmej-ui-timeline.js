@@ -13,21 +13,21 @@ const KIND_ICONS = {
 };
 
 /**
- * <dgonmej-ui-timeline label="Mi trayectoria" layout="alternate|left|right" static .items=${[
+ * <dgonmej-ui-timeline label="My career" layout="alternate|left|right" static .items=${[
  *   { title, period, kind, description?, highlights?: [], links?: [{ label, href }], current?, side? },
  *   { milestone: true, kind: 'start', title, description? },
  * ]}>
- * Linea temporal vertical.
- * - layout 'alternate' (por defecto): en contenedores anchos alterna los lados; en estrechos,
- *   una sola columna con la linea a la izquierda (umbral: 600px) (container queries: se adapta a su caja).
- *   `side: 'left' | 'right'` en un elemento fuerza su lado.
- * - layout 'right': tarjetas a la derecha de la linea. 'left': a la izquierda (espejo).
- * - static: sin animacion de entrada.
- * kind: 'education' | 'work' | 'travel' | 'milestone' | 'start' | 'end' (elige el icono).
- * `current` resalta el elemento actual. `milestone` lo dibuja como hito centrado.
- * Las entradas aparecen suavemente al entrar en pantalla (salvo movimiento reducido).
- * Se adapta al ancho de su contenedor (container queries): dale ancho desde fuera
- * (bloque, grid o flex con `flex: 1`); en un flex que ajusta al contenido quedaria a 0.
+ * Vertical timeline.
+ * - layout 'alternate' (default): in wide containers it alternates sides; in narrow ones,
+ *   a single column with the line on the left (threshold: 600px) (container queries: it adapts to its box).
+ *   `side: 'left' | 'right'` on an item forces its side.
+ * - layout 'right': cards to the right of the line. 'left': to the left (mirrored).
+ * - static: no entrance animation.
+ * kind: 'education' | 'work' | 'travel' | 'milestone' | 'start' | 'end' (picks the icon).
+ * `current` highlights the current item. `milestone` draws it as a centred milestone.
+ * The items fade in gently when they enter the screen (except with reduced motion).
+ * It adapts to its container's width (container queries): give it width from outside
+ * (block, grid or flex with `flex: 1`); in a flex that shrinks to content it would end up at 0.
  * Parts: 'timeline', 'item', 'card', 'marker'
  */
 export class DgonmejUiTimeline extends LitElement {
@@ -57,7 +57,7 @@ export class DgonmejUiTimeline extends LitElement {
         list-style: none;
       }
 
-      /* Linea vertical con desvanecido en los extremos */
+      /* Vertical line fading out at the ends */
       ol::before {
         content: '';
         position: absolute;
@@ -105,7 +105,7 @@ export class DgonmejUiTimeline extends LitElement {
         box-shadow: 0 6px 16px -6px var(--ui-color-primary-glow, rgb(0 113 227 / 0.4));
       }
 
-      /* Aro que late suavemente en el elemento actual */
+      /* Ring that pulses gently on the current item */
       .current .marker::after {
         content: '';
         position: absolute;
@@ -221,7 +221,7 @@ export class DgonmejUiTimeline extends LitElement {
         }
       }
 
-      /* Hitos: tarjeta compacta centrada sobre la linea */
+      /* Milestones: compact card centred on the line */
       .item.milestone .card {
         display: flex;
         align-items: center;
@@ -254,7 +254,7 @@ export class DgonmejUiTimeline extends LitElement {
         visibility: hidden;
       }
 
-      /* Aparicion al entrar en pantalla */
+      /* Appearance when entering the screen */
       :host([animate]) .item {
         opacity: 0;
         transform: translateY(16px);
@@ -273,7 +273,7 @@ export class DgonmejUiTimeline extends LitElement {
         transition: none;
       }
 
-      /* Tarjetas a la izquierda de la linea (espejo de la vista estrecha) */
+      /* Cards to the left of the line (mirror of the narrow view) */
       :host([layout='left']) ol::before {
         left: auto;
         right: calc(var(--_marker) / 2 - var(--_line) / 2);
@@ -297,7 +297,7 @@ export class DgonmejUiTimeline extends LitElement {
         justify-self: end;
       }
 
-      /* Contenedor ancho: linea centrada y tarjetas alternas */
+      /* Wide container: centred line and alternating cards */
       @container (min-width: 600px) {
         :host([layout='alternate']) ol::before {
           left: calc(50% - var(--_line) / 2);

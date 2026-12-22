@@ -5,14 +5,14 @@ import { renderIcon } from '../../shared/icons.js';
 import { t } from '../../shared/i18n.js';
 
 /**
- * <dgonmej-ui-segmented-control label="Vista" value="week"
+ * <dgonmej-ui-segmented-control label="View" value="week"
  *   .options=${[{ value, label, icon?, hideLabel? }]}>
- * Control segmentado estilo iOS con un indicador que se desliza.
- * variant: 'neutral' (indicador claro, texto del acento) | 'filled' (indicador con el gradiente del acento).
- * Segmentos de igual ancho. Flechas del teclado para cambiar.
- * `hideLabel` muestra solo el icono y deja el texto para lectores de pantalla.
- * Participa en <form> si tiene `name`.
- * Evento: 'ui-change' con detail = { value }
+ * iOS-style segmented control with a sliding indicator.
+ * variant: 'neutral' (light indicator, accent text) | 'filled' (indicator with the accent gradient).
+ * Equal-width segments. Keyboard arrows to change.
+ * `hideLabel` shows only the icon and leaves the text for screen readers.
+ * Takes part in <form> if it has a `name`.
+ * Event: 'ui-change' with detail = { value }
  * Parts: 'control', 'segment', 'indicator'
  */
 export class DgonmejUiSegmentedControl extends LitElement {
@@ -137,7 +137,7 @@ export class DgonmejUiSegmentedControl extends LitElement {
     if (changed.has('value') && this.name) this._internals.setFormValue(this.value);
   }
 
-  /** Lleva el foco al segmento elegido. */
+  /** Moves the focus to the chosen segment. */
   focus(options) {
     this.renderRoot?.querySelector('button[tabindex="0"]')?.focus(options);
   }

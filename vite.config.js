@@ -9,8 +9,8 @@ export default defineConfig({
       fileName: () => 'dgonmej-ui.js',
     },
     rollupOptions: {
-      // Lit no se empaqueta: es una dependencia y la resuelve quien instala la libreria,
-      // asi una web que tambien use Lit no lo carga dos veces.
+      // Lit is not bundled: it is a dependency and whoever installs the library resolves it,
+      // so a site that also uses Lit doesn't load it twice.
       external: [/^lit(\/|$)/, /^@lit\//],
     },
   },

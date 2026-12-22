@@ -52,7 +52,7 @@ Una página por componente, en español y en inglés, con ejemplos en vivo, la A
 (**[en inglés](https://ui.dgonmej.com/en/components/)**). Está hecha con Astro en `site/`:
 
 - La API se lee del propio código del componente (`static properties`, constructor y las líneas
-  «Evento(s):» y «Parts:» del comentario de la clase); las descripciones van a mano en
+  «Event(s):» y «Parts:» del comentario de la clase); las descripciones van a mano en
   `site/data/components/<nombre>.js`. Si falta describir una propiedad, un evento o una parte, la
   compilación falla.
 - Para documentar un componente nuevo: crea su archivo en `site/data/components/` y añádelo a

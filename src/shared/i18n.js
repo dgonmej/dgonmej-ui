@@ -1,8 +1,8 @@
 /*
- * Textos por defecto de los componentes en cada idioma.
- * El idioma se toma del atributo `lang` mas cercano al componente (o del <html>),
- * con el espanol como respaldo. Las propiedades que fije el consumidor (label,
- * empty-text...) siempre tienen prioridad sobre estos textos.
+ * Default component texts in each language.
+ * The language is taken from the `lang` attribute closest to the component (or from <html>),
+ * with Spanish as the fallback. Properties set by the consumer (label,
+ * empty-text...) always take precedence over these texts.
  */
 const DICT = {
   es: {
@@ -185,17 +185,17 @@ const DICT = {
   },
 };
 
-/** Idiomas con textos incluidos. */
+/** Languages with bundled texts. */
 export const supportedLocales = Object.keys(DICT);
 
-/** Idioma efectivo de un componente: `lang` mas cercano o el del documento. */
+/** Effective language of a component: closest `lang` or the document's. */
 export function localeOf(host) {
   const lang = host?.closest?.('[lang]')?.getAttribute('lang') || document.documentElement.lang || 'es';
   const short = lang.toLowerCase().slice(0, 2);
   return DICT[short] ? short : 'es';
 }
 
-/** Traduce una clave para el componente `host`, sustituyendo {variables}. */
+/** Translates a key for the `host` component, replacing {variables}. */
 export function t(host, key, vars = {}) {
   const text = DICT[localeOf(host)][key] ?? DICT.es[key] ?? key;
   return text.replace(/\{(\w+)\}/g, (_, name) => (name in vars ? vars[name] : `{${name}}`));

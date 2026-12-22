@@ -6,11 +6,11 @@ import '../spinner/dgonmej-ui-spinner.js';
 import '../menu/dgonmej-ui-menu.js';
 import { t } from '../../shared/i18n.js';
 
-// Reconexion del directo: esperas crecientes y numero de intentos antes de dar el error
+// Live stream reconnection: growing waits and number of attempts before giving the error
 const RETRY_MIN_MS = 1000;
 const RETRY_MAX_MS = 15000;
 const MAX_RETRIES = 12;
-// Temporizador de apagado: fundido final y cada cuanto se repinta lo que falta
+// Sleep timer: final fade and how often the remaining time is repainted
 const FADE_MS = 8000;
 const REPAINT_MS = 15000;
 
@@ -26,7 +26,7 @@ const saveVolume = (key, volume, muted) => {
   try {
     localStorage.setItem(key, JSON.stringify({ volume, muted }));
   } catch {
-    /* sin almacenamiento: no se recuerda */
+    /* no storage: it is not remembered */
   }
 };
 
@@ -38,21 +38,21 @@ const fmt = (s) => {
 
 /**
  * <dgonmej-ui-audio-player src="https://..." heading="MinimaFM 97.9"
- *   subheading="La voz del valle" artwork="logo.png" variant="card|compact" live>
- * - compact: mini reproductor en una fila (portada, titulo y reproducir).
- * Reproductor con portada, reproducir/pausa, volumen y, si no es `live`, barra de posicion.
- * La portada difuminada tine el fondo (estilo Apple Music). Integra los controles del
- * sistema (pantalla de bloqueo, auriculares) mediante Media Session.
- * Se adapta al ancho de su contenedor (container queries): dale ancho desde fuera
- * (bloque, grid o flex con `flex: 1`); en un flex que ajusta al contenido quedaria a 0.
- * En directo (`live`), si la emision se corta mientras suena, se reconecta solo: espera 1, 2, 4… hasta
- * 15 s entre intentos y, tras unos 2 minutos sin exito, muestra el error con un boton «Reintentar».
- * - volume-key: si se da, el volumen y el silencio se recuerdan en este navegador (localStorage) con esa clave.
- * - sleep: muestra el temporizador de apagado (luna). Opciones en `sleepOptions` (propiedad):
- *   [{ label, minutes }] o [{ label, until }] (hora en ms); por defecto 15, 30 y 60 minutos. Al llegar la
- *   hora, el sonido se funde unos segundos y se para (evento 'ui-sleep').
- * Los controles del sistema (pantalla de bloqueo) se actualizan al cambiar el titulo o el subtitulo.
- * Eventos: 'ui-play', 'ui-pause', 'ui-error', 'ui-sleep'
+ *   subheading="The voice of the valley" artwork="logo.png" variant="card|compact" live>
+ * - compact: mini player in one row (cover, title and play).
+ * Player with cover, play/pause, volume and, if not `live`, a position bar.
+ * The blurred cover tints the background (Apple Music style). It integrates the
+ * system controls (lock screen, headphones) through Media Session.
+ * It adapts to its container's width (container queries): give it width from outside
+ * (block, grid or flex with `flex: 1`); in a flex that shrinks to content it would end up at 0.
+ * Live (`live`), if the stream drops while playing, it reconnects on its own: it waits 1, 2, 4… up to
+ * 15 s between attempts and, after about 2 minutes without success, shows the error with a «Retry» button.
+ * - volume-key: if given, the volume and mute are remembered in this browser (localStorage) under that key.
+ * - sleep: shows the sleep timer (moon). Options in `sleepOptions` (property):
+ *   [{ label, minutes }] or [{ label, until }] (time in ms); by default 15, 30 and 60 minutes. When the
+ *   time comes, the sound fades out over a few seconds and stops ('ui-sleep' event).
+ * The system controls (lock screen) are updated when the title or the subtitle changes.
+ * Events: 'ui-play', 'ui-pause', 'ui-error', 'ui-sleep'
  * Parts: 'player', 'artwork', 'play'
  */
 export class DgonmejUiAudioPlayer extends LitElement {
@@ -92,7 +92,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         box-shadow: var(--ui-shadow-lg, 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.22));
       }
 
-      /* Fondo: portada muy difuminada + velo de material para garantizar contraste */
+      /* Background: heavily blurred cover + material veil to guarantee contrast */
       .backdrop {
         position: absolute;
         inset: -40px;
@@ -131,12 +131,12 @@ export class DgonmejUiAudioPlayer extends LitElement {
         transition: transform var(--_slow) var(--_ease);
       }
 
-      /* La portada se encoge un poco en pausa, como en Apple Music */
+      /* The cover shrinks a little when paused, as in Apple Music */
       :host(:not([playing])) .artwork {
         transform: scale(0.92);
       }
 
-      /* contain: los logos apaisados se ven enteros; las portadas cuadradas llenan igual */
+      /* contain: landscape logos are shown whole; square covers fill it just the same */
       .artwork img {
         box-sizing: border-box;
         width: 100%;
@@ -279,7 +279,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         cursor: pointer;
       }
 
-      /* Slider con relleno del acento hasta el valor actual */
+      /* Slider filled with the accent up to the current value */
       input[type='range'] {
         --_pct: 0%;
         flex: 1;
@@ -376,8 +376,8 @@ export class DgonmejUiAudioPlayer extends LitElement {
         background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.1));
       }
 
-      /* Dentro de un reproductor con material translúcido, el desenfoque del menú no tiene detrás nada que
-         desenfocar (Safari): se queda transparente y no se lee. Aquí va sobre la superficie, opaco. */
+      /* Inside a player with translucent material, the menu's blur has nothing behind it to
+         blur (Safari): it stays transparent and can't be read. Here it sits on the surface, opaque. */
       .sleep::part(menu) {
         background: var(--ui-color-surface, #fff);
         -webkit-backdrop-filter: none;
@@ -390,7 +390,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         font-variant-numeric: tabular-nums;
       }
 
-      /* En contenedores anchos, todo en una fila */
+      /* In wide containers, everything in one row */
       @container (min-width: 560px) {
         .content {
           grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr);
@@ -400,8 +400,8 @@ export class DgonmejUiAudioPlayer extends LitElement {
         }
       }
 
-      /* En contenedores estrechos, la posición va en su propia fila, encima de los botones:
-         junto a reproducir, el volumen y la luna no le quedaría sitio para usarse */
+      /* In narrow containers, the position goes in its own row, above the buttons:
+         next to play, the volume and the moon there would be no room to use it */
       @container (max-width: 419px) {
         :host(:not([live])) .controls {
           flex-wrap: wrap;
@@ -416,7 +416,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
         }
       }
 
-      /* Mini reproductor */
+      /* Mini player */
       :host([variant='compact']) .content {
         grid-template-columns: auto minmax(0, 1fr) auto;
         gap: var(--ui-space-3, 12px);
@@ -466,7 +466,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     this._muted = false;
     this._time = 0;
     this._duration = NaN;
-    // Quien escucha quiere que suene (ha dado a reproducir y no a pausa): solo entonces se reconecta
+    // The listener wants it to play (pressed play and not pause): only then does it reconnect
     this._wantsPlay = false;
     this._retries = 0;
     this._retryTimer = 0;
@@ -481,7 +481,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
   }
 
   willUpdate(changed) {
-    // El volumen recordado, en cuanto se sabe con qué clave
+    // The remembered volume, as soon as the key is known
     if (changed.has('volumeKey') && this.volumeKey) {
       const saved = readVolume(this.volumeKey);
       if (saved) {
@@ -516,7 +516,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
 
   updated(changed) {
     this.toggleAttribute('playing', this._state === 'playing');
-    // Lo que suena cambia mientras suena: que la pantalla de bloqueo lo diga tambien
+    // What is playing changes while it plays: the lock screen should say so too
     if (this._state === 'playing' && (changed.has('heading') || changed.has('subheading') || changed.has('artwork'))) this._updateMediaSession();
     if (changed.has('src') && changed.get('src') !== undefined) {
       this._state = 'idle';
@@ -533,7 +533,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     this._wantsPlay = true;
     this._retries = 0;
     this._state = 'loading';
-    // En directo, recargar para empezar desde el momento actual de la emision
+    // Live, reload to start from the current moment of the broadcast
     if (this.live) audio.load();
     try {
       await audio.play();
@@ -641,8 +641,8 @@ export class DgonmejUiAudioPlayer extends LitElement {
 
   _onPause() {
     if (this._state === 'error') return;
-    // Un directo que se corta, o un intento de reconexion que falla, tambien «se pausa»: eso no es una
-    // pausa de quien escucha
+    // A live stream that drops, or a reconnection attempt that fails, also «pauses»: that is not a
+    // pause by the listener
     if (this._cut() || this._retryPending) return;
     this._wantsPlay = false;
     this._state = 'paused';
@@ -688,14 +688,14 @@ export class DgonmejUiAudioPlayer extends LitElement {
     if (this.volumeKey) saveVolume(this.volumeKey, this._volume, this._muted);
   }
 
-  /* Temporizador de apagado */
+  /* Sleep timer */
 
   get _sleepChoices() {
     const options = this.sleepOptions?.length ? this.sleepOptions : [15, 30, 60].map((minutes) => ({ minutes }));
     return options.map((o) => ({ ...o, label: o.label ?? t(this, 'player.sleepMinutes', { min: o.minutes }) }));
   }
 
-  /** Minutos que faltan (redondeando hacia arriba) */
+  /** Minutes left (rounded up) */
   get _sleepLeft() {
     return this._sleepUntil ? Math.max(1, Math.ceil((this._sleepUntil - Date.now()) / 60000)) : 0;
   }
@@ -741,7 +741,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     if (audio) audio.volume = this._volume;
   }
 
-  /** Funde el sonido hasta el silencio y para; luego deja el volumen como estaba */
+  /** Fades the sound out to silence and stops; then restores the volume */
   _sleepNow() {
     const audio = this._audio;
     const isPlaying = audio && this._wantsPlay;
@@ -762,14 +762,14 @@ export class DgonmejUiAudioPlayer extends LitElement {
     this._fading = requestAnimationFrame(tick);
   }
 
-  /** El directo se ha cortado mientras sonaba */
+  /** The live stream dropped while playing */
   _cut() {
     return this.live && this._wantsPlay && Boolean(this._audio?.ended);
   }
 
-  /** Vuelve a conectar al directo tras una espera que crece con cada intento */
+  /** Reconnects to the live stream after a wait that grows with each attempt */
   _reconnect() {
-    // 'error' y el fallo de play() llegan juntos: un solo intento por corte
+    // 'error' and the play() failure arrive together: a single attempt per drop
     if (this._retryPending) return;
     this._retryPending = true;
     const wait = Math.min(RETRY_MIN_MS * 2 ** this._retries, RETRY_MAX_MS);
@@ -788,7 +788,7 @@ export class DgonmejUiAudioPlayer extends LitElement {
     }, wait);
   }
 
-  /** Pausa pedida por quien escucha (boton o controles del sistema) */
+  /** Pause requested by the listener (button or system controls) */
   _stop() {
     this._wantsPlay = false;
     clearTimeout(this._retryTimer);

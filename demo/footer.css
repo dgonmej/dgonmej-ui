@@ -1,4 +1,4 @@
-/* Pie compartido (mismo diseño que whoami y links). --footer-max: ancho del contenido de la pagina */
+/* Shared footer (same design as whoami and links). --footer-max: width of the page content */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -7,7 +7,7 @@
   gap: var(--ui-space-2, 8px) var(--ui-space-6, 24px);
   max-width: var(--footer-max, 1120px);
   margin: 0 auto;
-  /* Margen inferior: el boton de volver arriba (44px) no tapa el texto al final de la pagina */
+  /* Bottom margin: the back-to-top button (44px) does not cover the text at the end of the page */
   padding:
     var(--ui-space-6, 24px)
     calc(var(--ui-space-4, 16px) + env(safe-area-inset-right))
@@ -56,7 +56,7 @@
   color: var(--ui-color-primary-text, #0066cc);
 }
 
-/* Corazon relleno con el acento */
+/* Heart filled with the accent */
 .heart {
   display: inline-flex;
   color: var(--ui-color-primary-text, #0066cc);

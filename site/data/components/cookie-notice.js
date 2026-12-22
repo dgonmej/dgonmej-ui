@@ -1,5 +1,5 @@
 const call = (method) => JSON.stringify({ target: 'dgonmej-ui-cookie-notice', method });
-// En la documentación no sale solo (delay de un día): se abre con el botón del ejemplo
+// In the documentation it doesn't show up on its own (one-day delay): it opens with the example's button
 const DOCS = 'delay="86400000" storage-key="docs-cookie-notice"';
 
 export default {

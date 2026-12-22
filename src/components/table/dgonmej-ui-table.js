@@ -3,9 +3,9 @@ import { t } from '../../shared/i18n.js';
 
 /**
  * <dgonmej-ui-table .columns=${[{ key, header, align? }]} .rows=${[{...}]} label="..." empty-text="...">
- * align: 'start' (por defecto) | 'end' (numeros, importes).
- * density: 'compact' | 'regular' | 'comfortable'. striped: filas alternas sombreadas.
- * En pantallas estrechas la tabla se desplaza en horizontal dentro de su contenedor.
+ * align: 'start' (default) | 'end' (numbers, amounts).
+ * density: 'compact' | 'regular' | 'comfortable'. striped: shaded alternate rows.
+ * On narrow screens the table scrolls horizontally inside its container.
  * Parts: 'container', 'table'
  */
 export class DgonmejUiTable extends LitElement {

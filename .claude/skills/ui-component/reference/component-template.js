@@ -1,13 +1,13 @@
 import { LitElement, html, css } from 'lit';
 
 /**
- * Plantilla de referencia para componentes de dgonmej-ui.
- * Copiar a src/components/<nombre>/dgonmej-ui-<nombre>.js y renombrar.
- * Ejemplo real y completo: src/components/button/dgonmej-ui-button.js.
- * Los fallbacks de var() coinciden con el valor claro de src/tokens/tokens.css.
+ * Reference template for dgonmej-ui components.
+ * Copy to src/components/<name>/dgonmej-ui-<name>.js and rename.
+ * Full real example: src/components/button/dgonmej-ui-button.js.
+ * The var() fallbacks match the light value in src/tokens/tokens.css.
  *
  * <dgonmej-ui-example variant="filled|tinted|glass" disabled>
- * Evento: 'ui-press' (CustomEvent, sin detail)
+ * Event: 'ui-press' (CustomEvent, no detail)
  * Parts: 'control'
  */
 export class DgonmejUiExample extends LitElement {
@@ -20,7 +20,7 @@ export class DgonmejUiExample extends LitElement {
     :host {
       display: inline-block;
       font-family: var(--ui-font-family, -apple-system, BlinkMacSystemFont, system-ui, sans-serif);
-      /* Tokens de movimiento con fallback: curva tipo iOS */
+      /* Motion tokens with fallback: iOS-like curve */
       --_ease: var(--ui-ease-standard, cubic-bezier(0.32, 0.72, 0, 1));
       --_dur: var(--ui-duration-fast, 160ms);
     }
@@ -30,7 +30,7 @@ export class DgonmejUiExample extends LitElement {
       font-size: var(--ui-font-size-body, 1.0625rem);
       font-weight: 600;
       letter-spacing: -0.01em;
-      min-height: var(--ui-control-height, 44px); /* objetivo tactil minimo */
+      min-height: var(--ui-control-height, 44px); /* minimum touch target */
       padding: 0 var(--ui-space-4, 16px);
       border-radius: var(--ui-radius-pill, 999px);
       border: 1px solid transparent;
@@ -42,7 +42,7 @@ export class DgonmejUiExample extends LitElement {
         opacity var(--_dur) ease-out;
     }
 
-    /* filled: acento con gradiente sutil de colores vecinos y brillo superior */
+    /* filled: accent with a subtle gradient of neighbouring colours and a top highlight */
     :host([variant='filled']) .control {
       color: var(--ui-color-primary-contrast, #fff);
       background:
@@ -53,13 +53,13 @@ export class DgonmejUiExample extends LitElement {
         0 6px 16px -6px var(--ui-color-primary-glow, rgb(0 113 227 / 0.4));
     }
 
-    /* tinted: fondo del acento a baja opacidad */
+    /* tinted: accent background at low opacity */
     :host([variant='tinted']) .control {
       color: var(--ui-color-primary, #0066cc);
       background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.12));
     }
 
-    /* glass: material translucido para controles flotantes sobre contenido */
+    /* glass: translucent material for floating controls over content */
     :host([variant='glass']) .control {
       color: var(--ui-material-text, #1d1d1f);
       background: var(--ui-material-bg, rgb(250 250 252 / 0.94));

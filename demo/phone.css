@@ -1,12 +1,12 @@
 /*
- * Mockup de telefono compartido por la demo y el playground.
- * Proporciones de un iPhone actual (pantalla de 393 x 852 pt). Todas las medidas
- * dependen del ancho del mockup (unidades cqw), asi que escala sin deformarse.
+ * Phone mockup shared by the demo and the playground.
+ * Proportions of a current iPhone (393 x 852 pt screen). Every measurement
+ * depends on the mockup's width (cqw units), so it scales without distorting.
  *
  * <div class="phone">
  *   <div class="screen">
  *     <div class="status">...</div>
- *     <div class="phone-scroll">contenido</div>
+ *     <div class="phone-scroll">content</div>
  *     <span class="home-indicator"></span>
  *   </div>
  * </div>
@@ -20,7 +20,7 @@
   container-type: inline-size;
 }
 
-/* Marco de titanio */
+/* Titanium frame */
 .phone-frame {
   position: relative;
   padding: 3.6cqw;
@@ -32,7 +32,7 @@
     var(--ui-shadow-lg);
 }
 
-/* Botones laterales: accion y volumen a la izquierda, encendido a la derecha */
+/* Side buttons: action and volume on the left, power on the right */
 .phone-frame::before,
 .phone-frame::after {
   content: '';
@@ -46,7 +46,7 @@
   left: -0.8cqw;
   top: 22cqw;
   height: 9cqw;
-  /* Volumen: dos botones mas, dibujados como sombras desplazadas */
+  /* Volume: two more buttons, drawn as offset shadows */
   box-shadow:
     inset 0 0 0 0.3cqw rgb(255 255 255 / 0.08),
     0 16cqw 0 0 #2c2c2e,
@@ -58,7 +58,7 @@
   height: 26cqw;
 }
 
-/* Pantalla con la proporcion real */
+/* Screen with the real proportions */
 .screen {
   position: relative;
   display: flex;
@@ -70,7 +70,7 @@
   isolation: isolate;
 }
 
-/* Barra de estado: hora, isla dinamica e iconos */
+/* Status bar: time, dynamic island and icons */
 .status {
   position: relative;
   z-index: 2;
@@ -102,7 +102,7 @@
   gap: 1.6cqw;
 }
 .status svg {
-  /* Iconos de Lucide (trazo) */
+  /* Lucide icons (stroke) */
   width: 4.6cqw;
   height: 4.6cqw;
   fill: none;
@@ -131,7 +131,7 @@
   transform: translateY(-50%);
 }
 
-/* Contenido con scroll propio y sin barra visible */
+/* Content with its own scroll and no visible scrollbar */
 .phone-scroll {
   position: relative;
   flex: 1;
@@ -146,13 +146,13 @@
   padding: 0 4.5cqw 30cqw;
 }
 
-/* La barra de pestanas flota por encima del indicador de inicio */
+/* The tab bar floats above the home indicator */
 .phone-scroll dgonmej-ui-tab-bar {
   position: sticky;
   bottom: 7cqw;
 }
 
-/* Indicador de inicio */
+/* Home indicator */
 .home-indicator {
   position: absolute;
   z-index: 3;

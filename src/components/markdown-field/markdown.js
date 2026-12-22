@@ -1,7 +1,7 @@
 /*
- * Conversiones de Markdown para <dgonmej-ui-markdown-field>:
- * - markdownToHtml(): vista previa por defecto, con todo el texto escapado.
- * - htmlToMarkdown(): lo que se pega desde Word, Google Docs o una web, a Markdown.
+ * Markdown conversions for <dgonmej-ui-markdown-field>:
+ * - markdownToHtml(): default preview, with all the text escaped.
+ * - htmlToMarkdown(): what is pasted from Word, Google Docs or a web page, to Markdown.
  */
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -24,9 +24,9 @@ function inline(text) {
 }
 
 /**
- * Markdown basico a HTML: titulos, parrafos, listas (anidadas por sangria), citas, bloques de codigo,
- * separadores, **negrita**, *cursiva*, `codigo` y [enlaces](url). Todo el texto se escapa antes y solo
- * se enlazan URLs http(s), mailto, tel, rutas y anclas, asi que el resultado es seguro de insertar.
+ * Basic Markdown to HTML: headings, paragraphs, lists (nested by indentation), quotes, code blocks,
+ * rules, **bold**, *italic*, `code` and [links](url). All the text is escaped first and only
+ * http(s), mailto, tel URLs, paths and anchors are linked, so the result is safe to insert.
  */
 export function markdownToHtml(source = '') {
   const lines = String(source ?? '').replace(/\r\n?/g, '\n').split('\n');
@@ -138,10 +138,10 @@ const styleOf = (el) => {
 };
 
 /**
- * Convierte HTML (lo que se pega desde Word, Google Docs o una web) a Markdown, quedandose solo con lo que
- * permiten `tools` (negrita, cursiva, enlaces, codigo, titulos, listas y citas) y ajustando los titulos a los
- * niveles de `headings`. Lo demas se queda como texto. El HTML se analiza con DOMParser, que no ejecuta
- * scripts ni carga imagenes.
+ * Converts HTML (what is pasted from Word, Google Docs or a web page) to Markdown, keeping only what
+ * `tools` allows (bold, italic, links, code, headings, lists and quotes) and fitting the headings to the
+ * levels in `headings`. The rest stays as text. The HTML is parsed with DOMParser, which doesn't run
+ * scripts or load images.
  */
 export function htmlToMarkdown(source, { tools = ['heading', 'bold', 'italic', 'link', 'code', 'list', 'ordered', 'quote'], headings = [2, 3] } = {}) {
   const has = (name) => tools.includes(name);
@@ -194,7 +194,7 @@ export function htmlToMarkdown(source, { tools = ['heading', 'bold', 'italic', '
     const tag = node.tagName.toUpperCase();
     if (SKIP.has(tag)) return '';
     const st = styleOf(node);
-    if (st.msoIgnore) return ''; // viñeta o numero de una lista de Word
+    if (st.msoIgnore) return ''; // bullet or number of a Word list
 
     switch (tag) {
       case 'BR':
@@ -203,7 +203,7 @@ export function htmlToMarkdown(source, { tools = ['heading', 'bold', 'italic', '
         return '\n\n';
       case 'B':
       case 'STRONG':
-        // Google Docs envuelve todo en <b style="font-weight:normal">
+        // Google Docs wraps everything in <b style="font-weight:normal">
         if (/font-weight\s*:\s*(normal|[1-4]00)/i.test(node.getAttribute('style') || '')) return walkChildren(node, ctx);
         return wrap('**', 'bold', walkChildren(node, { ...ctx, bold: true }), ctx, 'bold');
       case 'I':
@@ -269,7 +269,7 @@ export function htmlToMarkdown(source, { tools = ['heading', 'bold', 'italic', '
           }
           return content;
         }
-        // Parrafo de lista de Word (MsoListParagraph o mso-list en el estilo)
+        // Word list paragraph (MsoListParagraph or mso-list in the style)
         if (tag === 'P' && (st.msoList || /MsoListParagraph/i.test(node.className))) {
           const marker = [...node.querySelectorAll('span')].find((s) => styleOf(s).msoIgnore)?.textContent.trim() ?? '';
           const ordered = /^\d+[.)]$/.test(marker);
@@ -286,7 +286,7 @@ export function htmlToMarkdown(source, { tools = ['heading', 'bold', 'italic', '
     .map((l) => l.replace(/\s+$/, ''))
     .join('\n')
     .replace(/\n{3,}/g, '\n\n');
-  // Elementos de lista seguidos, sin lineas en blanco entre ellos
+  // Consecutive list items, without blank lines between them
   md = md.replace(/^(\s*(?:[-*+]|\d+[.)]) .*)\n\n(?=\s*(?:[-*+]|\d+[.)]) )/gm, '$1\n');
   return md.trim();
 }

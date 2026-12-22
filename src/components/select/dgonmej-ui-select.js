@@ -6,12 +6,12 @@ import { renderIcon } from '../../shared/icons.js';
 let uid = 0;
 
 /**
- * <dgonmej-ui-select label="Pais" name="country" value="es" placeholder="Elige uno"
+ * <dgonmej-ui-select label="Country" name="country" value="es" placeholder="Choose one"
  *   .options=${[{ value, label, disabled? }]} helper="..." size="small|medium|large"
  *   variant="filled|outlined" disabled required>
- * Usa un <select> nativo con apariencia propia: en movil abre el selector del sistema.
- * Participa en <form>.
- * Evento: 'ui-change' con detail = { value }
+ * Uses a native <select> with its own look: on mobile it opens the system picker.
+ * Takes part in <form>.
+ * Event: 'ui-change' with detail = { value }
  * Parts: 'field', 'select'
  */
 export class DgonmejUiSelect extends LitElement {
@@ -147,7 +147,7 @@ export class DgonmejUiSelect extends LitElement {
     if (changed.has('value')) this._internals.setFormValue(this.value || null);
   }
 
-  /** Lleva el foco al control interno. */
+  /** Moves the focus to the inner control. */
   focus(options) {
     this.renderRoot?.querySelector('select')?.focus(options);
   }

@@ -6,16 +6,16 @@ import { t } from '../../shared/i18n.js';
 let uid = 0;
 
 /**
- * <dgonmej-ui-menu placement="bottom-end" label="Acciones"
+ * <dgonmej-ui-menu placement="bottom-end" label="Actions"
  *   .items=${[{ value, label, icon?, destructive?, disabled? }, { separator: true }]}>
- *   <dgonmej-ui-button slot="trigger" variant="secondary" icon label="Mas opciones">...</dgonmej-ui-button>
+ *   <dgonmej-ui-button slot="trigger" variant="secondary" icon label="More options">...</dgonmej-ui-button>
  * </dgonmej-ui-menu>
- * Menu contextual de vidrio anclado al disparador. Teclado: flechas, Inicio/Fin, Esc.
- * Se pinta en la capa superior del navegador (Popover API), asi que ningun contenedor con
- * overflow: hidden ni ningun contexto de apilamiento lo recorta. Si no cabe por abajo, se abre
- * por arriba (y al reves), y nunca se sale de la pantalla por los lados.
+ * Glass context menu anchored to its trigger. Keyboard: arrows, Home/End, Esc.
+ * It is painted in the browser's top layer (Popover API), so no container with
+ * overflow: hidden and no stacking context clips it. If it doesn't fit below, it opens
+ * above (and vice versa), and it never goes off screen at the sides.
  * placement: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
- * Evento: 'ui-select' con detail = { value }
+ * Event: 'ui-select' with detail = { value }
  * Parts: 'menu', 'item'
  */
 export class DgonmejUiMenu extends LitElement {
@@ -53,12 +53,12 @@ export class DgonmejUiMenu extends LitElement {
           transform var(--_base) var(--_ease);
       }
 
-      /* Cerrado del todo: fuera del layout, asi no provoca scroll aunque este junto al borde */
+      /* Fully closed: out of the layout, so it doesn't cause scrolling even if it is next to the edge */
       .menu[hidden] {
         display: none;
       }
 
-      /* Con Popover API: capa superior y posicion fija calculada al abrir (top/left en linea) */
+      /* With the Popover API: top layer and fixed position computed on open (inline top/left) */
       .menu[popover] {
         position: fixed;
         inset: auto;
@@ -68,7 +68,7 @@ export class DgonmejUiMenu extends LitElement {
         color: inherit;
       }
 
-      /* Si no cabe por su lado, se alinea por el contrario */
+      /* If it doesn't fit on its side, it aligns to the opposite one */
       .menu.flip-x {
         left: auto;
         right: 0;
@@ -102,7 +102,7 @@ export class DgonmejUiMenu extends LitElement {
         transform: none;
       }
 
-      /* Animacion de entrada desde display: none */
+      /* Entry animation from display: none */
       @starting-style {
         :host([open]) .menu {
           opacity: 0;
@@ -210,7 +210,7 @@ export class DgonmejUiMenu extends LitElement {
   updated(changed) {
     const trigger = this._trigger;
     if (trigger) {
-      // Un dgonmej-ui-button reenvia el estado a su <button> interno; un boton nativo lo lleva directamente
+      // A dgonmej-ui-button forwards the state to its inner <button>; a native button carries it directly
       if ('expanded' in trigger) {
         trigger.haspopup = 'menu';
         trigger.expanded = String(this.open);
@@ -238,7 +238,7 @@ export class DgonmejUiMenu extends LitElement {
         document.removeEventListener('pointerdown', this._onDocPointer, true);
         window.removeEventListener('scroll', this._reposition, { capture: true });
         window.removeEventListener('resize', this._reposition);
-        // Se retira del layout cuando termina la animacion de cierre
+        // Removed from the layout when the closing animation ends
         const duration = parseFloat(getComputedStyle(menu).transitionDuration.split(',').pop()) * 1000 || 0;
         this._hideTimer = setTimeout(() => {
           if (this.open) return;
@@ -250,7 +250,7 @@ export class DgonmejUiMenu extends LitElement {
     }
   }
 
-  /** Coloca el menu (posicion fija) junto al disparador, dentro de la pantalla. */
+  /** Places the menu (fixed position) next to the trigger, inside the screen. */
   _place(menu) {
     const anchor = (this._trigger || this).getBoundingClientRect();
     const w = menu.offsetWidth;
@@ -263,13 +263,13 @@ export class DgonmejUiMenu extends LitElement {
     const below = anchor.bottom + gap;
     const above = anchor.top - gap - h;
     let top = side === 'top' ? above : below;
-    // Si no cabe por el lado pedido y por el otro si, se da la vuelta
+    // If it doesn't fit on the requested side but does on the other, it flips
     if (side !== 'top' && below + h > vh - margin && above >= margin) top = above;
     if (side === 'top' && above < margin && below + h <= vh - margin) top = below;
     let left = align === 'end' ? anchor.right - w : anchor.left;
     left = Math.min(Math.max(left, margin), vw - margin - w);
     const opensFrom = top < anchor.top ? 'bottom' : 'top';
-    // right/bottom en auto: las reglas de placement (absolutas) no deben estirarlo
+    // right/bottom set to auto: the placement rules (absolute) must not stretch it
     menu.style.right = 'auto';
     menu.style.bottom = 'auto';
     menu.style.top = `${Math.round(top)}px`;

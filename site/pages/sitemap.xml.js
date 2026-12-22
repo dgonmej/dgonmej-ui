@@ -1,4 +1,4 @@
-// Sitemap con las dos versiones de cada página (hreflang) más la demo y el playground
+// Sitemap with both versions of each page (hreflang) plus the demo and the playground
 import { documented } from '../data/catalog.js';
 import { routes } from '../lib/i18n.js';
 

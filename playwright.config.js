@@ -1,11 +1,11 @@
 /*
- * Tests de los componentes con Playwright: npm run test:e2e
- * Se prueban sobre el código fuente, en una página vacía (e2e/page.html) servida por Vite.
- * Navegador: WebKit (el de Safari). La primera vez: npx playwright install webkit
+ * Component tests with Playwright: npm run test:e2e
+ * They run against the source code, on an empty page (e2e/page.html) served by Vite.
+ * Browser: WebKit (Safari's). The first time: npx playwright install webkit
  */
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4440; // distinto de los de desarrollo, para no chocar si están abiertos
+const PORT = 4440; // different from the development ones, so they don't clash if they are open
 
 export default defineConfig({
   testDir: 'e2e',

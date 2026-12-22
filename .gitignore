@@ -1,10 +1,10 @@
 node_modules
 dist
-# Configuracion local de previsualizacion (rutas de esta maquina)
+# Local preview configuration (paths on this machine)
 .claude/launch.json
 dist-demo
 dist-site
 .astro
-# Resultados de los tests
+# Test results
 test-results
 playwright-report

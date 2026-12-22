@@ -6,9 +6,9 @@ let uid = 0;
 /**
  * <dgonmej-ui-radio-group label="Plan" name="plan" value="pro"
  *   .options=${[{ value, label, description? , disabled? }]}>
- * Radios nativos (flechas del teclado incluidas) con apariencia propia.
- * Participa en <form>.
- * Evento: 'ui-change' con detail = { value }
+ * Native radios (keyboard arrows included) with their own look.
+ * Takes part in <form>.
+ * Event: 'ui-change' with detail = { value }
  * Parts: 'group', 'option'
  */
 export class DgonmejUiRadioGroup extends LitElement {
@@ -65,7 +65,7 @@ export class DgonmejUiRadioGroup extends LitElement {
         transition: box-shadow var(--_fast) var(--_ease);
       }
 
-      /* La opcion elegida se marca con el borde del acento */
+      /* The chosen option is marked with the accent border */
       label:has(input:checked) {
         box-shadow:
           inset 0 0 0 2px var(--ui-color-primary, #0066cc),
@@ -166,7 +166,7 @@ export class DgonmejUiRadioGroup extends LitElement {
     if (changed.has('value')) this._internals.setFormValue(this.value || null);
   }
 
-  /** Lleva el foco a la opcion elegida o, si no hay, a la primera disponible. */
+  /** Moves the focus to the chosen option or, if there is none, to the first available one. */
   focus(options) {
     const root = this.renderRoot;
     (root?.querySelector('input:checked:not(:disabled)') ?? root?.querySelector('input:not(:disabled)'))?.focus(options);

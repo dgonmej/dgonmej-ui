@@ -5,18 +5,18 @@ import { hostBase } from '../../shared/styles.js';
 let uid = 0;
 
 /**
- * <dgonmej-ui-dialog heading="Eliminar factura" description="..." size="small|medium|large" light-dismiss>
- *   Contenido opcional
- *   <dgonmej-ui-button slot="actions" variant="secondary" data-close>Cancelar</dgonmej-ui-button>
- *   <dgonmej-ui-button slot="actions" variant="danger" data-close="confirm">Eliminar</dgonmej-ui-button>
+ * <dgonmej-ui-dialog heading="Delete invoice" description="..." size="small|medium|large" light-dismiss>
+ *   Optional content
+ *   <dgonmej-ui-button slot="actions" variant="secondary" data-close>Cancel</dgonmej-ui-button>
+ *   <dgonmej-ui-button slot="actions" variant="danger" data-close="confirm">Delete</dgonmej-ui-button>
  * </dgonmej-ui-dialog>
  *
- * Usa <dialog> nativo en modo modal: foco atrapado, Esc para cerrar y capa superior.
- * Abrir: `el.show()` o `el.open = true`. Cerrar: `el.close(valor)`.
- * Cualquier elemento con `data-close` dentro lo cierra; su valor es el returnValue.
- * `light-dismiss`: cerrar tambien al pulsar fuera.
- * `inline`: se muestra abierto dentro de la pagina, sin modal ni fondo (para previsualizar o documentar).
- * Evento: 'ui-close' con detail = { returnValue }
+ * Uses the native <dialog> in modal mode: trapped focus, Esc to close and top layer.
+ * Open: `el.show()` or `el.open = true`. Close: `el.close(value)`.
+ * Any element with `data-close` inside closes it; its value is the returnValue.
+ * `light-dismiss`: also close when clicking outside.
+ * `inline`: shown open inside the page, without modal or backdrop (to preview or document it).
+ * Event: 'ui-close' with detail = { returnValue }
  * Parts: 'dialog', 'header', 'body', 'actions'
  */
 export class DgonmejUiDialog extends LitElement {
@@ -128,7 +128,7 @@ export class DgonmejUiDialog extends LitElement {
         padding: var(--ui-space-6, 24px);
       }
 
-      /* En pantallas estrechas las acciones ocupan todo el ancho, como las alertas de iOS */
+      /* On narrow screens the actions take the full width, like iOS alerts */
       @media (max-width: 479px) {
         .actions ::slotted(*) {
           flex: 1 1 auto;
@@ -188,7 +188,7 @@ export class DgonmejUiDialog extends LitElement {
     const dialog = this._dialog;
     if (!dialog || dialog.open) return;
     dialog.showModal();
-    // Un frame despues para que la transicion arranque desde el estado cerrado
+    // One frame later so the transition starts from the closed state
     requestAnimationFrame(() => dialog.setAttribute('data-state', 'open'));
   }
 

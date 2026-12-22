@@ -10,7 +10,7 @@ export default {
     es: 'La misma API que el diálogo, con otra forma: en el móvil es una hoja que sube desde abajo, estilo iOS, y se cierra arrastrándola; en escritorio se ve centrada.',
     en: 'Same API as the dialog, different shape: on mobile it’s a sheet that slides up from the bottom, iOS style, and closes with a drag; on desktop it’s centred.',
   },
-  // Hereda de dgonmej-ui-dialog: propiedades, evento, métodos, partes y slots son los mismos
+  // Inherits from dgonmej-ui-dialog: properties, event, methods, parts and slots are the same
   props: dialog.props,
   events: dialog.events,
   methods: dialog.methods,

@@ -7,13 +7,13 @@ import { t } from '../../shared/i18n.js';
 let uid = 0;
 
 /**
- * <dgonmej-ui-textarea label="Mensaje" name="message" placeholder="..." rows="3"
- *   helper="Texto de ayuda" error="Mensaje de error" maxlength="280"
+ * <dgonmej-ui-textarea label="Message" name="message" placeholder="..." rows="3"
+ *   helper="Help text" error="Error message" maxlength="280"
  *   variant="filled|outlined" autoresize required disabled>
- * - autoresize: crece con el contenido (sin barra de scroll) hasta `max-rows`.
- * - maxlength: muestra un contador de caracteres.
- * Participa en <form> como un textarea nativo.
- * Eventos: 'ui-input' y 'ui-change' con detail = { value }
+ * - autoresize: grows with the content (no scrollbar) up to `max-rows`.
+ * - maxlength: shows a character counter.
+ * Takes part in <form> like a native textarea.
+ * Events: 'ui-input' and 'ui-change' with detail = { value }
  * Parts: 'field', 'textarea'
  */
 export class DgonmejUiTextarea extends LitElement {
@@ -69,7 +69,7 @@ export class DgonmejUiTextarea extends LitElement {
         box-shadow: inset 0 0 0 1px var(--ui-color-fill-strong, rgb(120 120 128 / 0.22));
       }
 
-      /* Foco sutil con el acento */
+      /* Subtle accent focus */
       .field:focus-within {
         background: var(--ui-color-surface, #fff);
         box-shadow:
@@ -109,7 +109,7 @@ export class DgonmejUiTextarea extends LitElement {
         background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.12));
       }
 
-      /* Crece con el contenido hasta max-rows */
+      /* Grows with the content up to max-rows */
       :host([autoresize]) textarea {
         field-sizing: content;
         max-height: calc(var(--_max-rows, 10) * 1.45em + 2 * var(--ui-space-3, 12px));
@@ -174,7 +174,7 @@ export class DgonmejUiTextarea extends LitElement {
   updated(changed) {
     if (changed.has('value')) this._internals.setFormValue(this.value);
     if (changed.has('error')) this.toggleAttribute('invalid', Boolean(this.error));
-    // Sin field-sizing (navegadores antiguos): ajustar la altura a mano
+    // Without field-sizing (older browsers): adjust the height by hand
     if (this.autoresize && !CSS.supports?.('field-sizing', 'content')) {
       const ta = this.renderRoot.querySelector('textarea');
       ta.style.height = 'auto';

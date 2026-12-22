@@ -1,12 +1,12 @@
 import { css } from 'lit';
 
 /*
- * Estilos compartidos entre componentes. Se combinan con los propios:
+ * Styles shared between components. They are combined with each component's own:
  *   static styles = [hostBase, material, css`...`];
- * Los fallbacks coinciden con el valor claro de src/tokens/tokens.css.
+ * The fallbacks match the light value in src/tokens/tokens.css.
  */
 
-/* Tipografia y variables de movimiento comunes */
+/* Shared typography and motion variables */
 export const hostBase = css`
   :host {
     font-family: var(--ui-font-family, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif);
@@ -22,7 +22,7 @@ export const hostBase = css`
   }
 `;
 
-/* Material translucido para controles flotantes, con fallback opaco */
+/* Translucent material for floating controls, with an opaque fallback */
 export const material = css`
   .material {
     color: var(--ui-material-text, #1d1d1f);
@@ -38,7 +38,7 @@ export const material = css`
   }
 `;
 
-/* Texto solo para lectores de pantalla */
+/* Text for screen readers only */
 export const srOnly = css`
   .sr-only {
     position: absolute;

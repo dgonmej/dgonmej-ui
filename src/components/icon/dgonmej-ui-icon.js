@@ -2,9 +2,9 @@ import { LitElement, html, css } from 'lit';
 import { renderIcon, icons } from '../../shared/icons.js';
 
 /**
- * <dgonmej-ui-icon name="house" size="20" label="Inicio">
- * Sin `label` el icono es decorativo. Hereda el color del texto (currentColor).
- * Nombres disponibles: ver `iconNames`.
+ * <dgonmej-ui-icon name="house" size="20" label="Home">
+ * Without `label` the icon is decorative. It inherits the text colour (currentColor).
+ * Available names: see `iconNames`.
  */
 export const iconNames = Object.keys(icons);
 

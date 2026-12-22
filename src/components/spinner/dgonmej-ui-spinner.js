@@ -2,26 +2,26 @@ import { LitElement, html, css } from 'lit';
 import { hostBase } from '../../shared/styles.js';
 import { t } from '../../shared/i18n.js';
 
-// El angulo del degradado se anima como propiedad registrada: asi gira la estela
-// y el marco se queda quieto (un cuadrado girando se veria bambolear).
+// The gradient's angle is animated as a registered property: that way the trail spins
+// and the frame stays still (a spinning square would look wobbly).
 const ANGLE = '--ui-spinner-angle';
 const canAnimateAngle = typeof CSS !== 'undefined' && 'registerProperty' in CSS;
 if (canAnimateAngle) {
   try {
     CSS.registerProperty({ name: ANGLE, syntax: '<angle>', inherits: false, initialValue: '0deg' });
   } catch {
-    /* ya registrada por otra copia de la libreria */
+    /* already registered by another copy of the library */
   }
 }
 
 /**
- * <dgonmej-ui-spinner size="small|medium|large|xlarge" tone="accent|neutral|current" label="Cargando">
- * Indicador de carga: marco con una estela en degradado que recorre su contorno.
- * - size: 16 / 24 / 36 / 56 px (por defecto medium).
- * - tone: accent (color de acento), neutral (gris), current (hereda el color del texto,
- *   para usarlo dentro de botones u otros controles).
- * - Su forma sigue la redondez global (--ui-radius-scale): disco con la maxima,
- *   cuadrado muy redondeado con la normal y casi cuadrado con la recta.
+ * <dgonmej-ui-spinner size="small|medium|large|xlarge" tone="accent|neutral|current" label="Loading">
+ * Loading indicator: a frame with a gradient trail running around its outline.
+ * - size: 16 / 24 / 36 / 56 px (medium by default).
+ * - tone: accent (accent colour), neutral (grey), current (inherits the text colour,
+ *   for use inside buttons or other controls).
+ * - Its shape follows the global roundness (--ui-radius-scale): a disc with the maximum,
+ *   a very rounded square with the normal one and almost square with the straight one.
  */
 export class DgonmejUiSpinner extends LitElement {
   static properties = {
@@ -37,7 +37,7 @@ export class DgonmejUiSpinner extends LitElement {
         --_size: 24px;
         --_stroke: 3px;
         --_color: var(--ui-color-primary, #0066cc);
-        /* 1.5 o mas = disco; 1 = cuadrado muy redondeado; menos = mas recto */
+        /* 1.5 or more = disc; 1 = very rounded square; less = straighter */
         --_radius: min(50%, calc(34% * var(--ui-radius-scale, 1)));
         display: inline-block;
         position: relative;
@@ -67,7 +67,7 @@ export class DgonmejUiSpinner extends LitElement {
         --_color: currentColor;
       }
 
-      /* Mascara de contorno que respeta cualquier border-radius */
+      /* Outline mask that respects any border-radius */
       .track,
       .arc {
         position: absolute;
@@ -100,7 +100,7 @@ export class DgonmejUiSpinner extends LitElement {
         }
       }
 
-      /* Sin propiedades registradas: gira el marco entero */
+      /* Without registered properties: the whole frame spins */
       :host([fallback]) .arc {
         animation: spin 0.9s linear infinite;
       }

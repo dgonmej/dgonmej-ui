@@ -4,9 +4,9 @@ import { hostBase } from '../../shared/styles.js';
 import { t } from '../../shared/i18n.js';
 
 /**
- * <dgonmej-ui-progress value="40" max="100" label="Subiendo archivo" tone="accent|success|warning|danger"
+ * <dgonmej-ui-progress value="40" max="100" label="Uploading file" tone="accent|success|warning|danger"
  *   size="thin|regular|thick" show-value>
- * Sin `value` es indeterminada (carga sin duracion conocida).
+ * Without `value` it is indeterminate (loading with no known duration).
  * Parts: 'track', 'fill'
  */
 export class DgonmejUiProgress extends LitElement {

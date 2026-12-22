@@ -1,7 +1,7 @@
-/* Marca de la barra: la misma pieza "dg" del favicon (fondo oscuro con el brillo «Lima», el color de
-   ui en la familia dgonmej: ver Code/brand) y el nombre, con "ui" en una pastilla del mismo degradado,
-   en Sora. Solo la marca: los componentes de la demo enseñan el tema por defecto de la librería.
-   La comparten la demo y el playground. */
+/* Bar brand: the same "dg" tile as the favicon (dark background with the «Lima» glow, the colour of
+   ui in the dgonmej family: see Code/brand) and the name, with "ui" in a pill with the same gradient,
+   in Sora. Only the brand: the demo's components show the library's default theme.
+   Shared by the demo and the playground. */
 @import '@fontsource/sora/700.css';
 @import '@fontsource/sora/800.css';
 
@@ -83,7 +83,7 @@
     transform: none;
   }
 }
-/* En pantallas estrechas, si la barra lleva titulo, solo se ve la pieza "dg" */
+/* On narrow screens, if the bar has a title, only the "dg" tile is shown */
 @media (max-width: 479px) {
   .brand-compact .brand-name {
     display: none;

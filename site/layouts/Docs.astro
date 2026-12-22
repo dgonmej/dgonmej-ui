@@ -1,8 +1,8 @@
 ---
 /*
- * Marco de la documentación: cabecera con la barra de la librería (la misma marca que la demo), pie
- * compartido y metadatos (canonical, hreflang entre idiomas, Open Graph y datos estructurados).
- * Los componentes que se ven son los de la propia librería, cargados desde src/ (site/scripts/docs.js).
+ * Documentation frame: header with the library's bar (the same brand as the demo), shared
+ * footer and metadata (canonical, hreflang between languages, Open Graph and structured data).
+ * The components shown are the library's own, loaded from src/ (site/scripts/docs.js).
  */
 import '../../src/tokens/tokens.css';
 import '../../demo/brand.css';
@@ -15,9 +15,9 @@ interface Props {
   lang: 'es' | 'en';
   title: string;
   description: string;
-  /** Ruta de esta página en cada idioma (para hreflang y el cambio de idioma) */
+  /** Path of this page in each language (for hreflang and the language switch) */
   alternates: { es: string; en: string };
-  /** Sección activa de la barra */
+  /** Active section of the bar */
   section?: 'start' | 'components';
   schema?: Record<string, unknown>;
 }
@@ -35,7 +35,7 @@ const nav = [
   { id: 'components', href: r.components, text: t.nav.components },
   { id: 'playground', href: '/playground.html', text: t.nav.playground },
 ];
-// En el móvil no cabe todo en la barra: un menú con las secciones y el cambio de idioma
+// On mobile not everything fits in the bar: a menu with the sections and the language switch
 const menuItems = [
   ...nav.map((n) => ({ value: n.href, label: n.text })),
   { separator: true },

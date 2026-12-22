@@ -19,7 +19,7 @@ const readTheme = () => {
   }
 };
 
-/** Aplica el tema al documento: 'system' deja actuar a prefers-color-scheme. */
+/** Applies the theme to the document: 'system' lets prefers-color-scheme act. */
 export function applyTheme(theme) {
   const root = document.documentElement;
   if (theme === 'system') root.removeAttribute('data-theme');
@@ -27,18 +27,18 @@ export function applyTheme(theme) {
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
-    /* almacenamiento no disponible: el tema solo dura esta visita */
+    /* storage unavailable: the theme only lasts for this visit */
   }
   instances.forEach((el) => (el.theme = theme));
 }
 
 /**
  * <dgonmej-ui-theme-toggle variant="segmented|button">
- * Cambia entre tema del sistema, claro y oscuro (data-theme en <html>) y lo recuerda.
- * - segmented: control segmentado con las tres opciones (`compact`: solo iconos).
- * - button: boton de icono que rota entre ellas.
- * Varias instancias se mantienen sincronizadas.
- * Evento: 'ui-change' con detail = { theme }
+ * Switches between the system, light and dark theme (data-theme on <html>) and remembers it.
+ * - segmented: segmented control with the three options (`compact`: icons only).
+ * - button: icon button that cycles through them.
+ * Several instances stay in sync.
+ * Event: 'ui-change' with detail = { theme }
  */
 export class DgonmejUiThemeToggle extends LitElement {
   static properties = {
@@ -74,7 +74,7 @@ export class DgonmejUiThemeToggle extends LitElement {
     instances.delete(this);
   }
 
-  /** Lleva el foco al control interno. */
+  /** Moves the focus to the inner control. */
   focus(options) {
     this.renderRoot?.querySelector('dgonmej-ui-button, dgonmej-ui-segmented-control')?.focus(options);
   }

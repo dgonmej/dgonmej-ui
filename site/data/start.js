@@ -1,6 +1,6 @@
 /*
- * Contenido de «Empezar» / «Getting started». Cada sección: título, párrafos (con `código` en línea) y
- * bloques de código. Lo que dice coincide con el README del repositorio.
+ * Content of «Empezar» / «Getting started». Each section: title, paragraphs (with inline `code`) and
+ * code blocks. What it says matches the repository's README.
  */
 const install = { lang: 'bash', code: 'npm install dgonmej-ui' };
 const imports = {

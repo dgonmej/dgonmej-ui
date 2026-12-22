@@ -4,7 +4,7 @@ import { renderIcon } from '../../shared/icons.js';
 import { t } from '../../shared/i18n.js';
 import { srOnly } from '../../shared/styles.js';
 
-/** A partir de cuántas diapositivas se cambian los puntos por el contador */
+/** From how many slides the dots are swapped for the counter */
 const MAX_DOTS = 7;
 
 /**
@@ -12,13 +12,13 @@ const MAX_DOTS = 7;
  *   <img src="..." alt="..." />
  *   <img src="..." alt="..." />
  * </dgonmej-ui-carousel>
- * Controles de vidrio flotando sobre el contenido (flechas solo con raton).
- * Navegable con flechas del teclado y con gesto de deslizar en pantallas tactiles.
- * autoplay: segundos entre diapositivas (0 = desactivado). Se pausa al pasar el raton o
- * enfocar, con el boton de pausa, y no arranca si el usuario prefiere movimiento reducido.
- * Evento: 'ui-change' con detail = { index }
- * Con más de 7 diapositivas, en vez de un punto por cada una muestra un contador «3 / 26»
- * (con muchos puntos la fila no cabría en el móvil).
+ * Glass controls floating over the content (arrows only with a mouse).
+ * Navigable with the keyboard arrows and with a swipe gesture on touch screens.
+ * autoplay: seconds between slides (0 = off). It pauses on mouse hover or
+ * focus, with the pause button, and doesn't start if the user prefers reduced motion.
+ * Event: 'ui-change' with detail = { index }
+ * With more than 7 slides, instead of one dot each it shows a «3 / 26» counter
+ * (with many dots the row wouldn't fit on mobile).
  * Parts: 'viewport', 'dots'
  */
 export class DgonmejUiCarousel extends LitElement {
@@ -33,7 +33,7 @@ export class DgonmejUiCarousel extends LitElement {
   static styles = [srOnly, css`
     :host {
       display: block;
-      /* No imponer el ancho de las diapositivas a su contenedor */
+      /* Don't impose the slides' width on their container */
       min-width: 0;
       font-family: var(--ui-font-family, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif);
       --_ease: var(--ui-ease-standard, cubic-bezier(0.32, 0.72, 0, 1));
@@ -47,7 +47,7 @@ export class DgonmejUiCarousel extends LitElement {
       border-radius: var(--ui-radius-lg, 16px);
       box-shadow: var(--ui-shadow-md, 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.14));
       touch-action: pan-y;
-      /* Aisla el contexto de apilado para que el radio recorte bien en Safari */
+      /* Isolates the stacking context so the radius clips properly in Safari */
       isolation: isolate;
     }
 
@@ -85,7 +85,7 @@ export class DgonmejUiCarousel extends LitElement {
       right: var(--ui-space-3, 12px);
     }
 
-    /* Con raton, los controles aparecen al pasar por encima o al enfocar */
+    /* With a mouse, the controls appear on hover or focus */
     @media (hover: hover) {
       .nav {
         opacity: 0;
@@ -96,7 +96,7 @@ export class DgonmejUiCarousel extends LitElement {
       }
     }
 
-    /* En tactil se navega deslizando y con los puntos, como en iOS */
+    /* On touch, navigation is by swiping and with the dots, as in iOS */
     @media (hover: none) {
       .nav {
         display: none;
@@ -158,7 +158,7 @@ export class DgonmejUiCarousel extends LitElement {
       transform: scale(1.15);
     }
 
-    /* Contador «3 / 26» en lugar de los puntos cuando hay muchas diapositivas */
+    /* «3 / 26» counter instead of the dots when there are many slides */
     .counter {
       display: grid;
       place-items: center;
@@ -234,7 +234,7 @@ export class DgonmejUiCarousel extends LitElement {
     if (this._canAutoplay && !this._userPaused && !this._hoverPaused) {
       this._timer = setInterval(() => this._next(), this.autoplay * 1000);
     }
-    // aria-live depende de si avanza solo
+    // aria-live depends on whether it advances on its own
     const track = this.renderRoot?.querySelector('.track');
     track?.setAttribute('aria-live', this._timer ? 'off' : 'polite');
   }
@@ -332,7 +332,7 @@ export class DgonmejUiCarousel extends LitElement {
     return slot ? slot.assignedElements() : [];
   }
 
-  // Se cuenta antes de renderizar (hijos en light DOM) para no provocar un segundo render
+  // Counted before rendering (light DOM children) so as not to trigger a second render
   willUpdate() {
     this._count = this.children.length;
   }
@@ -341,7 +341,7 @@ export class DgonmejUiCarousel extends LitElement {
     this.requestUpdate();
   }
 
-  // Solo la diapositiva visible es accesible; el resto queda fuera del foco y del lector.
+  // Only the visible slide is accessible; the rest is out of focus and out of the screen reader.
   _syncSlides() {
     this._slides().forEach((el, i) => {
       const active = i === this.index;

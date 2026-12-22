@@ -1,25 +1,25 @@
 import { defineConfig } from 'astro/config';
 
 /**
- * Documentación de la librería (UI-08, UI-09): una página por componente, en español y en inglés.
- * Convive con la demo y el playground de Vite: `npm run build:site` compila los dos y junta la salida
- * en dist-demo (lo que se sube a ui.dgonmej.com).
+ * Library documentation (UI-08, UI-09): one page per component, in Spanish and in English.
+ * It lives alongside the Vite demo and playground: `npm run build:site` builds both and merges the output
+ * into dist-demo (what is uploaded to ui.dgonmej.com).
  */
 export default defineConfig({
   site: 'https://ui.dgonmej.com',
   srcDir: './site',
-  // Favicons, robots.txt e imagen social: los mismos que la demo (al juntar, no se duplican)
+  // Favicons, robots.txt and social image: the same as the demo (when merging, they are not duplicated)
   publicDir: './demo/public',
   outDir: './dist-site',
   trailingSlash: 'always',
   build: {
     format: 'directory',
-    // Misma carpeta que la demo: nginx la sirve con caché inmutable
+    // Same folder as the demo: nginx serves it with immutable caching
     assets: 'assets',
   },
   vite: {
     build: {
-      // La CSP de ui.dgonmej.com es script-src 'self': nada de scripts en línea
+      // The CSP of ui.dgonmej.com is script-src 'self': no inline scripts
       assetsInlineLimit: 0,
       target: 'es2022',
     },
