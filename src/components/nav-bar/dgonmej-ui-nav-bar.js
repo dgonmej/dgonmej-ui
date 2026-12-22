@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { hostBase, material } from '../../shared/styles.js';
 
 /**
@@ -9,6 +10,7 @@ import { hostBase, material } from '../../shared/styles.js';
  * iOS-style sticky top bar: transparent at the very top and with translucent material
  * when scrolling. `large` shows a large title that collapses when scrolling down.
  * By default it observes the window's scroll; `scroll-target` accepts a selector.
+ * `heading-level` sets the large title's heading level, 1 to 6 (1 by default); 0 leaves it as plain text.
  * `--ui-nav-bar-max-width` aligns its content with the page's.
  * Parts: 'bar', 'title', 'large-title'
  */
@@ -16,6 +18,7 @@ export class DgonmejUiNavBar extends LitElement {
   static properties = {
     heading: { type: String },
     large: { type: Boolean, reflect: true },
+    headingLevel: { type: Number, attribute: 'heading-level' },
     scrollTarget: { type: String, attribute: 'scroll-target' },
     _scrolled: { state: true },
   };
@@ -144,6 +147,7 @@ export class DgonmejUiNavBar extends LitElement {
     super();
     this.heading = '';
     this.large = false;
+    this.headingLevel = 1;
     this._scrolled = false;
     this._onScroll = this._onScroll.bind(this);
   }
@@ -176,6 +180,12 @@ export class DgonmejUiNavBar extends LitElement {
     }
   }
 
+  /** Valid heading level (1-6), or 0 when the large title is not a heading (UI-16). */
+  get _headingLevel() {
+    const level = Math.trunc(Number(this.headingLevel));
+    return level >= 1 && level <= 6 ? level : 0;
+  }
+
   render() {
     return html`
       <div class="bar material" part="bar">
@@ -184,7 +194,16 @@ export class DgonmejUiNavBar extends LitElement {
         <div class="trailing"><slot name="trailing"></slot></div>
       </div>
       ${this.large
-        ? html`<div class="large-wrap"><h1 class="large-title" part="large-title">${this.heading}</h1></div>`
+        ? html`<div class="large-wrap">
+            <p
+              class="large-title"
+              part="large-title"
+              role=${ifDefined(this._headingLevel ? 'heading' : undefined)}
+              aria-level=${ifDefined(this._headingLevel || undefined)}
+            >
+              ${this.heading}
+            </p>
+          </div>`
         : ''}
     `;
   }

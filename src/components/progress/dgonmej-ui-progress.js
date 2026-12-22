@@ -31,7 +31,7 @@ export class DgonmejUiProgress extends LitElement {
         justify-content: space-between;
         gap: var(--ui-space-2, 8px);
         margin-bottom: var(--ui-space-2, 8px);
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
         font-variant-numeric: tabular-nums;
       }

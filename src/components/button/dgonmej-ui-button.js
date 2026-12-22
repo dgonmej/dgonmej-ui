@@ -126,6 +126,8 @@ export class DgonmejUiButton extends LitElement {
 
     /* Tinted: accent background at low opacity */
     :host([variant='secondary']) .control {
+      /* Accent text tone: the accent itself stays under 4.5:1 over its own tint (UI-16) */
+      color: var(--ui-color-primary-text, #0058b0);
       background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.12));
     }
 

@@ -76,7 +76,7 @@ export class DgonmejUiTabBar extends LitElement {
         border: 0;
         border-radius: max(0px, calc(var(--ui-radius-control, 999px) - 4px));
         background: transparent;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font: inherit;
         font-size: 0.6875rem;
         font-weight: 600;
@@ -92,7 +92,7 @@ export class DgonmejUiTabBar extends LitElement {
       }
 
       button[aria-current='page'] {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
 
       button:active {

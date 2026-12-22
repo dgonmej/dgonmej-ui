@@ -20,6 +20,20 @@ export default defineConfig({
         for (const f of ['avatar.png', 'audio/sample.m4a', 'audio/cover.jpg']) copyFileSync(resolve(__dirname, 'demo', f), resolve(out, f));
       },
     },
+    {
+      // The CSS goes inside each page: it is small and so it does not hold back the first paint on mobile (UI-16)
+      name: 'inline-css',
+      enforce: 'post',
+      generateBundle(_, bundle) {
+        for (const page of Object.values(bundle)) {
+          if (!page.fileName.endsWith('.html')) continue;
+          page.source = String(page.source).replace(/<link rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/g, (tag, file) => {
+            const css = bundle[file];
+            return css ? `<style>${css.source}</style>` : tag;
+          });
+        }
+      },
+    },
   ],
   build: {
     // The demo uses top-level await (current browsers)

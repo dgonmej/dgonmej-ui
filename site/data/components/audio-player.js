@@ -14,6 +14,10 @@ export default {
     src: { es: 'URL del audio o de la emisión.', en: 'URL of the audio or stream.' },
     heading: { es: 'Título (la emisora o la canción).', en: 'Title (the station or the song).' },
     subheading: { es: 'Subtítulo (el programa o el artista).', en: 'Subtitle (the show or the artist).' },
+    headingLevel: {
+      es: 'Nivel de título para los lectores de pantalla, de 1 a 6 (3 por defecto). Con 0 queda como texto normal, para un reproductor que no encabeza una sección (una barra fija, la portada).',
+      en: 'Heading level for screen readers, 1 to 6 (3 by default). With 0 it stays as plain text, for a player that does not head a section (a fixed bar, a hero).',
+    },
     artwork: { es: 'URL de la portada. Si no hay, se ve un icono de música.', en: 'Artwork URL. Without one, a music icon is shown.' },
     live: {
       es: 'Emisión en directo: sin barra de posición y con reconexión automática si se corta (espera 1, 2, 4… hasta 15 s; tras unos 2 minutos sin éxito, muestra el error con «Reintentar»).',

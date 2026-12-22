@@ -29,9 +29,9 @@ const layout = ex.stack ? 'stack' : ex.grid ? 'grid' : ex.narrow ? 'narrow' : 'r
     }
     {
       ex.log && (
-        <div class="log">
+        <div class="log" role="log" aria-live="polite">
           <p class="log-title">{t.log}</p>
-          <ol class="log-list" role="log" aria-live="polite" data-log-output data-empty>
+          <ol class="log-list" data-log-output data-empty>
             <li class="log-empty">{t.logEmpty}</li>
           </ol>
         </div>

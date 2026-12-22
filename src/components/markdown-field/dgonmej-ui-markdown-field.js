@@ -103,7 +103,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       }
 
       .required {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-weight: 400;
       }
 
@@ -140,7 +140,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         border: 0;
         border-radius: var(--ui-radius-control, 999px);
         background: none;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font: inherit;
         font-size: var(--ui-font-size-footnote, 0.8125rem);
         font-weight: 600;
@@ -209,7 +209,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         border: 0;
         border-radius: var(--ui-radius-sm, 6px);
         background: none;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font: inherit;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
@@ -222,7 +222,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       /* Active format where the cursor is */
       .tool[aria-pressed='true'] {
         background: var(--ui-color-primary-tint, rgb(0 113 227 / 0.12));
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
 
       .tool:active {
@@ -252,7 +252,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       }
 
       .style-trigger.is-heading {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
 
       .style-trigger svg {
@@ -299,7 +299,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       }
 
       textarea::placeholder {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
 
       textarea::selection {
@@ -377,7 +377,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       }
 
       .preview a {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         text-underline-offset: 0.15em;
       }
 
@@ -404,7 +404,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       .preview blockquote {
         padding-left: var(--ui-space-3, 12px);
         border-left: 3px solid var(--ui-color-fill-strong, rgb(120 120 128 / 0.22));
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
 
       .preview hr {
@@ -429,7 +429,7 @@ export class DgonmejUiMarkdownField extends LitElement {
       }
 
       .preview th {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-weight: 600;
       }
 
@@ -439,7 +439,7 @@ export class DgonmejUiMarkdownField extends LitElement {
 
       .empty {
         margin: 0;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
 
       /* Explanation of each button: in the top layer so no container clips it */
@@ -493,7 +493,7 @@ export class DgonmejUiMarkdownField extends LitElement {
         align-items: center;
         gap: var(--ui-space-1, 4px);
         margin: var(--ui-space-2, 8px) var(--ui-space-1, 4px) 0;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
       }
 

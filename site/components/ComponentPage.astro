@@ -100,7 +100,7 @@ const toc = [
         <h2 id="api-t">{t.api}</h2>
 
         <h3>{t.properties}</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <thead>
               <tr><th scope="col">{t.colProp}</th><th scope="col">{t.colType}</th><th scope="col">{t.colDefault}</th><th scope="col">{t.colDesc}</th></tr>
@@ -127,7 +127,7 @@ const toc = [
           api.events.length > 0 && (
             <>
               <h3>{t.events}</h3>
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0">
                 <table>
                   <thead>
                     <tr><th scope="col">{t.colEvent}</th><th scope="col">{t.colDetail}</th><th scope="col">{t.colDesc}</th></tr>
@@ -151,7 +151,7 @@ const toc = [
           data.methods?.length > 0 && (
             <>
               <h3>{t.methods}</h3>
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0">
                 <table>
                   <thead>
                     <tr><th scope="col">{t.colMethod}</th><th scope="col">{t.colDesc}</th></tr>
@@ -174,7 +174,7 @@ const toc = [
           data.slots?.length > 0 && (
             <>
               <h3>{t.slots}</h3>
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0">
                 <table>
                   <thead>
                     <tr><th scope="col">{t.colSlot}</th><th scope="col">{t.colDesc}</th></tr>
@@ -197,7 +197,7 @@ const toc = [
           api.parts.length > 0 && (
             <>
               <h3>{t.parts}</h3>
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0">
                 <table>
                   <thead>
                     <tr><th scope="col">{t.colPart}</th><th scope="col">{t.colDesc}</th></tr>

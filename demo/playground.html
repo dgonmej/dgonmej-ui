@@ -387,10 +387,11 @@
     </style>
   </head>
   <body>
-    <dgonmej-ui-nav-bar heading="Playground" style="--ui-nav-bar-max-width: 1408px">
-      <a slot="leading" class="brand brand-compact" href="./" aria-label="dgonmej-ui, volver a la demo">
+    <dgonmej-ui-nav-bar role="banner" heading="Playground" style="--ui-nav-bar-max-width: 1408px">
+      <a slot="leading" class="brand brand-compact" href="./">
         <span class="brand-mark" aria-hidden="true"><span>dg</span></span>
-        <span class="brand-name" aria-hidden="true">dgonmej<span class="brand-ui">ui</span></span>
+        <span class="brand-name">dgonmej<span class="brand-ui">ui</span></span>
+        <span class="sr-only">, volver a la demo</span>
       </a>
       <dgonmej-ui-button slot="trailing" variant="ghost" size="small" href="/componentes/" label="Documentación">
         <dgonmej-ui-icon name="list" size="16"></dgonmej-ui-icon>
@@ -398,7 +399,7 @@
       <dgonmej-ui-theme-toggle slot="trailing" compact></dgonmej-ui-theme-toggle>
     </dgonmej-ui-nav-bar>
 
-    <div class="layout">
+    <main class="layout">
       <dgonmej-ui-select class="picker" id="picker" label="Componente"></dgonmej-ui-select>
 
       <nav class="sidebar panel" id="sidebar" aria-label="Componentes"></nav>
@@ -424,17 +425,17 @@
           <p class="panel-title">HTML</p>
           <dgonmej-ui-button size="small" variant="secondary" data-copy="code-html">Copiar</dgonmej-ui-button>
         </div>
-        <pre><code id="code-html"></code></pre>
+        <pre tabindex="0"><code id="code-html"></code></pre>
         <div class="code-head" id="js-head">
           <p class="panel-title">JavaScript</p>
           <dgonmej-ui-button size="small" variant="secondary" data-copy="code-js">Copiar</dgonmej-ui-button>
         </div>
-        <pre id="js-pre"><code id="code-js"></code></pre>
+        <pre id="js-pre" tabindex="0"><code id="code-js"></code></pre>
         <div class="code-head" id="css-head">
           <p class="panel-title">CSS global (tokens)</p>
           <dgonmej-ui-button size="small" variant="secondary" data-copy="code-css">Copiar</dgonmej-ui-button>
         </div>
-        <pre id="css-pre"><code id="code-css"></code></pre>
+        <pre id="css-pre" tabindex="0"><code id="code-css"></code></pre>
       </section>
 
       <aside class="controls" aria-label="Opciones">
@@ -454,7 +455,7 @@
           </div>
         </div>
       </aside>
-    </div>
+    </main>
 
     <footer id="site-footer" class="site-footer" style="--footer-max: 1440px"></footer>
 

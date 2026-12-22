@@ -97,21 +97,21 @@ export class DgonmejUiSelect extends LitElement {
 
       select:invalid,
       select.placeholder {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
 
       .chevron {
         position: absolute;
         top: 50%;
         right: var(--ui-space-3, 12px);
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
         transform: translateY(-50%);
         pointer-events: none;
       }
 
       .helper {
         margin: var(--ui-space-2, 8px) 0 0 var(--ui-space-1, 4px);
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
       }
 
@@ -164,6 +164,7 @@ export class DgonmejUiSelect extends LitElement {
           name=${ifDefined(this.name || undefined)}
           ?required=${this.required}
           ?disabled=${this.disabled}
+          aria-label=${ifDefined(this.label ? undefined : this.placeholder || undefined)}
           aria-describedby=${ifDefined(this.helper ? helperId : undefined)}
           @change=${this._onChange}
         >

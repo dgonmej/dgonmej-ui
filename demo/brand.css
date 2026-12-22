@@ -85,7 +85,23 @@
 }
 /* On narrow screens, if the bar has a title, only the "dg" tile is shown */
 @media (max-width: 479px) {
+  /* Hidden from view but still read: it is the link's name */
   .brand-compact .brand-name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
+}
+
+/* Text only for screen readers (the brand's name when only the mark is shown) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -74,7 +74,7 @@ export class DgonmejUiTextField extends LitElement {
       }
 
       .required {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-weight: 400;
       }
 
@@ -171,7 +171,7 @@ export class DgonmejUiTextField extends LitElement {
         padding: 0;
         border: 0;
         border-radius: var(--ui-radius-sm, 6px);
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         background: transparent;
         transition: color var(--_fast) ease-out;
       }
@@ -186,7 +186,7 @@ export class DgonmejUiTextField extends LitElement {
 
       /* With focus, the icon subtly takes the accent */
       .field:focus-within .type-icon {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
 
       @media (hover: hover) {
@@ -235,7 +235,7 @@ export class DgonmejUiTextField extends LitElement {
       }
       /* Without a value, date fields look dimmed like a placeholder */
       :host([empty]) input::-webkit-datetime-edit {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
       /* Year: no number arrows */
       input.year::-webkit-inner-spin-button,
@@ -258,7 +258,7 @@ export class DgonmejUiTextField extends LitElement {
       }
 
       input::placeholder {
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
       }
 
       .clear {
@@ -269,7 +269,7 @@ export class DgonmejUiTextField extends LitElement {
         padding: 0;
         border: 0;
         border-radius: var(--ui-radius-sm, 6px);
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         background: transparent;
         cursor: pointer;
         transition: opacity var(--_fast) ease-out;
@@ -284,7 +284,7 @@ export class DgonmejUiTextField extends LitElement {
         align-items: center;
         gap: var(--ui-space-1, 4px);
         margin: var(--ui-space-2, 8px) 0 0 var(--ui-space-1, 4px);
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-footnote, 0.8125rem);
       }
 

@@ -84,8 +84,8 @@ export default {
       surface: 'color',
       narrow: true,
       html: {
-        es: `<dgonmej-ui-tab-bar value="radio" label="Principal" icon-only></dgonmej-ui-tab-bar>`,
-        en: `<dgonmej-ui-tab-bar value="radio" label="Main" icon-only></dgonmej-ui-tab-bar>`,
+        es: `<dgonmej-ui-tab-bar value="radio" label="Secciones de la radio" icon-only></dgonmej-ui-tab-bar>`,
+        en: `<dgonmej-ui-tab-bar value="radio" label="Radio sections" icon-only></dgonmej-ui-tab-bar>`,
       },
       props: { 'dgonmej-ui-tab-bar': { items: tabs } },
     },

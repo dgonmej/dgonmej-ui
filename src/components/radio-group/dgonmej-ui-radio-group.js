@@ -132,7 +132,7 @@ export class DgonmejUiRadioGroup extends LitElement {
       .description {
         display: block;
         margin-top: 2px;
-        color: var(--ui-color-text-muted, #6e6e73);
+        color: var(--ui-color-text-muted, #5e5e63);
         font-size: var(--ui-font-size-subhead, 0.9375rem);
         line-height: 1.35;
       }

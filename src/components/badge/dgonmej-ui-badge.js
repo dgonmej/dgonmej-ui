@@ -24,7 +24,7 @@ export class DgonmejUiBadge extends LitElement {
       }
 
       :host([variant='accent']) {
-        --_color: var(--ui-color-primary-text, #0066cc);
+        --_color: var(--ui-color-primary-text, #0058b0);
       }
       :host([variant='success']) {
         --_color: var(--ui-color-success, #1a7030);

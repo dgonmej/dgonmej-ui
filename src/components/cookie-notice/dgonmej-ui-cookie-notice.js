@@ -249,7 +249,7 @@ export class DgonmejUiCookieNotice extends LitElement {
       }
 
       .link {
-        color: var(--ui-color-primary-text, #0066cc);
+        color: var(--ui-color-primary-text, #0058b0);
       }
 
       .accept {

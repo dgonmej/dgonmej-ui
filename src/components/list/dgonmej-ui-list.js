@@ -102,7 +102,7 @@ export class DgonmejUiList extends LitElement {
 
     .description {
       margin-top: 2px;
-      color: var(--ui-color-text-muted, #6e6e73);
+      color: var(--ui-color-text-muted, #5e5e63);
       font-size: var(--ui-font-size-subhead, 0.9375rem);
       line-height: 1.3;
     }
@@ -111,7 +111,7 @@ export class DgonmejUiList extends LitElement {
       flex: none;
       width: 8px;
       height: 14px;
-      color: var(--ui-color-text-muted, #6e6e73);
+      color: var(--ui-color-text-muted, #5e5e63);
       opacity: 0.6;
       transition: transform var(--_dur) var(--_ease);
     }
@@ -136,7 +136,7 @@ export class DgonmejUiList extends LitElement {
     .empty {
       padding: var(--ui-space-6, 24px) var(--ui-space-4, 16px);
       text-align: center;
-      color: var(--ui-color-text-muted, #6e6e73);
+      color: var(--ui-color-text-muted, #5e5e63);
       font-size: var(--ui-font-size-subhead, 0.9375rem);
       border-radius: var(--ui-radius-md, 10px);
       background: var(--ui-color-surface, #fff);
