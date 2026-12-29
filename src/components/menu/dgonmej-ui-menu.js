@@ -64,7 +64,12 @@ export class DgonmejUiMenu extends LitElement {
         inset: auto;
         margin: 0;
         border: 0;
-        overflow: visible;
+        /* _place limits the height to the room on screen; the options scroll inside */
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block: 6px;
         color: inherit;
       }
 
@@ -226,6 +231,7 @@ export class DgonmejUiMenu extends LitElement {
         if (this._popover) {
           if (!menu.matches(':popover-open')) menu.showPopover();
           this._place(menu);
+          menu.scrollTop = 0;
           window.addEventListener('scroll', this._reposition, { capture: true, passive: true });
           window.addEventListener('resize', this._reposition, { passive: true });
         } else {
@@ -250,22 +256,32 @@ export class DgonmejUiMenu extends LitElement {
     }
   }
 
-  /** Places the menu (fixed position) next to the trigger, inside the screen. */
+  /**
+   * Places the menu (fixed position) next to the trigger, inside the screen. If it fits on
+   * neither side, it takes the one with more room and limits its height.
+   */
   _place(menu) {
     const anchor = (this._trigger || this).getBoundingClientRect();
-    const w = menu.offsetWidth;
-    const h = menu.offsetHeight;
     const gap = 6;
     const margin = 8;
+    const minHeight = 96;
     const vw = document.documentElement.clientWidth;
     const vh = window.innerHeight;
     const [side, align] = (this.placement || 'bottom-start').split('-');
-    const below = anchor.bottom + gap;
-    const above = anchor.top - gap - h;
-    let top = side === 'top' ? above : below;
-    // If it doesn't fit on the requested side but does on the other, it flips
-    if (side !== 'top' && below + h > vh - margin && above >= margin) top = above;
-    if (side === 'top' && above < margin && below + h <= vh - margin) top = below;
+    // Height of the whole content, even if it is already limited (keeps the scroll position)
+    const natural = menu.scrollHeight + menu.offsetHeight - menu.clientHeight;
+    const roomBelow = vh - margin - anchor.bottom - gap;
+    const roomAbove = anchor.top - gap - margin;
+    const [preferred, other] = side === 'top' ? [roomAbove, roomBelow] : [roomBelow, roomAbove];
+    const flip = natural > preferred && (natural <= other || other > preferred);
+    const opensUp = (side === 'top') !== flip;
+    const room = Math.max(opensUp ? roomAbove : roomBelow, Math.min(natural, minHeight));
+    menu.style.maxHeight = natural > room ? `${Math.floor(room)}px` : '';
+    const w = menu.offsetWidth;
+    const h = menu.offsetHeight;
+    let top = opensUp ? anchor.top - gap - h : anchor.bottom + gap;
+    // With hardly any room on either side it overlaps the trigger, while the trigger is on screen
+    if (anchor.bottom > 0 && anchor.top < vh) top = Math.max(margin, Math.min(top, vh - margin - h));
     let left = align === 'end' ? anchor.right - w : anchor.left;
     left = Math.min(Math.max(left, margin), vw - margin - w);
     const opensFrom = top < anchor.top ? 'bottom' : 'top';
